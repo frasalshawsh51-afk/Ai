@@ -1,5 +1,5 @@
 /*
- * «يصير» connector v2 — the signature line from a marked word to the part of the result it made.
+ * «كريتيفيا أكاديمي» connector v2 — the signature line from a marked word to the part of the result it made.
  * Component rules (DESIGN_SYSTEM.md §5.6):
  *   - Markup: a scope `.connect-scope`; marks `[data-link="k"]` with class part--what|who|style or slot--*;
  *     targets `[data-target="k"]` (optional `[data-target-desktop="k"]` from 900 px).
@@ -63,6 +63,25 @@
     const y1 = m.bottom - box.top + 3;
     const drop = 14 + laneIndex * 12;
     const beside = desktop && (t.right < m.left - 24 || t.left > m.right + 24) && t.bottom > m.top - 400;
+    const linked = target.closest('.stage--linked');
+    if (!beside && linked && t.top - box.top > y1 + 8) {
+      // The stage keeps a free lane at its end side (left in RTL, right in LTR) so the line never crosses the label.
+      const s = linked.getBoundingClientRect();
+      const rtl = getComputedStyle(linked).direction === 'rtl';
+      const lane = parseFloat(getComputedStyle(linked).getPropertyValue('--connector-lane')) || 56;
+      const laneX = (rtl ? s.left + lane / 2 : s.right - lane / 2) - box.left;
+      const reaches = rtl ? t.left - s.left <= lane : s.right - t.right <= lane;
+      const yLane = y1 + drop;
+      if (reaches) {
+        // the region already reaches the lane: down → across → down onto its end corner
+        const x2 = (rtl ? t.left + 16 : t.right - 16) - box.left;
+        return [[x1, y1], [x1, yLane], [x2, yLane], [x2, t.top - box.top - 7]];
+      }
+      // down → across to the lane → down the lane → across into the region's end side
+      const yR = t.top + Math.min(t.height / 2, 120) - box.top;
+      const x2 = (rtl ? t.left - 7 : t.right + 7) - box.left;
+      return [[x1, y1], [x1, yLane], [laneX, yLane], [laneX, yR], [x2, yR]];
+    }
     if (!beside && t.top - box.top > y1 + 8) {
       // down → across → down
       const anchor = target.dataset.anchor || 'center';
@@ -153,7 +172,7 @@
     const root = document.querySelector('[data-connect-root]');
     if (root) root.addEventListener('change', () => document.querySelectorAll('.connect-scope').forEach(schedule));
   }
-  window.yseerConnect = () => document.querySelectorAll('.connect-scope').forEach(draw);
+  window.creativiaConnect = () => document.querySelectorAll('.connect-scope').forEach(draw);
   const ready = document.fonts ? document.fonts.ready : Promise.resolve();
   ready.then(() => requestAnimationFrame(init));
   addEventListener('load', () => document.querySelectorAll('.connect-scope').forEach(schedule));

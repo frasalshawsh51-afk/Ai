@@ -1,4 +1,4 @@
-/* «يصير» icon set (from route B, plus «check» and «chevron»). 24 px grid, 1.75 stroke, round caps and joins,
+/* «كريتيفيا أكاديمي» icon set (from route B, plus «check» and «chevron»). 24 px grid, 1.75 stroke, round caps and joins,
    currentColor, no fills. Drawn RTL-native: «next» points left, «back» points right; mirror them only in an LTR context.
    Injected as an inline sprite because file:// pages cannot reference an external sprite. */
 (function () {

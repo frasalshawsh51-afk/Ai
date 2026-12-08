@@ -84,10 +84,11 @@ function wordmarkSVG(g, theme, { title = 'يصير', sigIndex = 0, pad = 0 } = {
 // Stacked lockup: Arabic wordmark, «Yseer» right-aligned beneath.
 function lockupSVG(theme) {
   const t = THEMES[theme]; const g = yseer(); const P = groupPaths(g); const b = groupBox(g);
-  const cap = 120, s = cap / 700, gap = 92;
+  const cap = 124, s = cap / 700, gap = 84;
   const lw = LAT.b.w * s;
-  const lx = b.x1 - lw - LAT.b.x0 * s - 6, ly = b.y1 + gap + cap; // baseline of Latin
-  const latD = mapPath(LAT.d, placer(s, lx, ly - 0));
+  const lx = b.x1 - lw - 4, ly = b.y1 + gap + cap; // Latin right edge aligned with the ي stem; bottom at ly
+  const latFn = (x, y) => [(x - LAT.b.x0) * s + lx, (y - LAT.b.y1) * s + ly];
+  const latD = mapPath(LAT.d, latFn);
   const H = b.h + gap + cap + 2;
   let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(b.x0)} ${n2(b.y0)} ${n2(b.w)} ${n2(H)}" width="${n2(b.w)}" height="${n2(H)}" role="img" aria-label="يصير Yseer"><title>يصير Yseer</title>`;
   out += `<path fill="${t.fg}" d="${P.main}"/>`;
@@ -98,10 +99,10 @@ function lockupSVG(theme) {
 // Horizontal lockup for headers: «Yseer» | يصير
 function lockupRowSVG(theme) {
   const t = THEMES[theme]; const g = yseer(); const P = groupPaths(g); const b = groupBox(g);
-  const cap = 132, s = cap / 700, gap = 80, rule = 4;
+  const cap = 150, s = cap / 700, gap = 80, rule = 4;
   const lw = LAT.b.w * s;
   const ruleX = b.x0 - gap; const lx1 = ruleX - gap; const lx0 = lx1 - lw;
-  const latD = mapPath(LAT.d, placer(s, lx0 - LAT.b.x0 * s, -g.p.Hb / 2 + 0));
+  const latD = mapPath(LAT.d, (x, y) => [(x - LAT.b.x0) * s + lx0, (y - LAT.b.y1) * s]); // Latin baseline = Arabic baseline
   const x0 = lx0, W = b.x1 - x0;
   let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n2(x0)} ${n2(b.y0)} ${n2(W)} ${n2(b.h)}" width="${n2(W)}" height="${n2(b.h)}" role="img" aria-label="Yseer يصير"><title>Yseer يصير</title>`;
   out += `<path fill="${t.fg}" d="${P.main}"/>`;
@@ -112,13 +113,13 @@ function lockupRowSVG(theme) {
 }
 
 // App icon / favicon: «يـ» + signal dash on a rounded square.
-const ICON = { size: 512, rx: 114, glyphH: 300 };
-const FAV = { size: 512, rx: 100, glyphH: 372, over: { V: 88, Hb: 80, T1: 214, ext: 112, Rb: 104, rIn: 18, Dw: 156, Dt: 68, Dgap: 50, Dslope: 9, dashShift: 30, rTop: 6 } };
+export const ICON = { size: 512, rx: 114, maxW: 330, maxH: 318, over: { ext: 200, Rb: 58, Dw: 150, dashShift: 44 } };
+export const FAV = { size: 512, rx: 100, maxW: 420, maxH: 392, over: { V: 92, Hb: 84, T1: 214, ext: 196, Rb: 64, rIn: 16, Dw: 196, Dt: 72, Dgap: 52, Dslope: 8, dashShift: 66, rTop: 6 } };
 function iconSVG(theme, kind = 'icon') {
   const t = THEMES[theme]; const spec = kind === 'icon' ? ICON : FAV;
-  const g = yaInitial(kind === 'icon' ? { ext: 156 } : spec.over); const b = groupBox(g); const P = groupPaths(g);
-  const s = spec.glyphH / b.h; const S = spec.size;
-  const dx = (S - b.w * s) / 2 - b.x0 * s + (kind === 'icon' ? 6 : 4), dy = (S - b.h * s) / 2 - b.y0 * s - 4;
+  const g = yaInitial(spec.over); const b = groupBox(g); const P = groupPaths(g);
+  const s = Math.min(spec.maxW / b.w, spec.maxH / b.h); const S = spec.size;
+  const dx = (S - b.w * s) / 2 - b.x0 * s, dy = (S - b.h * s) / 2 - b.y0 * s - 6;
   const fn = placer(s, dx, dy);
   let out = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="يصير"><title>يصير</title>`;
   out += `<rect width="${S}" height="${S}" rx="${spec.rx}" fill="${t.bg}"/>`;

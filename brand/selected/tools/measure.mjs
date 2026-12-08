@@ -1,6 +1,6 @@
 // Measure a rendered example page: overflow, fonts, small text, tap targets, focus style, key positions.
 // Usage: node brand/selected/tools/measure.mjs <file.html> <width> [--webkit] [--height=844] [--eval=<js expression>]
-// Prints JSON. Uses playwright-core from ../AI-Mastery-Arabic-Course/tools/node_modules (same as tools/render.mjs).
+// Prints JSON. Uses playwright-core from app/node_modules (repo-relative).
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 

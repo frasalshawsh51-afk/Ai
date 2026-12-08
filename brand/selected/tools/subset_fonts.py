@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the «يصير» web fonts: subset WOFF2 files with their OFL.txt.
+"""Build the «كريتيفيا أكاديمي» web fonts: subset WOFF2 files with their OFL.txt.
 
 Sources: brand/assets/fonts/<family>/ (official Google Fonts repository, SIL OFL 1.1, downloaded 2026-12-08).
 Output:  brand/selected/fonts/<family>/  and  app/src/assets/fonts/<family>/  (identical files).

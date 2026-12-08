@@ -1,4 +1,6 @@
-# Selected identity: Route B «كلامك يصير شيئًا» — name «يصير» (Yseer)
+# Selected identity: Route B «كلامك يصير شيئًا» — name «كريتيفيا أكاديمي» (Creativia Academy)
+
+> **Update 2026-12-08 21:40:** the owner chose the name «كريتيفيا أكاديمي» / Creativia Academy and asked for type «ذكي وراقٍ جدًا» like Thmanyah's. See PROJECT_STATUS D16–D18. The visual system below is unchanged; the name section is superseded.
 
 Decision by the lead agent, 2026-12-08 21:11 (Asia/Riyadh). Reversible (the app reads one token file). Owner informed in chat with boards.
 

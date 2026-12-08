@@ -1,6 +1,6 @@
 # PROJECT_STATUS — authoritative state
 
-Last updated: 2026-12-08 21:28 (Asia/Riyadh) by the lead agent (main OpenClaw session).
+Last updated: 2026-12-08 21:40 (Asia/Riyadh) by the lead agent (main OpenClaw session).
 
 ## Current phase
 **Phase One — Brand and Creative Direction:** routes done and evaluated; **Route B «يصير» selected 21:12**; design system and logo refinement running. In parallel (independent of the brand): Phase Two learning design, tool research, and the technical architecture spike. No website building before a visual identity is selected.
@@ -20,6 +20,9 @@ Last updated: 2026-12-08 21:28 (Asia/Riyadh) by the lead agent (main OpenClaw se
 | D11 | Phone → computer hand-off: «انسخ إجاباتي» / download file by default; a link that carries answers is optional, created by the learner, with a visible privacy note. | Privacy | Yes |
 | D12 | Genuine runs: Claude Code runs are authorised now (local, isolated folders, cleaned transcripts). ChatGPT Images, Codex and ChatGPT runs wait until the owner's OpenAI limit resets (2026-12-10 11:40) and the owner confirms. | Directive §13; owner cost | Yes |
 | D13 | `tools.json` gains `instruction_files` (5 tools) and `ui.manual_mode` (Claude Code) from verified sources, so lesson placeholders resolve. | Learning design request | — |
+| D16 | **Name (owner decision 21:50): «كريتيفيا أكاديمي» / Creativia Academy.** Replaces «يصير». Route B's system (sentence → result) stays; «كلامك يصير شيئًا» may remain a teaching line, not the name. Checks 2026-12-08 18:37Z: creativia.com registered since 2003 and listed for sale (redirects to atom.com); not registered: creativiaacademy.com, creativia-academy.com, creativia.academy, creativia.school, creativia.ai, creativia.sa, creativia.com.sa. No «Creativia Academy» found in a web search; trademark «غير متحقق». Nothing bought. | Owner | Owner's call |
+| D17 | **Typography (owner 21:55: «ذكي وراقٍ جدًا مثل ثمانية»).** The Thmanyah font cannot be used on the site: its licence (font.thmanyah.com/licenses, read 21:57) forbids web embedding that lets users extract the files, modification/derivatives, and hosting/redistribution (this repo is public). Direction: display **Markazi Text** + body/UI **IBM Plex Sans Arabic** (OFL), learner sentence Noto Naskh Arabic. Comparison `research/typography/premium-pairs-1600.png`. A paid premium licence is possible only with the owner's approval and verified prices. | Owner + licence | Yes |
+| D18 | **Ambition (owner 21:55): a platform as strong as Tuwaiq Academy.** Interpreted as depth and seriousness: structured tracks with levels, many complete lessons, real projects, assessments and a learner dashboard. Accounts, certificates and enrolment need a backend and privacy work — proposed for a later phase, owner to decide. | Owner | — |
 | D15 | The project is a Git repository pushed to https://github.com/frasalshawsh51-afk/Ai (**public**), at the owner's request (21:40). First commit 07bdf12. The lead commits and pushes; agents never do. Nested run repos stored as bundles in `runs/context-demo/`. | Owner request | — |
 | D14 | **Selected identity: Route B «كلامك يصير شيئًا», name «يصير».** Both the lead and the independent panel chose B (lead 8.15 vs C 7.7 vs A 7.2; panel weighted 7.58 vs 6.93 vs 6.33). Fixes and borrowings in `brand/selected/SELECTION.md`. | `brand/review/` | Yes (one token file) |
 | D6 | Agents run on the Claude subscription (its 5-hour window reset at 19:20). If it hits the limit, respawn on the API-key profile. | Cost | Yes |

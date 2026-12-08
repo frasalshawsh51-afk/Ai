@@ -1,5 +1,5 @@
 /*
- * «يصير» component foundations for the example interfaces (static HTML).
+ * «كريتيفيا أكاديمي» component foundations for the example interfaces (static HTML).
  * Same anatomy, states and tokens as the app components in app/src/components/ui/ (DESIGN_SYSTEM.md §5).
  * Uses tokens only (../tokens.css). Logical properties only, so RTL and LTR share every rule.
  */
@@ -39,8 +39,11 @@ code, kbd, .code { font-family: var(--font-code); font-size: 0.9em; direction: l
 /* ── Header and footer shell ─────────────────────────────────────────── */
 .site-header { border-block-end: var(--border-width) solid var(--color-hairline); }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--header-height); }
-.brand-link { display: inline-flex; align-items: center; min-height: var(--tap-target-floor); color: var(--color-text); border-radius: var(--radius-sm); }
+.brand-link { display: inline-flex; align-items: center; min-height: var(--tap-target-floor); color: var(--color-text); text-decoration: none; border-radius: var(--radius-sm); }
 .brand-link img { height: 28px; width: auto; }
+/* Placeholder wordmark until brand/selected/logo/creativia-*.svg lands: plain text in Readex Pro 600. */
+.wordmark { font-family: var(--font-school); font-weight: var(--weight-semibold); font-size: 1.375rem; line-height: 1.2; color: var(--color-text); white-space: nowrap; }
+.wordmark__latin { display: block; font-size: var(--text-label); font-weight: var(--weight-medium); color: var(--color-text-muted); }
 .nav { display: none; gap: var(--space-1); }
 .nav a { display: inline-flex; align-items: center; min-height: var(--tap-target-floor); padding-inline: var(--space-3); color: var(--color-text); text-decoration: none; font-size: var(--text-label); font-weight: var(--weight-medium); border-radius: var(--radius-sm); }
 .nav a:hover { background: var(--color-quiet); }
@@ -50,10 +53,14 @@ code, kbd, .code { font-family: var(--font-code); font-size: 0.9em; direction: l
   .nav { display: flex; }
   .menu-btn { display: none; }
   .brand-link img { height: 32px; }
+  .wordmark { font-size: 1.625rem; }
 }
 .site-footer { margin-block-start: var(--space-16); border-block-start: var(--border-width) solid var(--color-hairline); padding-block: var(--space-8) var(--space-10); font-size: var(--text-label); color: var(--color-text-muted); }
 .site-footer__inner { display: grid; gap: var(--space-4); }
-.site-footer a { color: var(--color-text); }
+.site-footer p { margin: 0; }
+.site-footer a { display: inline-flex; align-items: center; min-height: var(--tap-target-floor); color: var(--color-text); }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); margin: 0; padding: 0; list-style: none; }
+.site-footer__name { display: grid; gap: 2px; }
 
 /* ── Button ──────────────────────────────────────────────────────────── */
 .btn {
@@ -102,16 +109,25 @@ code, kbd, .code { font-family: var(--font-code); font-size: 0.9em; direction: l
 .tag--missing.tag--what { border-color: var(--color-line-what); background: transparent; }
 
 /* ── Source labels: what a result is ────────────────────────────────── */
+/* Real result: a solid square marker + text (long metadata wraps freely).
+   Prepared simulation: a dashed pill. School template: a dotted pill. The words always carry the meaning. */
 .source {
-  display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; max-width: 100%;
-  padding: 3px 10px; border: var(--border-width-field) solid var(--color-text); border-radius: var(--radius-sm);
-  font-size: var(--text-label); line-height: 1.45; font-weight: var(--weight-medium); color: var(--color-text); background: var(--color-raised);
+  display: inline-block; max-width: 100%; margin: 0;
+  font-size: var(--text-label); line-height: 1.45; font-weight: var(--weight-regular); color: var(--color-text);
 }
 .source__kind { font-weight: var(--weight-semibold); }
-.source__meta { font-weight: var(--weight-regular); }
-.source--sim { border-style: dashed; border-color: var(--color-control-border); }
-.source--template { border-style: dotted; border-color: var(--color-control-border); }
-.stage .source { background: transparent; color: var(--color-on-stage); border-color: var(--color-on-stage-muted); }
+.source__meta bdi { white-space: nowrap; }  /* a date or model id never breaks at its hyphens */
+.source__kind::before {
+  content: ''; display: inline-block; width: 10px; height: 10px; margin-inline-end: 8px; border-radius: 2px;
+  background: currentColor; vertical-align: 0.02em;
+}
+.source--sim, .source--template {
+  display: inline-flex; align-items: center; padding: 2px 12px; border: var(--border-width-field) dashed var(--color-control-border);
+  border-radius: var(--radius-pill); font-weight: var(--weight-medium); background: var(--color-raised);
+}
+.source--template { border-style: dotted; }
+.stage .source { color: var(--color-on-stage); }
+.stage .source--sim, .stage .source--template { background: transparent; border-color: var(--color-on-stage-muted); }
 .origin { margin: var(--space-2) 0 0; font-size: var(--text-label); line-height: 1.45; color: var(--color-text-muted); }
 .stage .origin { color: var(--color-on-stage-muted); }
 .unverified { display: inline-block; padding: 0 6px; border: var(--border-width-field) dashed var(--color-control-border); border-radius: var(--radius-mark); font-size: var(--text-label); font-weight: var(--weight-medium); }
@@ -175,6 +191,8 @@ code, kbd, .code { font-family: var(--font-code); font-size: 0.9em; direction: l
 /* ── The result stage (only behind a fresh result) ─────────────────── */
 .stage { position: relative; background: var(--color-stage); color: var(--color-on-stage); border-radius: var(--radius-lg); padding: var(--space-3); }
 .stage__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2) var(--space-3); margin-block-end: var(--space-3); font-size: var(--text-label); line-height: 1.4; color: var(--color-on-stage-muted); }
+/* A stage that receives a connector keeps a free lane at its end side, so the line never crosses the label. */
+.stage--linked .stage__head { padding-inline-end: var(--connector-lane, 56px); }
 .shot { position: relative; margin: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--color-raised); }
 .shot img { width: 100%; height: auto; }
 .shot--crop img { height: 100%; object-fit: cover; object-position: top center; }

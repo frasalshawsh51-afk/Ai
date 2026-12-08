@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ماذا تريد أن تصنع اليوم؟ | كريتيفيا أكاديمي</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  /* Homepage layout. Phone: question → destinations → «ما أعرف…» → example → button. Desktop: choice beside the example. */
+  .home { padding-block: var(--space-2) var(--space-8); }
+  .home__grid { display: grid; grid-template-areas: 'choose' 'go' 'example'; gap: var(--space-4); }
+  .home__choose { grid-area: choose; min-width: 0; }
+  .home__example { grid-area: example; min-width: 0; }
+  .home__go { grid-area: go; }
+  .home__q { margin-block-start: var(--space-2); }
+  .home__sub { margin: var(--space-1) 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-body); line-height: 1.5; }
+  .notsure__sub { display: none; }
+  .tail { white-space: nowrap; }
+  .honesty { margin-block-start: var(--space-16); display: grid; gap: var(--space-3); }
+  .honesty__list { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin: var(--space-2) 0 0; padding: 0; list-style: none; align-items: center; }
+
+  /* The example shown for the chosen destination (CSS only: works without JavaScript). */
+  .example, .go { display: none; }
+  .home:has(#d-images:checked) [data-dest='images'],
+  .home:has(#d-web:checked) [data-dest='web'],
+  .home:has(#d-video:checked) [data-dest='video'],
+  .home:has(#d-content:checked) [data-dest='content'],
+  .home:has(#d-agents:checked) [data-dest='agents'],
+  .home:has(#d-project:checked) [data-dest='project'] { display: block; }
+  .home:has(#d-web:checked) .go[data-dest='web'], .home:has(#d-images:checked) .go[data-dest='images'],
+  .home:has(#d-video:checked) .go[data-dest='video'], .home:has(#d-content:checked) .go[data-dest='content'],
+  .home:has(#d-agents:checked) .go[data-dest='agents'], .home:has(#d-project:checked) .go[data-dest='project'] { display: inline-flex; }
+  .example__sheet { margin-block-end: var(--space-5); }
+  .example__sheet .sheet__label { flex-wrap: wrap; }
+  .example .sentence { font-size: 1.375rem; line-height: 1.7; }
+  .example .stage { padding: var(--space-3); }
+  .example .stage__head { margin-block-end: var(--space-2); }
+  .result-img { aspect-ratio: var(--ar-phone); }
+  .result-img img { height: 100%; object-fit: cover; object-position: var(--pos-phone); }
+  .result-img .region { inset: var(--inset-phone); }
+  .result-text { background: var(--color-raised); color: var(--color-text); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--text-label); line-height: 1.6; }
+  .result-text p { margin: 0; }
+  .result-text .region { inset: var(--inset-phone); }
+  .result-text__title { position: relative; font-size: 1.125rem; font-weight: var(--weight-bold); margin-block-end: var(--space-1) !important; }
+  .file-excerpt { direction: ltr; text-align: left; background: var(--color-raised); color: var(--color-text); border-radius: var(--radius-md); padding: var(--space-3); font-family: var(--font-code); font-size: var(--text-code); line-height: 1.55; white-space: pre-wrap; margin: 0; }
+  .file-excerpt .ar { direction: rtl; unicode-bidi: isolate; font-family: var(--font-school); }
+  .strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-2); }
+  .strip figure { margin: 0; border-radius: var(--radius-sm); overflow: hidden; background: var(--color-raised); aspect-ratio: 3 / 4; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .strip .file { display: grid; place-items: center; align-content: center; gap: var(--space-1); color: var(--color-text); font-size: var(--text-label); }
+  .strip .file code { font-size: var(--text-code); }
+
+  @media (min-width: 900px) {
+    .home { padding-block: var(--space-8) var(--space-12); }
+    .home__grid { grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'choose example' 'go example'; column-gap: var(--space-12); row-gap: var(--space-5); align-items: start; }
+    .home__q { margin-block-start: 0; }
+    .home__sub { margin-block: var(--space-2) var(--space-6); }
+    .notsure__sub { display: block; }
+    .notsure { min-height: 64px; }
+    .home__go { align-self: start; }
+    .go.btn { width: auto; min-width: 17rem; }
+    .example .sentence { font-size: var(--text-sentence); }
+    .example .stage { padding: var(--space-4); }
+    .result-img { aspect-ratio: var(--ar-desktop, var(--ar-phone)); }
+    .result-img img { object-position: var(--pos-desktop, var(--pos-phone)); }
+    .result-img .region, .result-text .region { inset: var(--inset-desktop, var(--inset-phone)); }
+    .result-text { font-size: var(--text-body); padding: var(--space-5) var(--space-6); }
+    .result-text__title { font-size: 1.625rem; }
+  }
+</style>
+</head>
+<body>
+<script src="../src/icons.js"></script>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand-link" href="#"><span class="wordmark">كريتيفيا أكاديمي</span></a>
+    <nav class="nav" aria-label="الرئيسية"><a href="#">استوديو البرومبت</a><a href="#">دليل الأدوات</a></nav>
+    <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main class="container home" data-connect-root>
+  <div class="home__grid">
+    <div class="home__choose">
+      <h1 class="t-display home__q" data-measure="question">ماذا تريد أن تصنع اليوم؟</h1>
+      <p class="home__sub">ابدأ بفكرتك. تعلّم وأنت تصنعها.</p>
+      <fieldset class="dest" data-measure="destinations">
+        <legend class="visually-hidden">اختر ما تريد صنعه، ويتغيّر المثال تحته</legend>
+        <div class="dest__grid">
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-images" value="images">
+            <span class="dest__thumb"><img src="../assets/results/ideas-poster-portrait.jpg" alt=""></span>
+            <span class="dest__title">تصميم الصور والهوية</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-web" value="web" checked>
+            <span class="dest__thumb"><img src="../assets/results/cafe-satr-with-files-390.jpg" alt=""></span>
+            <span class="dest__title">بناء المواقع</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-video" value="video">
+            <span class="dest__thumb"><img src="../assets/results/ideas-video-frame-1.jpg" alt="" style="object-position: center 45%"></span>
+            <span class="dest__title">صناعة الفيديو</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-content" value="content">
+            <span class="dest__thumb"><svg class="icon" aria-hidden="true"><use href="#i-content"/></svg></span>
+            <span class="dest__title">كتابة المحتوى</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-agents" value="agents">
+            <span class="dest__thumb"><svg class="icon" aria-hidden="true"><use href="#i-agents"/></svg></span>
+            <span class="dest__title">الوكلاء الأذكياء</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+          <label class="dest__tile"><input class="dest__input" type="radio" name="dest" id="d-project" value="project">
+            <span class="dest__thumb"><img src="../assets/results/ideas-exhibition-page-390.jpg" alt=""></span>
+            <span class="dest__title">مشروع متكامل</span><span class="dest__check" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span></label>
+        </div>
+      </fieldset>
+      <a class="notsure" href="#" data-measure="notsure"><svg class="icon" aria-hidden="true"><use href="#i-notsure"/></svg>
+        <span class="notsure__title">ما أعرف من وين أبدأ<span class="notsure__sub">ثلاثة أسئلة، ونقترح لك أول خطوة</span></span>
+        <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div>
+
+    <div class="home__go" data-measure="button">
+      <a class="btn btn--block go" data-dest="images" href="#">ابدأ بالصور<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a class="btn btn--block go" data-dest="web" href="#">ابدأ بالمواقع<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a class="btn btn--block go" data-dest="video" href="#">ابدأ بالفيديو<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a class="btn btn--block go" data-dest="content" href="#">ابدأ بالمحتوى<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a class="btn btn--block go" data-dest="agents" href="#">ابدأ بالوكلاء<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+      <a class="btn btn--block go" data-dest="project" href="#">ابدأ مشروعك<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+    </div>
+
+    <div class="home__example" data-measure="example">
+      <!-- Websites: a genuine Claude Code run (runs/context-demo, «with project files»). -->
+      <section class="example connect-scope" data-dest="web" aria-label="مثال: صفحة مقهى">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>الطلب كما كُتب</span><span class="filechip"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>مع ملفات المشروع</span></p>
+          <p class="sentence">سوّ لي <mark class="part part--what" data-link="web-what" data-active>صفحة تعريفية</mark> <span class="tail">لمقهاي<span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked" data-measure="stage">
+          <div class="stage__head"><span class="source"><span class="source__kind">نتيجة حقيقية</span> <span class="source__meta">— <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">claude-sonnet-5-5</bdi>، <bdi dir="ltr">2026-12-08</bdi></span></span></div>
+          <figure class="shot result-img" style="--ar-phone: 390 / 190; --pos-phone: 50% 5%; --inset-phone: 13% 7% 10% 7%; --ar-desktop: 1280 / 900; --pos-desktop: 50% 0%; --inset-desktop: 7% 28% 59% 28%">
+            <picture><source media="(min-width: 900px)" srcset="../assets/results/cafe-satr-with-files-1280.jpg"><img src="../assets/results/cafe-satr-with-files-390.jpg" alt="صفحة «مقهى سطر»: العنوان، وتحته «قهوة مختصة، ومكان هادئ تذاكر فيه»."></picture>
+            <span class="region region--what" data-target="web-what" data-anchor="end"></span>
+          </figure>
+        </div>
+        <p class="connect-desc visually-hidden">«صفحة تعريفية» صنعت: واجهة صفحة «مقهى سطر» بعنوانها وسطرها التعريفي.</p>
+      </section>
+
+      <!-- Images: a prepared pairing (simulation) around a poster drawn in code by the school. -->
+      <section class="example connect-scope" data-dest="images" aria-label="مثال: إعلان">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>مثال</span></p>
+          <p class="sentence">إعلان لمعرض الأفكار <span class="tail"><mark class="part part--style" data-link="img-style" data-active>بألوان ليلية هادئة</mark><span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked">
+          <div class="stage__head"><span class="source source--sim">محاكاة جاهزة</span><span>الصورة: رسم بالكود من المدرسة</span></div>
+          <figure class="shot result-img" style="--ar-phone: 1080 / 560; --pos-phone: 50% 4%; --inset-phone: 6% 4% 6% 4%; --ar-desktop: 1080 / 700">
+            <img src="../assets/results/ideas-poster-portrait.jpg" alt="إعلان «معرض الأفكار» بخلفية نيلية وعنوان أبيض وأخضر فاتح.">
+            <span class="region region--style" data-target="img-style" data-anchor="end"></span>
+          </figure>
+        </div>
+        <p class="connect-desc visually-hidden">«بألوان ليلية هادئة» صنعت: خلفية الإعلان النيلية.</p>
+      </section>
+
+      <!-- Video: a prepared pairing around a frame of the school's code-drawn video. -->
+      <section class="example connect-scope" data-dest="video" aria-label="مثال: مشهد">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>مثال</span></p>
+          <p class="sentence">مشهد افتتاحي: <mark class="part part--what" data-link="vid-what" data-active>الرقم 30 بخط كبير</mark> في وسط <span class="tail">الإطار<span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked">
+          <div class="stage__head"><span class="source source--sim">محاكاة جاهزة</span><span>الإطار: رسم بالكود من المدرسة</span></div>
+          <figure class="shot result-img" style="--ar-phone: 1080 / 560; --pos-phone: 50% 50%; --inset-phone: 18% 12% 18% 12%; --ar-desktop: 1080 / 760">
+            <img src="../assets/results/ideas-video-frame-1.jpg" alt="إطار من فيديو «معرض الأفكار»: بطاقة كبيرة فيها «30 مشروعًا صغيرًا صنعها مبتدئون».">
+            <span class="region region--what" data-target="vid-what" data-anchor="end"></span>
+          </figure>
+        </div>
+        <p class="connect-desc visually-hidden">«الرقم 30 بخط كبير» صنع: البطاقة في وسط الإطار.</p>
+      </section>
+
+      <!-- Content: a genuine run (previous course, demo-runs/l04-change). -->
+      <section class="example connect-scope" data-dest="content" aria-label="مثال: نص لأعلى صفحة">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>الطلب كما كُتب</span></p>
+          <p class="sentence">غيّر العنوان فقط ليصبح <span class="tail"><mark class="part part--style" data-link="txt-style" data-active>سؤالًا يخاطب الزائر</mark><span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked">
+          <div class="stage__head"><span class="source"><span class="source__kind">نتيجة حقيقية</span> <span class="source__meta">— <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">claude-sonnet-5-5</bdi>، <bdi dir="ltr">2026-12-08</bdi></span></span></div>
+          <div class="result-text" style="--inset-phone: -4px -6px; position: relative">
+            <p class="result-text__title"><span class="region region--style" data-target="txt-style" data-anchor="end"></span>العنوان: هل تبحث عن فكرة لمشروعك القادم؟</p>
+            <p>الوصف: اكتشف 30 مشروعًا صغيرًا صنعها مبتدئون، في معرض ليوم واحد… <span class="t-muted">(مقتطف)</span></p>
+          </div>
+          <p class="origin">تشغيل Claude Code في وضع الطباعة، بلا أدوات، بديلًا عن محادثة Claude.</p>
+        </div>
+        <p class="connect-desc visually-hidden">«سؤالًا يخاطب الزائر» غيّر: العنوان وحده، والوصف بقي كما هو.</p>
+      </section>
+
+      <!-- Agents: a rules file from the school's template (not an AI output). -->
+      <section class="example connect-scope" data-dest="agents" aria-label="مثال: ملف قواعد لوكيل">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>مثال</span></p>
+          <p class="sentence">اكتب لوكيلك <span class="tail"><mark class="part part--what" data-link="ag-what" data-active>أين يعمل وماذا لا يغيّر</mark><span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked">
+          <div class="stage__head"><span class="source source--template">من قالب داخل المدرسة</span><bdi dir="ltr">AGENTS.md</bdi></div>
+          <div style="position: relative">
+            <pre class="file-excerpt"><span class="ar">## أين تعمل</span>
+<span class="ar">- اعمل داخل هذا المجلد فقط، ولا تعدّل أي ملف خارجه.</span>
+<span class="ar">- اقرأ PROJECT_BRIEF.md قبل أي تعديل.</span></pre>
+            <span class="region region--what" data-target="ag-what" data-anchor="end" style="inset: 2px"></span>
+          </div>
+        </div>
+        <p class="connect-desc visually-hidden">«أين يعمل وماذا لا يغيّر» صار: قسم «أين تعمل» في ملف القواعد.</p>
+      </section>
+
+      <!-- Complete project: page, poster and rules of one training project. -->
+      <section class="example connect-scope" data-dest="project" aria-label="مثال: مشروع واحد">
+        <div class="sheet example__sheet">
+          <p class="sheet__label"><span>مثال</span></p>
+          <p class="sentence">مشروع واحد: <span class="tail"><mark class="part part--what" data-link="pr-what" data-active>صفحة وإعلان وملف قواعد</mark><span class="caret" aria-hidden="true"></span></span></p>
+        </div>
+        <div class="stage stage--linked">
+          <div class="stage__head"><span class="source source--sim">بيانات تدريبية: معرض الأفكار</span></div>
+          <div class="strip" style="position: relative">
+            <figure><img src="../assets/results/ideas-exhibition-page-390.jpg" alt="صفحة «معرض الأفكار» على الجوال، بناها Claude Code."></figure>
+            <figure><img src="../assets/results/ideas-poster-portrait.jpg" alt="إعلان «معرض الأفكار»، رسم بالكود من المدرسة."></figure>
+            <figure class="file"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><code>AGENTS.md</code></figure>
+            <span class="region region--what" data-target="pr-what" data-anchor="end" style="inset: 0"></span>
+          </div>
+          <p class="origin">الصفحة: نتيجة حقيقية من Claude Code. الإعلان: رسم بالكود من المدرسة.</p>
+        </div>
+        <p class="connect-desc visually-hidden">«صفحة وإعلان وملف قواعد» صارت: ثلاثة أجزاء لمشروع واحد.</p>
+      </section>
+    </div>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__name"><span class="wordmark">كريتيفيا أكاديمي</span><span class="wordmark__latin" lang="en" dir="ltr">Creativia Academy</span></p>
+    <p>تقدّمك محفوظ في متصفحك فقط، ولا نطلب حسابًا.</p>
+    <p>المؤسس والمدرّب: فراس الشاوش</p>
+    <nav aria-label="روابط التذييل"><ul class="site-footer__links"><li><a href="#">عن المدرسة</a></li><li><a href="#">دليل الأدوات</a></li><li><a href="#">امسح بياناتي</a></li></ul></nav>
+  </div>
+</footer>
+<script src="../src/connect.js"></script>
+<script>
+  // Render helper: «#d-content» in the URL selects that destination (used for the second render only).
+  if (location.hash.startsWith('#d-')) { const r = document.querySelector(location.hash); if (r) r.checked = true; }
+</script>
+</body>
+</html>
