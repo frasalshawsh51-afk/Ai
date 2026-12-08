@@ -15,7 +15,7 @@
   .home__example { grid-area: example; min-width: 0; }
   .home__go { grid-area: go; }
   .home__q { margin-block-start: var(--space-2); }
-  .home__sub { margin: var(--space-1) 0 var(--space-4); color: var(--color-text-muted); font-size: var(--text-body); line-height: 1.5; }
+  .home__sub { margin: var(--space-2) 0 var(--space-5); }
   .notsure__sub { display: none; }
   .tail { white-space: nowrap; }
   .honesty { margin-block-start: var(--space-16); display: grid; gap: var(--space-3); }
@@ -53,10 +53,10 @@
   .strip .file code { font-size: var(--text-code); }
 
   @media (min-width: 900px) {
-    .home { padding-block: var(--space-8) var(--space-12); }
-    .home__grid { grid-template-columns: minmax(0, 33rem) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'choose example' 'go example'; column-gap: var(--space-12); row-gap: var(--space-5); align-items: start; }
+    .home { padding-block: var(--space-16) var(--space-16); }
+    .home__grid { grid-template-columns: minmax(0, 34rem) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'choose example' 'go example'; column-gap: var(--space-16); row-gap: var(--space-6); align-items: start; }
     .home__q { margin-block-start: 0; }
-    .home__sub { margin-block: var(--space-2) var(--space-6); }
+    .home__sub { margin-block: var(--space-4) var(--space-10); }
     .notsure__sub { display: block; }
     .notsure { min-height: 64px; }
     .home__go { align-self: start; }
@@ -75,7 +75,7 @@
 <script src="../src/icons.js"></script>
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand-link" href="#"><span class="wordmark">كريتيفيا أكاديمي</span></a>
+    <a class="brand-link" href="#"><span class="wordmark"><b>كريتيفيا</b> أكاديمي</span></a>
     <nav class="nav" aria-label="الرئيسية"><a href="#">استوديو البرومبت</a><a href="#">دليل الأدوات</a></nav>
     <button class="menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
@@ -85,7 +85,7 @@
   <div class="home__grid">
     <div class="home__choose">
       <h1 class="t-display home__q" data-measure="question">ماذا تريد أن تصنع اليوم؟</h1>
-      <p class="home__sub">ابدأ بفكرتك. تعلّم وأنت تصنعها.</p>
+      <p class="t-lead home__sub">ابدأ بفكرتك. تعلّم وأنت تصنعها.</p>
       <fieldset class="dest" data-measure="destinations">
         <legend class="visually-hidden">اختر ما تريد صنعه، ويتغيّر المثال تحته</legend>
         <div class="dest__grid">
@@ -231,7 +231,7 @@
 </main>
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <p class="site-footer__name"><span class="wordmark">كريتيفيا أكاديمي</span><span class="wordmark__latin" lang="en" dir="ltr">Creativia Academy</span></p>
+    <p class="site-footer__name"><span class="wordmark"><b>كريتيفيا</b> أكاديمي</span><span class="wordmark__latin" lang="en" dir="ltr">Creativia Academy</span></p>
     <p>تقدّمك محفوظ في متصفحك فقط، ولا نطلب حسابًا.</p>
     <p>المؤسس والمدرّب: فراس الشاوش</p>
     <nav aria-label="روابط التذييل"><ul class="site-footer__links"><li><a href="#">عن المدرسة</a></li><li><a href="#">دليل الأدوات</a></li><li><a href="#">امسح بياناتي</a></li></ul></nav>

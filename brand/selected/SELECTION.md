@@ -22,7 +22,7 @@ Both reviews independently chose B, with C second. Neither is user testing.
 
 ## Required fixes before B becomes the design system (both reviews)
 1. **Phone homepage:** the five destinations must start on the first screen (today the first card starts at 945 px on an 844 px screen). Replace the three chips with a five-destination selector that changes the example. Borrow C's 2×2 tile + «ما أعرف من وين أبدأ» row + button layout, redrawn in B's style (small made results on light frames, no doodles).
-2. **Real-looking results:** no flat placeholder drawings inside the stage. Use genuine outputs we own (Claude Code-built pages from `runs/` and the old course's website runs) or licensed photos; keep «محاكاة جاهزة» / «نتيجة حقيقية — الأداة، النموذج، التاريخ» labels.
+2. **Real-looking results:** no flat placeholder drawings inside the stage. Use genuine outputs we own (Claude Code-built pages from `runs/` and the old course's website runs) or licensed photos; keep «محاكاة مُعدّة» / «نتيجة حقيقية — الأداة، النموذج، التاريخ» labels.
 3. **Accessibility:** focus as `outline` (chips lost it to box-shadow); tap targets ≥ 44–48 px; teaching labels ≥ 16 px; unfilled progress segments ≥ 3:1; connector descriptions tested with a screen reader.
 4. **Colour load on phones:** at most one tint, one line colour and the cobalt on a phone screen; the dark stage only behind a result and ≤ 30% of the first screen; never a page background.
 5. **Logo and device to production grade:** custom lettering for «يصير» (not stock Readex with a plain caret); an app icon that is not a generic text cursor; the connector as a robust component (one active line on phones, fixed routing, never crossing, reduced-motion end state).

@@ -1,0 +1,177 @@
+---
+title: خلّنا نبني أول موقع لك
+summary: من فكرة في سطر إلى موجز صفحة ومجلد مشروع وطلب جاهز لوكيل البرمجة، بلا حساب.
+level: 1
+minutes: 6
+---
+
+import LessonStepper from '@/exercises/lesson-stepper/LessonStepper';
+import Deeper from '@/exercises/lesson-stepper/Deeper';
+import DevicePreview from '@/exercises/device-preview/DevicePreview';
+import MarkdownLive from '@/exercises/markdown-live/MarkdownLive';
+import BeforeAfter from '@/exercises/before-after/BeforeAfter';
+import PageSketch from '@/exercises/before-after/PageSketch';
+import FileTree from '@/exercises/file-tree/FileTree';
+import PromptBox from '@/exercises/prompt-box/PromptBox';
+import { SourceLabel } from '@/exercises/shared/SourceLabel';
+import { WEBSITE_RUN, P15, myPageFolder, briefTemplate, buildPromptTemplate } from './_shared/website';
+import { toolFacts, toolHref, lessonHref, media } from './_shared/tools';
+
+export const facts = await toolFacts({
+  ccAccount: 'claude-code.account_required',
+  codexAccount: 'openai-codex.account_required',
+  checked: 'claude-code.verified_on',
+});
+
+<LessonStepper client:load lessonId="website-01">
+<div slot="result">
+
+### صفحة كاملة من طلب عربي
+
+كتبنا لوكيل برمجة 8 أسطر بالعربي ومعها موجز ونصوص، فبنى هذه الصفحة. بدّل بين الجوال والكمبيوتر.
+
+<DevicePreview client:load title="صفحة معرض الأفكار، بيانات تدريبية" src={media('website-01/page-final/index.html')} source={WEBSITE_RUN} />
+
+الصورة داخل الصفحة رسم بالكود من المدرسة، لا صورة فوتوغرافية ولا صورة مولّدة.
+
+<Deeper summary="كيف انصنعت؟">
+
+بنى Claude Code الصفحة في 52 ثانية من البرومبت P15 وملفات المشروع. ثم وجدنا فيها مشكلتين، وطلبنا إصلاح كل واحدة وحدها. نعرض التجربة كاملة في الدرس 3.
+
+**البرومبت P15 كما أرسلناه:**
+
+<blockquote style={{ whiteSpace: 'pre-line' }}>{P15}</blockquote>
+
+قرأ الوكيل `AGENTS.md` و`brief.md` و`copy.txt` و`images/alt.txt` والصورة، ثم كتب `index.html` و`styles.css` و`REPORT.md`.
+
+</Deeper>
+
+</div>
+<div slot="idea">
+
+### أنت تصف، والوكيل يكتب، وأنت تراجع
+
+لا تحتاج أن تكتب الكود بنفسك. تحتاج أن تعرف ماذا تريد، وأن تقوله بوضوح، ثم تراجع ما كتبه الوكيل.
+
+في كل صفحة تعريفية ثلاثة أجزاء تملؤها أنت:
+
+1. **العنوان:** ماذا تقدّم، ولمن.
+2. **الوصف:** ما يحتاج الزائر أن يعرفه.
+3. **الزر:** الفعل الواحد المطلوب منه.
+
+في صفحة المعرض: العنوان سؤال للزائر، والوصف فيه الموعد والمكان، والزر «اعرف تفاصيل الزيارة».
+
+</div>
+<div slot="tool">
+
+### الأداة: وكيل برمجة
+
+هذا الدرس لا يحتاج حسابًا. في الدرس القادم يبني صفحتك وكيل برمجة مثل Claude Code، ومن ليس عنده حساب يكمل بملفات جاهزة من تجربة حقيقية.
+
+- <a href={toolHref('claude-code')}>بطاقة <bdi>Claude Code</bdi></a>، طريقنا الأساسي: {facts.ccAccount.text}
+- <a href={toolHref('openai-codex')}>بطاقة <bdi>Codex</bdi></a>، البديل من OpenAI: {facts.codexAccount.text}
+
+تحققنا من هذه الشروط في {facts.checked.text}.
+
+</div>
+<div slot="try">
+
+### وش فكرة صفحتك؟
+
+املأ ما بين القوسين في موجز صفحتك، وانظر إليه مرتبًا في «الشكل». اكتب ما تعرفه فقط؛ ما لا تعرفه يبقى فارغًا، ولا نخترعه.
+
+ما تكتبه يبقى في متصفحك فقط. لا تكتب هنا رقم جوالك؛ أضفه بنفسك في الملف لاحقًا.
+
+أمثلة للفكرة: مقهى صغير في الحي، أو معرض أعمالي في التصميم، أو ورشة خط عربي للمبتدئين.
+
+<SourceLabel source={{ kind: 'template', note: 'قالب من المدرسة تملؤه بكلماتك، بدون ذكاء اصطناعي.' }} />
+
+<MarkdownLive client:load fileName="brief.md" initial={briefTemplate} trainingData={false} headingOffset={3} />
+
+حين تنتهي، حمّل الملف. الخطوة الجاية: نحسّن الزر.
+
+</div>
+<div slot="improve">
+
+### أي زر يقول للزائر ماذا يحدث؟
+
+نفس الصفحة مرتين، والفرق في الزر فقط. حرّك الشريط، أو اضغط «قبل» و«بعد».
+
+<SourceLabel source={{ kind: 'template', note: 'رسم تخطيطي من المدرسة لمقهى تدريبي، بدون ذكاء اصطناعي.' }} trainingData />
+
+<BeforeAfter
+  client:load
+  beforeText="الزر يقول «اضغط هنا»، ولا يذكر ماذا يحدث بعد الضغط."
+  afterText="الزر يقول «اعرف موقعنا»، فيعرف الزائر إلى أين يذهب."
+  beforeNote="زر لا يسمّي النتيجة"
+  afterNote="زر يسمّي النتيجة"
+>
+<div slot="before"><PageSketch title="مقهى الحي" text="قهوة مختصة قريبة منك، ومكان هادئ للقراءة." button="اضغط هنا" /></div>
+<div slot="after"><PageSketch title="مقهى الحي" text="قهوة مختصة قريبة منك، ومكان هادئ للقراءة." button="اعرف موقعنا" /></div>
+</BeforeAfter>
+
+إذا كان زرك «اضغط هنا» أو «المزيد» أو «إرسال»، فغيّره في موجزك إلى فعل يسمّي النتيجة، مثل «احجز مقعدك» أو «شاهد أعمالي». زر صفحة المعرض الحقيقية: «اعرف تفاصيل الزيارة».
+
+### ملفاتك وطلبك للوكيل جاهزة
+
+هذا مجلد صفحتك: الموجز والنصوص وقواعد الوكيل. افتح كل ملف لترى لماذا هو هنا، ومن يقرؤه.
+
+<FileTree client:load project={myPageFolder} headingLevel={4} />
+
+حمّل الملفات الأربعة، وضعها في مجلد واحد اسمه `my-page`:
+
+- <a href={media('website-01/my-page/brief.md')} download="brief.md">brief.md</a>: املأه، أو ضع بدله الملف الذي حمّلته من الخطوة السابقة.
+- <a href={media('website-01/my-page/copy.txt')} download="copy.txt">copy.txt</a>: نصوص صفحتك.
+- <a href={media('website-01/my-page/AGENTS.md')} download="AGENTS.md">AGENTS.md</a>: قواعد الوكيل.
+- <a href={media('website-01/my-page/CLAUDE.md')} download="CLAUDE.md">CLAUDE.md</a>: سطر يضيف القواعد إلى كل جلسة في Claude Code.
+
+وهذا طلب البناء للوكيل. غيّر ما بين القوسين، ثم انسخه.
+
+<SourceLabel source={{ kind: 'template', note: 'القالب نفسه جرّبناه على معرض الأفكار: Claude Code 2.1.337، claude-sonnet-5-5، 8 ديسمبر 2026.' }} />
+
+<PromptBox client:load label="طلب البناء" rows={9} initial={buildPromptTemplate} />
+
+</div>
+<div slot="apply">
+
+### راجع موجزك قبل أن يبني منه الوكيل
+
+الوكيل يبني مما تكتبه بالضبط. افتح `brief.md` واحكم عليه بهذه القائمة:
+
+- <label><input type="checkbox" /> فكرتي مكتوبة في سطر واحد واضح</label>
+- <label><input type="checkbox" /> جمهوري محدد، وليس «الجميع»</label>
+- <label><input type="checkbox" /> للزائر فعل واحد، وزر يسمّيه</label>
+- <label><input type="checkbox" /> كل معلومة في الموجز صحيحة ومؤكدة</label>
+- <label><input type="checkbox" /> لا رقم جوال ولا بيانات شخصية في الملفات</label>
+
+صار عندك موجز ومجلد وطلب جاهز. الخطوة الجاية: <a href={lessonHref('website-02')}>أول صفحة حقيقية</a>، تبنيها بـ Claude Code أو تفتحها من الملفات الجاهزة.
+
+</div>
+<div slot="deeper">
+
+<Deeper summary="صفحة واحدة أو موقع كامل؟">
+
+الصفحة التعريفية صفحة واحدة لهدف واحد، تدعو الزائر إلى فعل واحد. ابدأ بها، فهي أسرع في البناء والمراجعة. حين تنجح، تضيف صفحات أخرى بالطريقة نفسها: موجز، ثم بناء، ثم مراجعة.
+
+</Deeper>
+
+<Deeper summary="HTML وCSS وJavaScript في سطر">
+
+HTML يكتب محتوى الصفحة وترتيبها: العناوين والفقرات والأزرار. CSS يحدد شكلها: الألوان والمسافات وترتيبها على الجوال والحاسوب. JavaScript يضيف سلوكًا يتفاعل مع الزائر، وكثير من الصفحات البسيطة لا تحتاجه. زر الصفحة الحقيقية في الدرس رابط داخلي، بدون JavaScript.
+
+</Deeper>
+
+<Deeper summary="من وين أجيب أفكار للشكل؟">
+
+ابدأ بمراجع: صفحات أو صور أعجبتك. اكتب ما يعجبك فيها، وما لا يعجبك، وما تريد أن تأخذه منها لمشروعك. خذ الفكرة لا التصميم نفسه، ولا تنسخ شعارًا أو هوية علامة أخرى. نتدرب على تحليل المراجع في <a href={lessonHref('visual-01')}>مسار تصميم الصور</a>.
+
+</Deeper>
+
+<Deeper summary="أستخدم Codex بدل Claude Code؟">
+
+نعم، المجلد نفسه يصلح للأداتين. Codex يقرأ ملف AGENTS.md قبل أي عمل، وClaude Code يقرأ CLAUDE.md، وفيه سطر يضيف AGENTS.md نفسه. البرومبت أيضًا يصلح كما هو. تفاصيل الوصول والخطط في <a href={toolHref('openai-codex')}>بطاقة <bdi>Codex</bdi></a>.
+
+</Deeper>
+
+</div>
+</LessonStepper>

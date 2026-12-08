@@ -49,4 +49,4 @@ Routes: `/` (central question and the seven destinations), `/paths/<slug>/`, `/l
 
 ## 5. Rules for agents working in `app/`
 - Never start a dev server in an agent run; build and test the static output (`npm run build`, `npx playwright test`). Playwright starts and stops the static server itself.
-- Labels: prepared simulations say «محاكاة جاهزة»; stored real outputs show tool, model and date.
+- Labels: prepared simulations say «محاكاة مُعدّة» (CONTENT_GUIDELINES is authoritative for labels); stored real outputs show tool, model and date.
