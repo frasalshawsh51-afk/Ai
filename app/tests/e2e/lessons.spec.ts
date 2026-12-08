@@ -55,21 +55,22 @@ async function overflow(page: Page): Promise<number> {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
-/** Press Tab until «التالي» has focus (keyboard only), then Enter. */
-async function nextByKeyboard(page: Page): Promise<void> {
+/** Press Tab until «التالي» has focus (keyboard only), then Enter. Safari moves to buttons and links with Option+Tab. */
+async function nextByKeyboard(page: Page, browserName: string): Promise<void> {
+  const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   const next = page.locator('[data-exercise="lesson-stepper"] > div:last-child button', { hasText: /^التالي/ });
   for (let presses = 0; presses < 400; presses += 1) {
     if (await next.evaluate((button) => button === document.activeElement)) {
       await page.keyboard.press('Enter');
       return;
     }
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tab);
   }
   throw new Error('«التالي» was not reached with Tab');
 }
 
 for (const id of LESSONS) {
-  test(`${id}: loads, one h1, every step by keyboard, no overflow, axe clean`, async ({ page }, testInfo) => {
+  test(`${id}: loads, one h1, every step by keyboard, no overflow, axe clean`, async ({ page, browserName }, testInfo) => {
     test.setTimeout(120_000);
     const errors = collectPageErrors(page);
     const response = await page.goto(`/learn/${id}/`);
@@ -99,7 +100,7 @@ for (const id of LESSONS) {
         await visible.screenshot({ path: `${SHOT_DIR}${id}-${index + 1}-${key}.png` });
       }
       if (index < total - 1) {
-        await nextByKeyboard(page);
+        await nextByKeyboard(page, browserName);
         await expect(stepper.locator('section[data-step]:visible h2')).toBeFocused();
       }
     }

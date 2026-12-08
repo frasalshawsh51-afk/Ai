@@ -31,6 +31,8 @@ ARABIC = ['U+0600-06FF', 'U+0750-077F', 'U+08A0-08FF', 'U+FB50-FDFF', 'U+FE70-FE
 ARABIC_CORE = ['U+0600-06FF', 'U+FE70-FEFF', 'U+FDF2', 'U+FDFA']
 LATIN = ['U+0020-007E', 'U+00A0', 'U+00A9', 'U+00AB', 'U+00B7', 'U+00BB', 'U+00D7']
 LATIN_NO_LETTERS = ['U+0020-0040', 'U+005B-0060', 'U+007B-007E', 'U+00A0', 'U+00AB', 'U+00BB']
+# Global-ready Latin (English and other Latin-script languages later): Latin-1 Supplement + Latin Extended-A.
+LATIN_WIDE = ['U+0020-007E', 'U+00A0-00FF', 'U+0100-017F', 'U+0131', 'U+0152-0153', 'U+02C6', 'U+02DA', 'U+02DC', 'U+2122']
 PUNCT = ['U+200B-200F', 'U+2010-2015', 'U+2018-201F', 'U+2022', 'U+2026', 'U+202A-202E', 'U+2039-203A',
          'U+2060', 'U+2066-2069', 'U+2190-2193', 'U+2212', 'U+25CC']
 
@@ -41,7 +43,16 @@ JOBS = [
     # (where, family folder, source file, output file, axis limits, unicode ranges)
     # Display: Markazi Text (editorial naskh) for the wordmark, display, H1 and H2 at 28 px or more.
     (APP, 'markazitext', 'MarkaziText[wght].ttf', 'markazi-text/MarkaziText-arabic-latin-wght.woff2',
-     {'wght': (400, 700)}, ARABIC + LATIN + PUNCT),
+     {'wght': (400, 700)}, ARABIC_CORE + LATIN + PUNCT),
+    # Accented Latin for later languages, split out with unicode-range so Arabic pages never download it.
+    (APP, 'markazitext', 'MarkaziText[wght].ttf', 'markazi-text/MarkaziText-latin-ext-wght.woff2',
+     {'wght': (400, 700)}, ['U+00A0-00FF', 'U+0100-017F', 'U+0131', 'U+0152-0153', 'U+02C6', 'U+02DA', 'U+02DC', 'U+2122']),
+    # LTR (English) UI face and the learner's line in LTR: IBM Plex Sans upright and italic, width pinned to 100.
+    # Declared in tokens; browsers download them only on pages whose text uses them (lang="en").
+    (APP, 'ibmplexsans', 'IBMPlexSans[wdth,wght].ttf', 'ibm-plex-sans/IBMPlexSans-latin-wght.woff2',
+     {'wght': (400, 600), 'wdth': 100}, LATIN_WIDE + PUNCT),
+    (APP, 'ibmplexsans', 'IBMPlexSans-Italic[wdth,wght].ttf', 'ibm-plex-sans/IBMPlexSans-Italic-latin-wght.woff2',
+     {'wght': (400, 600), 'wdth': 100}, LATIN_WIDE + PUNCT),
     # Body and UI: IBM Plex Sans Arabic 400 and 600 (its Latin is IBM Plex Sans).
     (APP, 'ibmplexsansarabic', 'IBMPlexSansArabic-Regular.ttf', 'ibm-plex-sans-arabic/IBMPlexSansArabic-arabic-latin-400.woff2',
      None, ARABIC + LATIN + PUNCT),
