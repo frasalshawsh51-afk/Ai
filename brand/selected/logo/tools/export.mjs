@@ -8,7 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, '..');
 const SVG = path.join(ROOT, 'svg'), PNG = path.join(ROOT, 'png'), TEST = path.join(PNG, 'test');
 fs.mkdirSync(TEST, { recursive: true });
-const pw = await import(pathToFileURL('/Users/hsbhqrar/.openclaw/workspace/AI-Mastery-Arabic-Course/tools/node_modules/playwright-core/index.mjs').href);
+const pw = await import(new URL('../../../../app/node_modules/playwright-core/index.mjs', import.meta.url).href);
 const browser = await pw.chromium.launch();
 
 async function shot(svgFile, out, { w, h, scale = 1, bg = 'transparent' }) {
