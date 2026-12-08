@@ -20,6 +20,11 @@ Project: an Arabic-first interactive AI school (working folder name `ai-school`;
 | Tool facts (change often) | `research/tools/tools.json` + `research/tools/TOOLS.md` (every fact has a source URL and a check date) |
 | Architecture | `ARCHITECTURE.md` |
 
+## Repository (public)
+- This folder is the Git repository https://github.com/frasalshawsh51-afk/Ai (**public**, owner's request 2026-12-08 21:40). Anything you write here may be published.
+- Never write secrets, tokens, personal data, raw transcripts with session/request IDs, or absolute home paths (`/Users/...`). Use repo-relative paths; Playwright is imported from `app/node_modules/playwright-core`.
+- Do not run `git commit`, `git push` or change Git config. The lead agent commits and pushes.
+
 ## Hard rules
 - **Never invent:** tool facts, prices, ages, availability, trademarks, testimonials, learner results, demand, or AI outputs. A simulation is labelled as a prepared simulation. A real AI output is stored with its tool, model and date.
 - **Licences:** use only assets you may use (own work, OFL fonts, Unsplash under the Unsplash License, other clearly licensed sources). Record every external asset (source URL, author, licence, date) in `brand/assets/ASSET_REGISTER.md`.

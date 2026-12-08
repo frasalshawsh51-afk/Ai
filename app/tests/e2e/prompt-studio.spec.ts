@@ -181,8 +181,15 @@ test('choose a goal, tap the examples: the page shows golden G-1, line by line',
   // The label is text at the start of the block: no AI involved.
   await expect(root.locator('[data-source="template"]')).toContainText('من قالب داخل المدرسة');
   await expect(root.locator('[data-source="template"]')).toContainText('بدون ذكاء اصطناعي');
-  // The note before pasting is bound to the tool record, never typed from memory.
-  await expect(root.getByText('claude --permission-mode default')).toBeVisible();
+  // The note before pasting is bound to the tool record, never typed from memory:
+  // the expected text is read from the same research file the build read.
+  const records = JSON.parse(await readFile(new URL('../../../research/tools/tools.json', import.meta.url), 'utf8')) as {
+    tools: Array<{ id: string; install?: { start?: string } }>;
+  };
+  const start = records.tools.find((record) => record.id === 'claude-code')?.install?.start ?? '';
+  const manualMode = /claude --permission-mode \S+/.exec(start)?.[0];
+  if (manualMode) await expect(root.getByText(manualMode)).toBeVisible();
+  else await expect(root.getByText('[[tool:')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
