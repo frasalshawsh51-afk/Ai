@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يصير: ماذا تريد أن تصنع اليوم؟</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="results.css">
+<style>
+  .wrap { max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+  .topbar { max-width: 1200px; margin-inline: auto; }
+  .topbar nav { display: none; }
+  .hero { padding-top: 4px; }
+  .hero .sub { margin-top: 6px; color: var(--slate); }
+  .writer { margin-top: 22px; }
+  .lanes { height: 30px; }
+  .stage .cafe { margin-top: 2px; }
+  .after { display: grid; gap: 12px; margin-top: 16px; }
+  .becomes { justify-content: center; }
+  .notsure { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--tap); color: var(--ink); font-weight: 500; text-decoration: none; }
+  .notsure .icon { color: var(--line-who); }
+  .only-desk-strip { display: none; }
+  @media (min-width: 900px) { .only-desk-strip { display: grid; } }
+  /* destinations: an index of things you can make */
+  .dest { margin-top: 56px; padding-bottom: 56px; }
+  .dest ol { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+  .dest li a {
+    display: grid; grid-template-columns: 1fr 96px 24px; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none;
+  }
+  .dest .over { display: block; font-size: 14px; color: var(--slate); font-weight: 500; line-height: 1.4; }
+  .dest .line { display: block; font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .dest .thumb { width: 96px; }
+  .dest .go { color: var(--ink); }
+  .section-label { font-size: 15px; font-weight: 600; color: var(--slate); margin: 0 0 10px; }
+  @media (min-width: 900px) {
+    .topbar { height: 76px; }
+    .topbar nav { display: flex; }
+    .topbar .icon-btn { display: none; }
+    .logo svg { height: 34px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; padding-top: 28px; }
+    .hero-text { padding-top: 12px; }
+    .writer { margin-top: 36px; }
+    .lanes { display: none; }
+    .after { grid-template-columns: auto auto; justify-content: start; gap: 20px; margin-top: 28px; align-items: center; }
+    .becomes { justify-content: start; margin-top: 26px; }
+    .stage { padding: 20px; }
+    .cafe { padding: 18px 22px 22px; }
+    .cafe-hero { grid-template-columns: 1fr 170px; gap: 18px; padding-top: 22px; }
+    .cafe-hero h4 { font-size: 30px; }
+    .cafe-hero p { font-size: 17px; margin: 10px 0 16px; }
+    .cafe-btn { font-size: 15px; padding: 10px 18px; }
+    .cafe-art { width: 170px; height: 170px; }
+    .cafe-nav { font-size: 14px; } .cafe-nav b { font-size: 15px; }
+    .cafe-strip div { font-size: 14px; } .cafe-strip i { height: 56px; }
+    .dest { margin-top: 72px; }
+    .dest ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; border-top: 0; }
+    .dest li a { grid-template-columns: 1fr; gap: 12px; padding: 0; border: 0; }
+    .dest .thumb { width: 100%; order: -1; }
+    .dest .go { display: none; }
+    .dest .line { font-size: 20px; }
+    .section-label { margin-bottom: 16px; }
+  }
+  /* breakpoint-specific targets for the connector */
+  @media (max-width: 899px) { .only-h.region::before { opacity: 0; } }
+  @media (min-width: 900px) { .only-v.region::before { opacity: 0; } }
+
+  .part { white-space: nowrap; }
+  .cafe-hero { grid-template-columns: 104px 1fr; }
+  .cafe-art { width: 104px; height: 104px; }
+  .cafe-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--c-soft); background: #fff; padding: 3px 8px; border-radius: 6px; }
+  .cafe-hero h4 { font-size: 20px; }
+  .chip .icon { display: none; }
+  @media (min-width: 900px) {
+    .br-phone { display: none; }
+    .chip .icon { display: block; }
+    .cafe-art { order: 2; }
+    .cafe-hero { grid-template-columns: 1fr 170px; }
+    .cafe-copy { gap: 10px; }
+    .cafe-copy h4 { order: 1; } .eyebrow { order: 2; } .cafe-copy .cafe-btn { order: 3; margin-top: 8px; }
+    .eyebrow { font-size: 17px; font-weight: 500; padding: 2px 0; background: none; }
+    .hero-text { grid-column: 1; grid-row: 1; }
+    .hero-result { grid-column: 2; grid-row: 1 / span 2; }
+    .after { grid-column: 1; grid-row: 2; align-self: start; margin-top: 8px; }
+    .cafe-hero h4 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Route B «يصير» icon set. 24×24 grid, 1.75 stroke, round caps and joins, currentColor, no fills.
+       Text lines inside icons are right-aligned (Arabic reads from the right).
+       Direction: «next» and «back» are drawn RTL-native (next points left). In LTR contexts mirror them with .dir-mirror. -->
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15.5" cy="9" r="1.75"/><path d="M3 17l5.5-4.5 4.5 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-website" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M17.5 12.5h-9M17.5 16h-5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9.2L15 12l-4.5 2.8z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><circle cx="14.5" cy="8.5" r="2.75"/><path d="M9.5 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><circle cx="7.5" cy="9.5" r="2.25"/><path d="M9.2 14.3A4.5 4.5 0 0 0 3 18.5"/></symbol>
+  <symbol id="i-content" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5M16 12h-7M16 16h-4.5"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><path d="M21 7a2 2 0 0 0-2-2h-4l-2 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-notsure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.6a2.5 2.5 0 1 0-3.5 2.3c.6.3 1 .9 1 1.6v.6"/><path d="M12 17.2h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-try" viewBox="0 0 24 24"><path d="M8 5v14M6.5 5h3M6.5 19h3M20 9.5h-8M20 14.5h-5"/></symbol>
+  <symbol id="i-improve" viewBox="0 0 24 24"><path d="M20 8h-9M7 8H4M20 16h-3M13 16H4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5"/></symbol>
+  <symbol id="i-preview" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><rect x="12" y="4" width="9" height="5" rx="1"/><path d="M16.5 9v5a2 2 0 0 1-2 2H10"/><rect x="3" y="12.5" width="7" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg><!--/ICONS-->
+<header class="topbar">
+  <a class="logo" href="#" aria-label="يصير، الصفحة الرئيسية"><img src="logo/yseer-wordmark-light.svg" alt="يصير" style="height:30px;width:auto"></a>
+  <nav aria-label="الرئيسية"><a href="#">استوديو البرومبت</a><a href="#">دليل الأدوات</a></nav>
+  <button class="icon-btn" aria-label="القائمة"><svg class="icon"><use href="#i-menu"/></svg></button>
+</header>
+
+<main class="wrap">
+  <section class="hero connect-scope" id="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1 class="t-display">ماذا تريد أن تصنع اليوم؟</h1>
+        <p class="t-body sub">ابدأ بفكرتك. تعلّم وأنت تصنعها.</p>
+
+        <div class="writer">
+          <div class="sheet">
+            <div class="sheet-label"><span>مثال</span>
+              <span class="tags" style="margin:0"><span class="tag what">ماذا</span><span class="tag who">لمن</span></span>
+            </div>
+            <p class="sentence" aria-label="مقهى صغير في الرياض يقدّم قهوة مختصة للطلاب">مقهى صغير في الرياض يقدّم <br class="br-phone"><mark class="part what" data-link="k1" data-drop="30" data-lane="1">قهوة مختصة</mark> <mark class="part who" data-link="k2" data-drop="16" data-lane="0">للطلاب</mark><span class="caret" aria-hidden="true"></span></p>
+          </div>
+        </div>
+        <div class="lanes" aria-hidden="true"></div>
+      </div>
+
+      <div class="hero-result">
+        <div class="stage" aria-label="محاكاة جاهزة لصفحة مقهى">
+          <div class="stage-head"><span>صفحة المقهى</span><span class="sim">محاكاة جاهزة</span></div>
+          <div class="cafe">
+            <div class="cafe-nav"><b>مقهى</b><span><span>القائمة</span><span>الموقع</span></span></div>
+            <div class="cafe-hero">
+              <div class="cafe-art region what only-v" data-target="k1" data-anchor="center" aria-label="صورة كوب القهوة">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><path d="M48 20c-5 6 5 10 0 16M60 16c-5 7 5 11 0 18M72 20c-5 6 5 10 0 16" fill="none" stroke="#8A4B2A" stroke-width="3" stroke-linecap="round" opacity=".6"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><ellipse cx="58" cy="91" rx="31" ry="5" fill="#E9DDCB"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg>
+              </div>
+              <div class="cafe-copy">
+                <span class="eyebrow region who" data-target="k2" data-anchor="right">مكان هادئ للمذاكرة</span>
+                <h4 class="region what only-h" data-target-h="k1">قهوة مختصة في الرياض</h4>
+                <span class="cafe-btn">اطلب الآن</span>
+              </div>
+            </div>
+            <div class="cafe-strip only-desk-strip"><div><i></i>قهوة اليوم</div><div><i></i>مشروب بارد</div><div><i></i>حلى</div></div>
+          </div>
+        </div>
+
+        <div class="chips becomes" role="group" aria-label="كلامك يصير" style="margin-top:14px">
+          <span class="lead">كلامك يصير:</span>
+          <button class="chip" aria-pressed="true"><svg class="icon"><use href="#i-website"/></svg>موقع</button>
+          <button class="chip" aria-pressed="false"><svg class="icon"><use href="#i-images"/></svg>صورة</button>
+          <button class="chip" aria-pressed="false"><svg class="icon"><use href="#i-video"/></svg>مشهد</button>
+        </div>
+      </div>
+      <div class="after">
+      <a class="btn" href="#">ابدأ أول مشروع<svg class="icon"><use href="#i-next"/></svg></a>
+      <a class="notsure" href="#"><svg class="icon"><use href="#i-notsure"/></svg>ما أعرف من وين أبدأ</a>
+    </div>
+    </div>
+  </section>
+
+  <section class="dest" aria-labelledby="dest-h">
+    <h2 class="sr-only" id="dest-h">الوجهات</h2>
+    <ol>
+      <li><a href="#"><span><span class="over">تصميم الصور والهوية</span><span class="line">حوّل فكرتك إلى تصميم</span></span>
+        <span class="thumb"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EDEEE9"/><rect x="50" y="10" width="60" height="100" rx="3" fill="#2B1D14"/><circle cx="80" cy="46" r="19" fill="#8A4B2A"/><circle cx="80" cy="46" r="12" fill="#F3EBDD"/><rect x="60" y="76" width="42" height="7" rx="2" fill="#F3EBDD"/><rect x="72" y="88" width="30" height="5" rx="2" fill="#C9A47E"/></svg></span>
+        <svg class="icon go"><use href="#i-next"/></svg></a></li>
+      <li><a href="#"><span><span class="over">بناء المواقع</span><span class="line">ابنِ موقعك بلغتك</span></span>
+        <span class="thumb"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EDEEE9"/><rect x="16" y="14" width="128" height="92" rx="6" fill="#F3EBDD"/><path d="M16 30h128" stroke="#2B1D14" stroke-opacity=".15"/><circle cx="133" cy="22" r="3" fill="#8A4B2A"/><rect x="82" y="42" width="52" height="8" rx="2" fill="#2B1D14"/><rect x="96" y="56" width="38" height="5" rx="2" fill="#6B4A33"/><rect x="104" y="70" width="30" height="10" rx="3" fill="#8A4B2A"/><circle cx="48" cy="62" r="22" fill="#E7D6BD"/><circle cx="48" cy="62" r="11" fill="#8A4B2A"/></svg></span>
+        <svg class="icon go"><use href="#i-next"/></svg></a></li>
+      <li><a href="#"><span><span class="over">صناعة الفيديو</span><span class="line">من الفكرة إلى المشهد</span></span>
+        <span class="thumb"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EDEEE9"/><g><rect x="110" y="34" width="40" height="52" rx="3" fill="#2B1D14"/><circle cx="130" cy="58" r="10" fill="#8A4B2A"/></g><g><rect x="60" y="34" width="40" height="52" rx="3" fill="#2B1D14"/><rect x="66" y="64" width="28" height="4" fill="#C9A47E"/><rect x="72" y="44" width="16" height="16" rx="2" fill="#F3EBDD" opacity=".8"/></g><g><rect x="10" y="34" width="40" height="52" rx="3" fill="#2B1D14"/><path d="M30 40v26" stroke="#F3EBDD" stroke-width="3"/><ellipse cx="30" cy="72" rx="9" ry="4" fill="#8A4B2A"/></g><text x="130" y="100" font-size="11" text-anchor="middle" fill="#56606E" font-family="Readex Pro">1</text><text x="80" y="100" font-size="11" text-anchor="middle" fill="#56606E" font-family="Readex Pro">2</text><text x="30" y="100" font-size="11" text-anchor="middle" fill="#56606E" font-family="Readex Pro">3</text></svg></span>
+        <svg class="icon go"><use href="#i-next"/></svg></a></li>
+      <li><a href="#"><span><span class="over">الوكلاء الأذكياء</span><span class="line">ابنِ فريق عملك الذكي</span></span>
+        <span class="thumb"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EDEEE9"/><rect x="16" y="14" width="128" height="92" rx="6" fill="#fff"/><g><circle cx="128" cy="36" r="7" fill="#CDEDDC" stroke="#2B8A5C" stroke-width="1.5"/><rect x="62" y="33" width="56" height="6" rx="3" fill="#12161C"/><path d="M34 36l4 4 7-7" stroke="#2B8A5C" stroke-width="2" fill="none" stroke-linecap="round"/></g><g><circle cx="128" cy="60" r="7" fill="#CFE8F4" stroke="#2B7DAF" stroke-width="1.5"/><rect x="74" y="57" width="44" height="6" rx="3" fill="#12161C"/><path d="M34 60l4 4 7-7" stroke="#2B7DAF" stroke-width="2" fill="none" stroke-linecap="round"/></g><g><circle cx="128" cy="84" r="7" fill="#F4E2BF" stroke="#A87314" stroke-width="1.5"/><rect x="68" y="81" width="50" height="6" rx="3" fill="#12161C" opacity=".35"/><circle cx="40" cy="84" r="5" fill="none" stroke="#56606E" stroke-width="1.5" stroke-dasharray="2 2"/></g></svg></span>
+        <svg class="icon go"><use href="#i-next"/></svg></a></li>
+      <li><a href="#"><span><span class="over">ثلاثة أسئلة، ونقترح لك أول خطوة</span><span class="line">ما أعرف من وين أبدأ</span></span>
+        <span class="thumb"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#EDEEE9"/><rect x="36" y="26" width="88" height="68" rx="6" fill="#fff" stroke="#2B7DAF" stroke-width="1.75" stroke-dasharray="6 5"/><text x="80" y="78" font-size="46" text-anchor="middle" fill="#12161C" font-family="Noto Naskh Arabic" font-weight="600">؟</text></svg></span>
+        <svg class="icon go"><use href="#i-next"/></svg></a></li>
+    </ol>
+  </section>
+</main>
+<script src="connect.js"></script>
+<script>
+  // route: vertical on phones, horizontal beside the result on desktop
+  (function () {
+    const s = document.getElementById('hero');
+    const set = () => { s.dataset.route = matchMedia('(min-width: 900px)').matches ? 'h' : 'v'; };
+    set(); addEventListener('resize', set);
+  })();
+</script>
+</body>
+</html>

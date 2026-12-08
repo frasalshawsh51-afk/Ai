@@ -1,0 +1,21 @@
+/* Route A boards — 1600×1000 presentation frames (rendered at 1×). */
+@import url("../src/tokens.css");
+html, body { width: 1600px; height: 1000px; overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); }
+.board { width: 1600px; height: 1000px; display: grid; grid-template-rows: 78px 1fr 44px; padding: 0 56px; box-sizing: border-box; position: relative; }
+.board__head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--ink); }
+.board__title { display: flex; align-items: baseline; gap: 18px; }
+.board__no { font-family: var(--font-mono); font-size: 16px; color: var(--clay-deep); direction: ltr; }
+.board__title h1 { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 40px; line-height: 1; }
+.board__route { display: flex; align-items: center; gap: 14px; font-size: 16px; color: var(--graphite); }
+.board__route img { height: 30px; }
+.board__foot { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--graphite); border-top: 1px solid var(--rule); }
+.board__foot .mono { font-family: var(--font-mono); font-size: 13px; direction: ltr; }
+.board__body { padding: 26px 0 22px; min-height: 0; }
+.lbl { font-size: 15px; font-weight: 600; color: var(--graphite); margin: 0 0 8px; }
+.mono { font-family: var(--font-mono); direction: ltr; unicode-bidi: isolate; }
+.phone { width: 300px; height: 650px; border-radius: 34px; background: var(--ink); padding: 9px; box-shadow: 0 30px 40px -30px rgba(34,30,26,.6); }
+.phone img { width: 100%; height: 100%; border-radius: 26px; object-fit: cover; object-position: top; display: block; background: var(--paper); }
+.shot { border-radius: 12px; overflow: hidden; box-shadow: 0 1px 0 rgba(34,30,26,.06), 0 18px 30px -22px rgba(34,30,26,.55); background: var(--sheet); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cap { font-size: 15px; color: var(--graphite); margin-top: 10px; line-height: 1.5; }

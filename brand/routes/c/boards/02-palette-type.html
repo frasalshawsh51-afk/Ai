@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>02 الألوان والخطوط</title><link rel="stylesheet" href="board.css">
+<style>
+.g{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;flex:1;min-height:0}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.s{border-radius:16px;overflow:hidden;border:var(--b-hair);background:#fff}
+.s .c{height:92px;padding:12px;display:flex;align-items:flex-end;justify-content:space-between;font:700 17px/1.2 var(--f-ui)}
+.s .m{padding:10px 12px;font:500 14px/1.45 var(--f-ui);color:var(--c-ink-2)}
+.s .m b{color:var(--c-ink);font-weight:600;font-size:15px}
+.hex{direction:ltr;unicode-bidi:isolate;font:500 14px/1 var(--f-ui)}
+.tints{display:flex;gap:8px;margin-top:12px}
+.tints span{flex:1;height:44px;border-radius:12px;display:grid;place-items:center;font:600 14px/1 var(--f-ui);border:var(--b-hair)}
+.rule{margin-top:12px;font:500 15px/1.55 var(--f-ui);color:var(--c-ink-2)}
+.ty{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;border-bottom:var(--b-hair);padding-bottom:9px}
+.row .k{font:500 14px/1.4 var(--f-ui);color:var(--c-ink-2)}
+.row .k b{display:block;color:var(--c-ink);font-weight:600;font-size:15px}
+table{border-collapse:collapse;width:100%;font:500 14px/1.4 var(--f-ui);margin-top:4px}
+th,td{padding:5px 8px;border-bottom:var(--b-hair);text-align:right}
+th{color:var(--c-ink-2);font-weight:600}
+td.n{direction:ltr;unicode-bidi:isolate;text-align:right}
+</style></head><body>
+<div class="bd">
+  <div class="bh"><div class="t"><span class="no">02</span><h1>الألوان والخطوط</h1></div><div class="route"><img src="../src/logo/sawwi-wordmark-light.svg" alt="سوّي">المسار C: من الخربشة إلى المنتج</div></div>
+  <div class="g">
+    <section class="tile">
+      <p class="lab">علبة أقلام المعلّم: كل لون له وظيفة واحدة، ولون بارز واحد في الشاشة</p>
+      <div class="sw">
+        <div class="s"><div class="c" style="background:#FFFCF5;color:#1C1C1C;border-bottom:var(--b-hair)">ورق<span class="hex">#FFFCF5</span></div><div class="m"><b>الخلفية</b><br>الحبر عليه 16.6:1</div></div>
+        <div class="s"><div class="c" style="background:#1C1C1C;color:#FFFCF5">حبر<span class="hex">#1C1C1C</span></div><div class="m"><b>النص والخطوط</b><br>الورق عليه 16.6:1</div></div>
+        <div class="s"><div class="c" style="background:#FFC531;color:#1C1C1C">فكرتك<span class="hex">#FFC531</span></div><div class="m"><b>الزر الأساسي، الإبراز</b><br>خلفية فقط. الحبر عليه 10.8:1</div></div>
+        <div class="s"><div class="c" style="background:#C8372A;color:#fff">حسّن<span class="hex">#C8372A</span></div><div class="m"><b>ما يحتاج تحسينًا</b><br>على الورق 5.1:1</div></div>
+        <div class="s"><div class="c" style="background:#157A45;color:#fff">تمّ<span class="hex">#157A45</span></div><div class="m"><b>المنجز</b><br>على الورق 5.3:1، الأبيض عليه 5.4:1</div></div>
+        <div class="s"><div class="c" style="background:#1F6FC0;color:#fff">إرشاد<span class="hex">#1F6FC0</span></div><div class="m"><b>الروابط، التركيز، خطوط المسودة</b><br>على الورق 5.0:1</div></div>
+      </div>
+      <div class="tints">
+        <span style="background:#FFF0C2">فكرة 15.0:1</span><span style="background:#FEEFEC;color:#C8372A">حسّن 4.7:1</span><span style="background:#E2F2E8;color:#157A45">تمّ 4.6:1</span><span style="background:#ECF4FC;color:#1F6FC0">إرشاد 4.6:1</span><span style="background:#F6F0E2">مسودة 15.0:1</span>
+      </div>
+      <p class="rule">36 زوجًا من النص والخلفية، كلها تتجاوز AA (حُسبت بسكربت). الأصفر لا يُكتب به نص على الورق أبدًا (1.5:1). النص الثانوي <span class="hex">#57524A</span> بنسبة 7.6:1.</p>
+    </section>
+    <section class="tile ty">
+      <p class="lab">عربي أولًا: أربعة أدوار، ولكل دور خط</p>
+      <div class="row"><span class="k"><b>العناوين</b>Baloo Bhaijaan 2، وزن 800</span><span style="font:800 46px/1.2 var(--f-display)">ماذا تريد أن تصنع اليوم؟</span></div>
+      <div class="row"><span class="k"><b>النص والواجهة</b>Rubik، أوزان 400 و500 و600</span><span style="font:400 19px/1.75 var(--f-ui)">سنستخدم <span class="ltr">Claude Code</span> لأنه يعمل داخل مجلد مشروعك، ويقرأ ملف <span class="file">README.md</span> قبل أن يبدأ.</span></div>
+      <div class="row"><span class="k"><b>ملاحظات المعلّم</b>Aref Ruqaa، وزن 700، من 24 بكسل</span><span style="font:700 34px/1.3 var(--f-hand);color:var(--c-tomato)">لمن هذا الموقع؟</span></div>
+      <div class="row"><span class="k"><b>اللاتيني</b>Rubik، وCaveat للملاحظات فقط</span><span style="direction:ltr;text-align:right;font:600 22px/1.3 var(--f-ui)">Sawwi: make it today. <span style="font:600 28px/1 var(--f-hand-latin);color:var(--c-sky)">who is it for?</span></span></div>
+      <table>
+        <tr><th>الدور</th><th>الجوال</th><th>سطح المكتب</th><th>ارتفاع السطر</th></tr>
+        <tr><td>عرض</td><td class="n">40</td><td class="n">64</td><td class="n">1.25 / 1.15</td></tr>
+        <tr><td>عنوان 1 / 2 / 3</td><td class="n">32 / 26 / 21</td><td class="n">44 / 32 / 24</td><td class="n">1.3 – 1.45</td></tr>
+        <tr><td>نص أساسي</td><td class="n">18</td><td class="n">19</td><td class="n">1.75</td></tr>
+        <tr><td>تعليمات الدرس</td><td class="n">20</td><td class="n">21</td><td class="n">1.6</td></tr>
+        <tr><td>صغير / أزرار</td><td class="n">16 / 17</td><td class="n">16 / 17</td><td class="n">1.6 / 1.3</td></tr>
+      </table>
+    </section>
+  </div>
+  <div class="bf"><span>الخطوط كلها برخصة SIL OFL 1.1 ومحمّلة محليًا.</span><span>لا وزن أقل من 400 للنص. لا نص عربي أصغر من 16 بكسل.</span></div>
+</div>
+</body></html>

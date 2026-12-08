@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>06 البطاقات والأيقونات والحركة</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../results.css">
+<link rel="stylesheet" href="boards.css">
+<style>
+  .top { display: grid; grid-template-columns: 359px 359px 1fr; gap: 24px; height: 372px; }
+  .crop { position: relative; overflow: hidden; border-radius: 12px; }
+  .crop img { position: absolute; max-width: none; }
+  .icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; background: var(--paper); border-radius: 12px; padding: 14px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .ic { display: grid; justify-items: center; gap: 4px; padding: 6px 0; }
+  .ic .icon { width: 32px; height: 32px; stroke-width: 1.75; }
+  .ic span { font-size: 13px; color: var(--slate); }
+  .mirror { display: flex; gap: 18px; align-items: center; margin-top: 8px; font-size: 14px; color: var(--slate); }
+  .mirror .icon { display: inline-block; width: 22px; height: 22px; color: var(--ink); vertical-align: -6px; }
+  .kfs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 20px; }
+  .kf { margin: 0; }
+  .kf figcaption { display: flex; align-items: baseline; gap: 6px; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .kf figcaption b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 12px; }
+  .kf figcaption span { font-size: 13px; font-weight: 400; color: var(--slate); margin-inline-start: auto; }
+  .kf .sentence { font-size: 17px; line-height: 1.9; }
+  .kf .part { white-space: nowrap; }
+  .kf .sheet { padding-top: 0; }
+  .kf .lanes { height: 22px; }
+  .kf .stage { padding: 10px; border-radius: 14px; }
+  .kf .cafe { padding: 8px 10px; }
+  .kf .cafe-hero { grid-template-columns: 1fr 64px; gap: 8px; padding-top: 4px; }
+  .kf .cafe-art { order: 2; }
+  .kf .cafe-art { width: 64px; height: 64px; }
+  .kf .cafe-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .kf .eyebrow { font-size: 11px; font-weight: 600; color: var(--c-soft); background: #fff; padding: 2px 6px; border-radius: 5px; }
+  .kf h4 { font-size: 14px; }
+  .kf .caret { animation: none; }
+  .rmnote { margin-top: 14px; display: flex; gap: 14px; align-items: center; font-size: 15px; color: var(--ink); background: var(--mist); border-radius: 10px; padding: 10px 14px; }
+  .rmnote b { font-weight: 600; }
+</style>
+</head>
+<body>
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Route B «يصير» icon set. 24×24 grid, 1.75 stroke, round caps and joins, currentColor, no fills.
+       Text lines inside icons are right-aligned (Arabic reads from the right).
+       Direction: «next» and «back» are drawn RTL-native (next points left). In LTR contexts mirror them with .dir-mirror. -->
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15.5" cy="9" r="1.75"/><path d="M3 17l5.5-4.5 4.5 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-website" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M17.5 12.5h-9M17.5 16h-5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9.2L15 12l-4.5 2.8z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><circle cx="14.5" cy="8.5" r="2.75"/><path d="M9.5 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><circle cx="7.5" cy="9.5" r="2.25"/><path d="M9.2 14.3A4.5 4.5 0 0 0 3 18.5"/></symbol>
+  <symbol id="i-content" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5M16 12h-7M16 16h-4.5"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><path d="M21 7a2 2 0 0 0-2-2h-4l-2 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-notsure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.6a2.5 2.5 0 1 0-3.5 2.3c.6.3 1 .9 1 1.6v.6"/><path d="M12 17.2h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-try" viewBox="0 0 24 24"><path d="M8 5v14M6.5 5h3M6.5 19h3M20 9.5h-8M20 14.5h-5"/></symbol>
+  <symbol id="i-improve" viewBox="0 0 24 24"><path d="M20 8h-9M7 8H4M20 16h-3M13 16H4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5"/></symbol>
+  <symbol id="i-preview" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><rect x="12" y="4" width="9" height="5" rx="1"/><path d="M16.5 9v5a2 2 0 0 1-2 2H10"/><rect x="3" y="12.5" width="7" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg><!--/ICONS-->
+<div class="board">
+  <header class="b-head">
+    <div><h1>البطاقات والأيقونات والحركة</h1><p>بطاقة الجملة تعرض السطر ونتيجته وتحسينًا واحدًا. الحركة تشرح ما تغيّر، ثم تهدأ.</p></div>
+    <div class="b-meta"><img src="../logo/yseer-wordmark-light.svg" alt="يصير"><span class="b-num">06 / 06</span></div>
+  </header>
+  <div class="b-body">
+    <div class="top">
+      <div><p class="lbl">بطاقة تعلّم</p><div class="crop" style="width:359px;height:280px"><img src="../../previews/cards-1280.png" style="width:870px;left:-62px;top:-40px" alt="بطاقة تعلّم"></div></div>
+      <div><p class="lbl">بطاقة أداة</p><div class="crop" style="width:359px;height:340px"><img src="../../previews/cards-1280.png" style="width:870px;left:-449px;top:-40px" alt="بطاقة أداة"></div></div>
+      <div><p class="lbl">الأيقونات: شبكة 24، خط 1.75، أطراف مستديرة، أسطر النص تبدأ من اليمين</p>
+        <div class="icons"><div class="ic"><svg class="icon"><use href="#i-images"/></svg><span>صور</span></div><div class="ic"><svg class="icon"><use href="#i-website"/></svg><span>مواقع</span></div><div class="ic"><svg class="icon"><use href="#i-video"/></svg><span>فيديو</span></div><div class="ic"><svg class="icon"><use href="#i-agents"/></svg><span>وكلاء</span></div><div class="ic"><svg class="icon"><use href="#i-content"/></svg><span>محتوى</span></div><div class="ic"><svg class="icon"><use href="#i-project"/></svg><span>مشروع</span></div><div class="ic"><svg class="icon"><use href="#i-notsure"/></svg><span>ما أعرف</span></div><div class="ic"><svg class="icon"><use href="#i-try"/></svg><span>جرّب</span></div><div class="ic"><svg class="icon"><use href="#i-improve"/></svg><span>حسّن</span></div><div class="ic"><svg class="icon"><use href="#i-next"/></svg><span>التالي</span></div><div class="ic"><svg class="icon"><use href="#i-back"/></svg><span>رجوع</span></div><div class="ic"><svg class="icon"><use href="#i-done"/></svg><span>تمّ</span></div><div class="ic"><svg class="icon"><use href="#i-tool"/></svg><span>أداة</span></div><div class="ic"><svg class="icon"><use href="#i-copy"/></svg><span>انسخ</span></div><div class="ic"><svg class="icon"><use href="#i-file"/></svg><span>ملف</span></div><div class="ic"><svg class="icon"><use href="#i-preview"/></svg><span>معاينة</span></div><div class="ic"><svg class="icon"><use href="#i-link"/></svg><span>صِل</span></div><div class="ic"><svg class="icon"><use href="#i-menu"/></svg><span>القائمة</span></div></div>
+        <div class="mirror"><span><svg class="icon"><use href="#i-next"/></svg> «التالي» في الواجهة العربية</span><span><svg class="icon" style="transform:scaleX(-1)"><use href="#i-next"/></svg> وفي الواجهة اللاتينية يُعكس</span></div>
+      </div>
+    </div>
+    <p class="lbl" style="margin-top:18px">الحركة بخمس لقطات: الكلمة تُكتب، ثم تُحدَّد، ثم تتصل، ثم يتغيّر جزء النتيجة وحده</p>
+    <div class="kfs"><figure class="kf">
+  <figcaption><b>1</b> اكتب<span>المؤشر يومض كل 530ms</span></figcaption>
+  <div class="connect-scope" data-route="v">
+    <div class="sheet"><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="22">قهوة مختصة</mark> للطل<span class="caret"></span></p></div>
+    <div class="lanes"></div>
+    <div class="stage"><div class="cafe"><div class="cafe-hero">
+      <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+      <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right" style="opacity:0">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4></div>
+    </div></div></div>
+  </div>
+</figure><figure class="kf">
+  <figcaption><b>2</b> حدّد<span>الصبغة 220ms</span></figcaption>
+  <div class="connect-scope" data-route="v">
+    <div class="sheet"><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="22">قهوة مختصة</mark> <mark class="part who" style="background:linear-gradient(#CFE8F4,#CFE8F4) right/55% 100% no-repeat;box-shadow:none">للطلاب</mark><span class="caret"></span></p></div>
+    <div class="lanes"></div>
+    <div class="stage"><div class="cafe"><div class="cafe-hero">
+      <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+      <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right" style="opacity:0">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4></div>
+    </div></div></div>
+  </div>
+</figure><figure class="kf">
+  <figcaption><b>3</b> صِل<span>الخط 320ms</span></figcaption>
+  <div class="connect-scope" data-route="v">
+    <div class="sheet"><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="22">قهوة مختصة</mark> <mark class="part who" data-link="k2" data-drop="10" data-progress="0.5">للطلاب</mark></p></div>
+    <div class="lanes"></div>
+    <div class="stage"><div class="cafe"><div class="cafe-hero">
+      <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+      <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right" style="opacity:0">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4></div>
+    </div></div></div>
+  </div>
+</figure><figure class="kf">
+  <figcaption><b>4</b> تغيّر<span>النتيجة 280ms</span></figcaption>
+  <div class="connect-scope" data-route="v">
+    <div class="sheet"><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="22">قهوة مختصة</mark> <mark class="part who" data-link="k2" data-drop="10">للطلاب</mark></p></div>
+    <div class="lanes"></div>
+    <div class="stage"><div class="cafe"><div class="cafe-hero">
+      <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+      <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right" style="opacity:.45;transform:translateY(4px)">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4></div>
+    </div></div></div>
+  </div>
+</figure><figure class="kf">
+  <figcaption><b>5</b> استقر<span>الكل أقل من 1.4 ثانية</span></figcaption>
+  <div class="connect-scope" data-route="v">
+    <div class="sheet"><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="22">قهوة مختصة</mark> <mark class="part who" data-link="k2" data-drop="10">للطلاب</mark><span class="caret"></span></p></div>
+    <div class="lanes"></div>
+    <div class="stage"><div class="cafe"><div class="cafe-hero">
+      <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+      <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right" style="">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4></div>
+    </div></div></div>
+  </div>
+</figure></div>
+    <div class="rmnote"><b>مع تقليل الحركة:</b> من اللقطة 1 إلى اللقطة 5 مباشرة. الصبغة والخط يظهران فورًا، والنتيجة تتلاشى إلى حالتها الجديدة في 120ms، والمؤشر لا يومض.</div>
+  </div>
+</div>
+<script src="../connect.js"></script>
+</body>
+</html>

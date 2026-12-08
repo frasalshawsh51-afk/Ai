@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>03 الشعار</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="boards.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; height: 100%; }
+  .panel { border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+  .light { background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
+  .dark { background: var(--stage); color: var(--on-stage); }
+  .dark .mini { color: var(--on-stage-muted); }
+  .hero-mark { display: flex; justify-content: center; align-items: center; flex: 1; }
+  .hero-mark img { width: 460px; }
+  .col { display: grid; gap: 20px; grid-template-rows: auto auto 1fr; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .lock img { width: 250px; }
+  .icons { display: flex; align-items: flex-end; gap: 18px; }
+  .icons figure { margin: 0; display: grid; justify-items: center; gap: 6px; }
+  .sizes { display: grid; gap: 16px; align-content: start; }
+  .col > .panel:last-child { justify-content: flex-start; gap: 18px; }
+  .sizes .r { display: flex; align-items: center; gap: 22px; }
+  .sizes .r span { width: 54px; font-size: 13px; color: var(--slate); font-family: var(--font-mono); direction: ltr; text-align: left; }
+  .why { font-size: 17px; line-height: 1.7; margin: 0; max-width: 34em; }
+  .why b { font-weight: 600; }
+  .anatomy { display: flex; gap: 22px; align-items: center; font-size: 15px; color: var(--slate); }
+  .anatomy i { display: inline-block; width: 10px; height: 26px; background: var(--cobalt); border-radius: 2px; vertical-align: middle; margin-inline-end: 6px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="b-head">
+    <div><h1>الشعار: كلمة، ومؤشر كتابة</h1><p>«يصير» بخط Readex Pro الممدود، وبعدها مؤشر الكتابة: كلامك ما زال يُكتب، والنتيجة في الطريق.</p></div>
+    <div class="b-meta"><span>المسار B</span><span class="b-num">03 / 06</span></div>
+  </header>
+  <div class="b-body">
+    <div class="grid">
+      <div class="panel light">
+        <div class="anatomy"><span><i></i>المؤشر: لون الإجراء الوحيد</span><span>الكلمة: Readex Pro بوزن 600 ومحور المدّ 60</span></div>
+        <div class="hero-mark"><img src="../logo/yseer-wordmark-light.svg" alt="يصير"></div>
+        <p class="why"><b>لماذا؟</b> الاسم فعل، والمؤشر يجعله فعلًا يحدث الآن. لا روبوت ولا دماغ ولا نجمة. المؤشر يومض في الحركة، ويثبت في الطباعة. الكلمة قابلة للاستبدال إن تغيّر الاسم، والنظام يبقى.</p>
+      </div>
+      <div class="col">
+        <div class="row2">
+          <div class="panel light lock"><p class="lbl">عربي ولاتيني</p><img src="../logo/yseer-lockup-light.svg" alt="يصير Yseer"></div>
+          <div class="panel dark lock"><p class="lbl" style="color:var(--on-stage-muted)">على المسرح</p><img src="../logo/yseer-lockup-dark.svg" alt="يصير Yseer"></div>
+        </div>
+        <div class="panel light">
+          <p class="lbl">أيقونة التطبيق</p>
+          <div class="icons">
+            <figure><img src="../logo/yseer-icon-light.svg" width="120" height="120" alt=""><span class="mini">فاتح</span></figure>
+            <figure><img src="../logo/yseer-icon-dark.svg" width="120" height="120" alt=""><span class="mini">داكن</span></figure>
+            <figure><img src="../logo/yseer-favicon-light.svg" width="64" height="64" alt=""><span class="mini">للأحجام الصغيرة</span></figure>
+          </div>
+        </div>
+        <div class="panel light">
+          <p class="lbl">اختبار أصغر حجم (بالبكسل الفعلي)</p>
+          <div class="sizes">
+            <div class="r"><span>16px</span><img src="../logo/yseer-wordmark-light.svg" style="height:16px"><img src="../logo/yseer-favicon-light.svg" style="height:16px"><img src="../logo/yseer-favicon-dark.svg" style="height:16px"></div>
+            <div class="r"><span>20px</span><img src="../logo/yseer-wordmark-light.svg" style="height:20px"><img src="../logo/yseer-favicon-light.svg" style="height:20px"><img src="../logo/yseer-favicon-dark.svg" style="height:20px"></div>
+            <div class="r"><span>24px</span><img src="../logo/yseer-wordmark-light.svg" style="height:24px"><img src="../logo/yseer-favicon-light.svg" style="height:24px"><img src="../logo/yseer-icon-light.svg" style="height:24px"></div>
+            <div class="r"><span>32px</span><img src="../logo/yseer-wordmark-light.svg" style="height:32px"><img src="../logo/yseer-favicon-light.svg" style="height:32px"><img src="../logo/yseer-icon-dark.svg" style="height:32px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

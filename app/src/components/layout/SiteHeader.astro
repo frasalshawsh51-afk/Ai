@@ -1,0 +1,71 @@
+---
+import { site, ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+
+const current = Astro.url.pathname;
+const links = [
+  { href: routes.tools(), label: ui.nav.tools },
+  { href: routes.studio(), label: ui.nav.studio },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__name" href={routes.home()} aria-current={current === routes.home() ? 'page' : undefined}>
+      {site.name}
+    </a>
+    <nav aria-label={ui.nav.label}>
+      <ul class="site-header__links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current.startsWith(link.href) ? 'page' : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
+    margin-block-end: var(--space-8);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-3);
+  }
+
+  .site-header__name {
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  .site-header__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+  }
+
+  .site-header a[aria-current='page'] {
+    font-weight: var(--font-weight-bold);
+  }
+</style>

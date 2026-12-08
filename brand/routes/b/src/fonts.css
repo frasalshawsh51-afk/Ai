@@ -1,0 +1,37 @@
+/* Route B «يصير» — font loading. All faces are SIL OFL 1.1, from brand/assets/fonts (see ../ASSETS.md).
+   Paths are relative to this stylesheet. Brackets in file names are percent-encoded. */
+
+/* The school's voice: display, headings, UI, body (Arabic + Latin in one family). */
+@font-face {
+  font-family: "Readex Pro";
+  src: url("../../../assets/fonts/readexpro/ReadexPro%5BHEXP,wght%5D.ttf") format("truetype");
+  font-weight: 160 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The learner's voice: the sentence they write. Arabic only; Latin falls back to Readex Pro on purpose. */
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("../../../assets/fonts/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf") format("truetype");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Files, prompts, commands. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../../../assets/fonts/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf") format("truetype");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Comparison only (type specimen): not part of the route's system. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  src: url("../../../assets/fonts/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}

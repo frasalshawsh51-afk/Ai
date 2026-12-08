@@ -1,0 +1,3397 @@
+{
+  "schema_version": "1.0",
+  "title": "AI school tool directory — initial set",
+  "checked_on": "2026-12-08",
+  "timezone": "Asia/Riyadh",
+  "country_checked_first": "Saudi Arabia",
+  "owner_file": "research/tools/tools.json (tools-research track). Readable summary: research/tools/TOOLS.md. Instruction-file discovery: research/tools/INSTRUCTION_FILES.md.",
+  "status_legend": {
+    "verified": "An official vendor page (docs, help centre, terms, pricing, official app-store page) checked on verified_on states the fact.",
+    "partial": "Official source, but indirect: an archived copy of the official page, an older page, an inference from the text, or only part of the claim is confirmed.",
+    "needs-verification": "No official source confirmed it this round. Do not show it to learners as fact."
+  },
+  "rules_for_use": [
+    "Prices, limits, ages and availability change often. Show the check date next to them in the product, and link to the official page.",
+    "When plan_or_cost.status is not verified, show «راجع الصفحة الرسمية» instead of a price.",
+    "Prior research reused from ../AI-Mastery-Arabic-Course/sources/research/ (checked 2026-12-08) is cited in prior_research_refs; its claim IDs (CL-, CC-, CX-, OA-, CP-, CG-, AF-, C..) point to the claims registers there."
+  ],
+  "path_ids": {
+    "ai-foundations": "Directive §10 — AI foundations",
+    "images-visual-identity": "Directive §11 — image design and visual identity",
+    "websites": "Directive §12 — building websites with AI",
+    "project-context": "Directive §13 — project context, Markdown and AI rules",
+    "visual-references": "Directive §14 — using visual references",
+    "video": "Directive §15 — AI video creation",
+    "content-writing": "Directive §16 — content and professional communication",
+    "agents-openclaw": "Directive §17 — OpenClaw and intelligent agents",
+    "complete-project": "Directive §18 — complete digital project"
+  },
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "category": "assistant",
+      "what_ar": "مساعد محادثة من OpenAI. تكتب له طلبك فيرد عليك، ويقرأ ملفاتك المرفوعة ويولّد الصور.",
+      "when_ar": "لأول تجربة مع الذكاء الاصطناعي، ولكتابة المحتوى، وتنظيم فكرة مشروع.",
+      "who_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج إذن وليّ الأمر. الخطة المجانية تكفي للبداية.",
+      "access": {
+        "web": "https://chatgpt.com",
+        "desktop": "ChatGPT desktop app for macOS and Windows (combines Chat, Work and Codex)",
+        "mobile": "iOS and Android apps",
+        "cli": null,
+        "official_url": "https://chatgpt.com",
+        "status": "verified",
+        "sources": [
+          "https://chatgpt.com/download/",
+          "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"
+        ]
+      },
+      "install": {
+        "web": "No install: https://chatgpt.com",
+        "macos": "https://chatgpt.com/download/ (macOS 14 or later; Apple Silicon M1+ or Intel)",
+        "windows": "https://chatgpt.com/download/ (Microsoft Store). Windows 10 version 17763.0+ is stated for «ChatGPT Classic»; the new app's minimum is not published",
+        "ios": "https://apps.apple.com/sa/app/chatgpt/id6448311069 (iOS 18.0 or later)",
+        "android": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+        "linux": null,
+        "status": "verified",
+        "note": "Windows minimum for the new desktop app: partial.",
+        "sources": [
+          "https://chatgpt.com/download/",
+          "https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app",
+          "https://help.openai.com/en/articles/9982051-using-the-chatgpt-windows-app",
+          "https://apps.apple.com/sa/app/chatgpt/id6448311069",
+          "https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en&gl=SA"
+        ]
+      },
+      "account_required": {
+        "value": "optional for a first try; required to save chats and for Projects",
+        "note_ar": "تستطيع التجربة دون حساب في الدول المدعومة، لكن المحادثة لا تُحفظ. الحفظ والمشاريع تحتاج حسابًا، ولا يجوز مشاركة الحساب.",
+        "quote": "ChatGPT can be used without an account in supported countries, including in Europe and the UK. Access may vary by location or network",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/9125172-the-chatgpt-home-page",
+          "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني برسائل نصية يومية غير محدودة مع حدود للأدوات. Go بـ 8 دولارات شهريًا (السعر الأمريكي ويختلف حسب البلد)، وPlus بـ 20 دولارًا شهريًا. في متجر App Store السعودي: Go بـ 35 ريالًا وPlus بـ 89.99 ريالًا. سعر الموقع بالريال: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "Unlimited everyday text messages subject to abuse safeguards; tools have separate limits; ads may appear in some countries"
+          },
+          {
+            "name": "Go",
+            "price": "8 (US price; localized in some markets) · SAR 35.00 on the Saudi App Store",
+            "currency": "USD / SAR",
+            "billing": "monthly only",
+            "note": "Higher limits for images, uploads and data analysis; ads tested in select regions"
+          },
+          {
+            "name": "Plus",
+            "price": "20 · SAR 89.99 on the Saudi App Store",
+            "currency": "USD / SAR",
+            "billing": "monthly only",
+            "note": "Higher limits, not unlimited"
+          },
+          {
+            "name": "Pro 100 / Pro 200 / Pro 500",
+            "price": "100 / 200 / 500 · SAR 429.99 / 899.99 / 2,149.99 on the Saudi App Store",
+            "currency": "USD / SAR",
+            "billing": "monthly",
+            "note": "Not needed for beginners"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "USD prices from help-centre articles; SAR prices from the Saudi App Store (store prices can differ from web prices). Web SAR prices on chatgpt.com/pricing load by script and were not captured (needs-verification). Web billing is in USD, with SAR local billing listed for Saudi Arabia.",
+        "sources": [
+          "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+          "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+          "https://openai.com/index/introducing-chatgpt-go/",
+          "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+          "https://apps.apple.com/sa/app/chatgpt/id6448311069"
+        ]
+      },
+      "min_age": {
+        "value": "13+ (under 18 needs parent or guardian permission)",
+        "quote": "You must be at least 13 years old or the minimum age required in your country to consent to use the Services. If you are under 18 you must have your parent or legal guardian's permission to use the Services.",
+        "note_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج إذن وليّ الأمر. تقييم App Store السعودي 13+، وتقييم Google Play 12+، والشروط هي المرجع.",
+        "status": "verified",
+        "sources": [
+          "https://openai.com/policies/row-terms-of-use/",
+          "https://apps.apple.com/sa/app/chatgpt/id6448311069",
+          "https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en&gl=SA"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available",
+        "note_ar": "السعودية ضمن الدول المدعومة، وخطة Go متاحة في كل الدول المدعومة.",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "محادثة على الويب والكمبيوتر والجوال",
+          "status": "verified",
+          "source": "https://chatgpt.com/download/"
+        },
+        {
+          "ar": "تطبيق iOS بواجهة عربية ضمن 60 لغة",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/chatgpt/id6448311069"
+        },
+        {
+          "ar": "توليد الصور وتعديلها",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "رفع الملفات (المجانية: 3 ملفات في اليوم)",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt"
+        },
+        {
+          "ar": "المشاريع: تعليمات وملفات مشتركة، وفي المجانية 5 ملفات لكل مشروع",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+        },
+        {
+          "ar": "تطبيق الكمبيوتر الجديد يضم Codex",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "قد يخطئ الناتج، فراجعه قبل استخدامه أو نشره",
+          "status": "verified",
+          "source": "https://openai.com/policies/row-terms-of-use/"
+        },
+        {
+          "ar": "دون حساب: محادثة واحدة في كل مرة ولا تُحفظ",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/9125172-the-chatgpt-home-page"
+        },
+        {
+          "ar": "قد تظهر إعلانات في الخطة المجانية في بعض الدول",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq"
+        },
+        {
+          "ar": "قد تُستخدم المحادثات لتحسين النماذج ما لم توقف «Improve the model for everyone»",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/9125172-the-chatgpt-home-page"
+        },
+        {
+          "ar": "لا يجوز مشاركة الحساب مع غيرك",
+          "status": "verified",
+          "source": "https://openai.com/policies/row-terms-of-use/"
+        }
+      ],
+      "official_docs_url": "https://help.openai.com",
+      "first_exercise_ar": "اكتب لـ ChatGPT فكرة مشروعك بالعربية في 3 أسطر، واطلب منه 5 أسئلة توضّحها. أجب عنها، ثم اطلب ملخصًا من 5 نقاط واحفظه في ملف PROJECT_BRIEF.md.",
+      "related_paths": [
+        "ai-foundations",
+        "content-writing",
+        "project-context",
+        "images-visual-identity",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "تحتفظ بحقوقك في ما تكتبه، وتملك الناتج بينك وبين OpenAI بقدر ما يسمح القانون. قد يشبه الناتج ما يحصل عليه غيرك، ولا تقدّمه على أنه من صنع إنسان.",
+        "quote": "you (a) retain your ownership rights in Input and (b) own the Output",
+        "status": "verified",
+        "sources": [
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "codex.md#OA-01..OA-09",
+        "creative.md#CG-05, CG-06",
+        "research/tools/notes/consumer-apps-gaps.md#A"
+      ],
+      "sources": [
+        {
+          "url": "https://help.openai.com/en/articles/9125172-the-chatgpt-home-page",
+          "title": "The ChatGPT home page (try before creating an account)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+          "title": "ChatGPT Free Tier FAQ",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go",
+          "title": "What is ChatGPT Go?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/index/introducing-chatgpt-go/",
+          "title": "Introducing ChatGPT Go",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "title": "What is ChatGPT Plus?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
+          "title": "About ChatGPT Pro tiers",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/10421635-multicurrency-billing",
+          "title": "Multicurrency billing",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://chatgpt.com/download/",
+          "title": "ChatGPT download",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app",
+          "title": "Moving to the new ChatGPT desktop app",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9275200-downloading-the-chatgpt-macos-app",
+          "title": "Downloading the ChatGPT macOS app",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9982051-using-the-chatgpt-windows-app",
+          "title": "Using the ChatGPT Windows app (Classic)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/app/chatgpt/id6448311069",
+          "title": "ChatGPT — App Store (Saudi Arabia)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.openai.chatgpt&hl=en&gl=SA",
+          "title": "ChatGPT — Google Play (SA)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+          "title": "Projects in ChatGPT",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt",
+          "title": "Uploading files to ChatGPT",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/policies/row-terms-of-use/",
+          "title": "Terms of Use (effective 1 Jan 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "title": "Supported countries and territories",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Web prices in SAR on chatgpt.com/pricing",
+        "Second «ChatGPT Plus» App Store item at SAR 899.99 (period not shown)",
+        "Windows minimum for the new desktop app",
+        "Free-tier numeric limits (not published)"
+      ],
+      "instruction_files": {
+        "value_ar": "لا يقرأ ملفات من جهازك. في «المشاريع» (Projects) تكتب تعليمات المشروع وترفع ملفاته، فتصل إلى كل محادثة داخل المشروع.",
+        "reads": [
+          "Project instructions",
+          "Project files (uploaded)"
+        ],
+        "check": "لوحة تعليمات المشروع وملفاته",
+        "status": "verified",
+        "note": "Depth of file reading: needs-verification.",
+        "sources": [
+          "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+          "https://learn.chatgpt.com/docs/projects"
+        ],
+        "ref": "research/tools/INSTRUCTION_FILES.md §1"
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "category": "assistant",
+      "what_ar": "مساعد محادثة من Anthropic. تكتب له طلبك فيكتب ويحلّل ويخطّط معك، ويعمل على الويب والجوال والكمبيوتر.",
+      "when_ar": "عندما تكتب نصًا طويلًا، أو تخطّط لمشروع، أو تجهّز ملفات مشروع مثل PROJECT_BRIEF.md.",
+      "who_ar": "لمن عمره 18 سنة فأكثر. الخطة المجانية تكفي للبداية.",
+      "access": {
+        "web": "https://claude.ai",
+        "desktop": "Claude desktop app: macOS, Windows (x64 and arm64), Linux beta (Ubuntu/Debian)",
+        "mobile": "iOS and Android apps",
+        "cli": null,
+        "official_url": "https://claude.com",
+        "status": "verified",
+        "note": "The pricing page lists chat on web, iOS, Android and Desktop.",
+        "sources": [
+          "https://claude.com/pricing",
+          "https://claude.com/download",
+          "https://support.claude.com/en/articles/10065433-install-claude-desktop"
+        ]
+      },
+      "install": {
+        "web": "No install: https://claude.ai",
+        "macos": "https://claude.com/download (macOS 13 Ventura or later)",
+        "windows": "https://claude.com/download (Windows 10 or later; x64, arm64, or Microsoft Store)",
+        "linux": "Beta: Ubuntu 22.04 LTS+ or Debian 12+ (x64/arm64), see the docs link on https://claude.com/download",
+        "ios": "https://apps.apple.com/sa/app/claude-by-anthropic/id6473753684 (iOS 18.0 or later; rated 18+)",
+        "android": "Google Play (listing not checked this round)",
+        "status": "verified",
+        "note": "Chat works on every plan in the desktop app; Claude Code and Cowork in the desktop app need a paid plan. Android listing not checked.",
+        "sources": [
+          "https://claude.com/download",
+          "https://support.claude.com/en/articles/10065433-install-claude-desktop",
+          "https://apps.apple.com/sa/app/claude-by-anthropic/id6473753684"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "تحتاج حسابًا شخصيًا، ولا يجوز مشاركة الحساب مع غيرك.",
+        "status": "verified",
+        "sources": [
+          "https://www.anthropic.com/legal/consumer-terms"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني بحدود استخدام كل 5 ساعات وكل أسبوع. Pro بـ 20 دولارًا شهريًا على الموقع (أو 17 دولارًا شهريًا عند الدفع السنوي)، وبـ 89.99 ريالًا شهريًا في متجر App Store السعودي. أسعار الموقع لا تشمل الضريبة وقد تختلف حسب البلد.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "Limited usage every 5 hours and every week"
+          },
+          {
+            "name": "Pro",
+            "price": "20 monthly, or 17/month billed annually (200 up front)",
+            "currency": "USD",
+            "billing": "monthly or annual",
+            "note": "Includes Claude Code and Projects"
+          },
+          {
+            "name": "Max",
+            "price": "100",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "5x Pro usage"
+          },
+          {
+            "name": "Ultra",
+            "price": "200",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "Not needed for beginners"
+          },
+          {
+            "name": "Pro (Saudi App Store)",
+            "price": "89.99 monthly / 999.99 yearly",
+            "currency": "SAR",
+            "billing": "App Store in-app purchase",
+            "note": "Max SAR 499.99, Ultra SAR 999.99 monthly; store prices can differ from web prices"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "Web: USD only, tax excluded; Anthropic says pricing, currency and tax vary by region (claude.ai/upgrade shows the local price). Saudi App Store SAR prices verified.",
+        "sources": [
+          "https://claude.com/pricing",
+          "https://support.claude.com/en/articles/9266767-what-is-the-team-plan",
+          "https://apps.apple.com/sa/app/claude-by-anthropic/id6473753684"
+        ]
+      },
+      "min_age": {
+        "value": "18+",
+        "quote": "You must be at least 18 years old or the minimum age required to consent to use the Services in your location, whichever is higher.",
+        "note_ar": "18 سنة فأكثر، وتطبيق iOS مصنّف 18+. من هو دون 18 يتابع الدروس بأمثلة جاهزة دون حساب.",
+        "status": "verified",
+        "sources": [
+          "https://www.anthropic.com/legal/consumer-terms",
+          "https://apps.apple.com/sa/app/claude-by-anthropic/id6473753684"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available",
+        "note_ar": "السعودية ضمن الدول المدعومة. سوريا واليمن غير مدرجتين.",
+        "status": "verified",
+        "sources": [
+          "https://www.anthropic.com/legal/supported-regions"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "محادثة على الويب والجوال والكمبيوتر",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "بحث في الويب، وإنشاء ملفات، وتشغيل كود",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "ذاكرة بين المحادثات",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "المشاريع (Projects): تعليمات وملفات مشتركة لمحادثات المشروع",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "Artifacts: صفحات ومستندات تفاعلية داخل المحادثة",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "الخطة المجانية محدودة الاستخدام، ولا تُنشر الحدود بالأرقام",
+          "status": "verified",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "قد يخطئ الناتج، فراجعه قبل الاعتماد عليه",
+          "status": "verified",
+          "source": "https://www.anthropic.com/legal/consumer-terms"
+        },
+        {
+          "ar": "قد تُستخدم محادثات الخطط الشخصية في التدريب ما لم توقفه من الإعدادات",
+          "status": "verified",
+          "source": "https://www.anthropic.com/legal/consumer-terms"
+        },
+        {
+          "ar": "عدد المشاريع في الخطة المجانية «حتى 5» حسب جدول المقارنة",
+          "status": "partial",
+          "source": "https://claude.com/pricing"
+        },
+        {
+          "ar": "لا واجهة عربية؛ لكنه يحاورك بالعربية إذا كتبت بها",
+          "status": "verified",
+          "source": "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language"
+        }
+      ],
+      "official_docs_url": "https://support.claude.com",
+      "first_exercise_ar": "اكتب لـ Claude وصف مقهى في 5 أسطر، واطلب منه ملف PROJECT_BRIEF.md فيه الاسم والهدف والجمهور والألوان والخطوط، ثم راجع الملف بنفسك.",
+      "related_paths": [
+        "ai-foundations",
+        "content-writing",
+        "project-context",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "تبقى حقوقك في ما تكتبه، وتنقل لك Anthropic حقوقها في الناتج «إن وُجدت». لا يوجد في الشروط بند يمنع الاستخدام التجاري للناتج، وهذا استنتاج من نص الشروط.",
+        "quote": "we assign to you all of our right, title, and interest—if any—in Outputs.",
+        "status": "partial",
+        "sources": [
+          "https://www.anthropic.com/legal/consumer-terms"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "claude.md#CL-01..CL-21",
+        "research/tools/notes/consumer-apps-gaps.md#B"
+      ],
+      "sources": [
+        {
+          "url": "https://claude.com/pricing",
+          "title": "Plans & pricing | Claude",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan",
+          "title": "What is the Team plan?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "title": "Consumer Terms of Service",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "title": "Supported Regions Policy",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://claude.com/download",
+          "title": "Download Claude",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10065433-install-claude-desktop",
+          "title": "Install Claude Desktop",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/app/claude-by-anthropic/id6473753684",
+          "title": "Claude — App Store (Saudi Arabia)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/10769299-how-to-use-claude-in-your-preferred-language",
+          "title": "How to use Claude in your preferred language",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Web SAR price and VAT (claude.ai/upgrade)",
+        "Team and Enterprise seat prices",
+        "Android Google Play rating"
+      ],
+      "instruction_files": {
+        "value_ar": "لا يقرأ ملفات من جهازك. في «المشاريع» (Projects) تكتب تعليمات المشروع وترفع ملفات المعرفة، فتصل إلى كل محادثة داخل المشروع.",
+        "reads": [
+          "Project instructions",
+          "Project knowledge (uploaded files)"
+        ],
+        "check": "لوحة تعليمات المشروع ومعرفته",
+        "status": "verified",
+        "sources": [
+          "https://support.claude.com/en/articles/9517075-what-are-projects",
+          "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
+        ],
+        "ref": "research/tools/INSTRUCTION_FILES.md §1"
+      }
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "vendor": "Anthropic",
+      "category": "coding-agent",
+      "what_ar": "وكيل برمجة من Anthropic. يقرأ ملفات مشروعك ويعدّلها ويشغّل الأوامر، وتحدّد أنت متى يستأذنك.",
+      "when_ar": "عندما تبني موقعًا أو تعدّل كود مشروع داخل مجلد على جهازك.",
+      "who_ar": "لمن عمره 18 سنة فأكثر ولديه اشتراك Claude مدفوع (Pro أو أعلى) أو حساب API.",
+      "access": {
+        "web": "https://claude.ai/code",
+        "desktop": "Code tab in the Claude desktop app (macOS, Windows x64, Windows ARM64; Linux app in beta)",
+        "mobile": null,
+        "cli": "claude (terminal)",
+        "ide": "VS Code and JetBrains",
+        "official_url": "https://code.claude.com/docs/en/overview",
+        "status": "verified",
+        "sources": [
+          "https://code.claude.com/docs/en/overview"
+        ]
+      },
+      "install": {
+        "macos": "curl -fsSL https://claude.ai/install.sh | bash",
+        "linux": "curl -fsSL https://claude.ai/install.sh | bash  (also WSL)",
+        "windows_powershell": "irm https://claude.ai/install.ps1 | iex",
+        "windows_cmd": "curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd",
+        "check": "Open a NEW terminal window, then: claude --version",
+        "start": "cd <project-folder>  then  claude --permission-mode manual   (same as: --permission-mode default)",
+        "desktop_alternative": "The desktop app's Code tab needs no separate CLI install; a paid subscription is required.",
+        "status": "verified",
+        "note": "Commands copied from the official quickstart on 2026-12-08. Re-copy from the page before publishing.",
+        "sources": [
+          "https://code.claude.com/docs/en/quickstart",
+          "https://code.claude.com/docs/en/overview"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "تحتاج اشتراك Claude مدفوعًا (Pro أو Max أو Ultra أو Team أو Enterprise) أو حساب Claude Console. الخطة المجانية غير مذكورة.",
+        "status": "verified",
+        "sources": [
+          "https://code.claude.com/docs/en/quickstart"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "يحتاج خطة مدفوعة. أقلها Pro بـ 20 دولارًا شهريًا، أو الدفع حسب الاستخدام عبر حساب API.",
+        "plans": [
+          {
+            "name": "Pro",
+            "price": "20 monthly, or 17/month billed annually",
+            "currency": "USD",
+            "billing": "monthly or annual",
+            "note": "Lowest consumer plan that includes Claude Code"
+          },
+          {
+            "name": "Claude Console (API)",
+            "price": "pay as you go (pre-paid credits)",
+            "currency": "USD",
+            "billing": "usage",
+            "note": "API rates not checked this round"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "sources": [
+          "https://claude.com/pricing",
+          "https://code.claude.com/docs/en/quickstart"
+        ]
+      },
+      "min_age": {
+        "value": "18+",
+        "quote": "You must be at least 18 years old or the minimum age required to consent to use the Services in your location, whichever is higher.",
+        "note_ar": "18 سنة فأكثر (شروط Anthropic للأفراد).",
+        "status": "verified",
+        "sources": [
+          "https://www.anthropic.com/legal/consumer-terms",
+          "https://code.claude.com/docs/en/security"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available",
+        "note_ar": "سياسة الدول المدعومة تشمل Claude Code، والسعودية مدرجة.",
+        "status": "verified",
+        "sources": [
+          "https://www.anthropic.com/legal/supported-regions"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "يقرأ ملفات المشروع وحده عند الحاجة",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/quickstart"
+        },
+        {
+          "ar": "يعرض التعديل قبل تنفيذه في وضع الموافقة اليدوية",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "ar": "وضع التخطيط: يدرس ويكتب خطة دون تعديل الملفات",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "ar": "التراجع بالأمر /rewind أو بضغط Esc مرتين",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/checkpointing"
+        },
+        {
+          "ar": "يقرأ ملف CLAUDE.md تلقائيًا في بداية كل جلسة، والأمر /init ينشئه",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "ar": "وكلاء مساعدون (subagents) لمهام محددة داخل الجلسة",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/sub-agents"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "الإصدارات الجديدة (v2.1.283 فأحدث) تبدأ بالوضع التلقائي auto؛ ابدأ بالوضع اليدوي: claude --permission-mode default",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "ar": "الأمر الذي توافق عليه في الطرفية يستطيع الكتابة في أي مكان يصل إليه حسابك",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/security"
+        },
+        {
+          "ar": "نقاط الاسترجاع لا تشمل تغييرات أوامر الطرفية، ولا تغني عن Git",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/checkpointing"
+        },
+        {
+          "ar": "CLAUDE.md إرشاد وليس قيدًا مُلزِمًا",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "ar": "فرق الوكلاء (agent teams) تجريبية ومعطّلة افتراضيًا، وتستهلك رموزًا أكثر",
+          "status": "verified",
+          "source": "https://code.claude.com/docs/en/agent-teams"
+        }
+      ],
+      "official_docs_url": "https://code.claude.com/docs/en/overview",
+      "first_exercise_ar": "أنشئ مجلدًا جديدًا باسم my-first-site وافتحه في الطرفية، ثم شغّل claude --permission-mode default واطلب صفحة index.html عربية من اليمين إلى اليسار. اقرأ كل تعديل قبل الموافقة، ثم افتح الصفحة في المتصفح.",
+      "related_paths": [
+        "websites",
+        "project-context",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "الخطط الشخصية (Free وPro وMax وUltra) تخضع لشروط Anthropic للأفراد، وخطط Team وEnterprise وAPI تخضع للشروط التجارية. حقوق الناتج كما في Claude.",
+        "status": "verified",
+        "sources": [
+          "https://code.claude.com/docs/en/security",
+          "https://www.anthropic.com/legal/consumer-terms"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "claude.md#CC-01..CC-26",
+        "claude.md#CL-03, CL-04, CL-12, CL-13, CL-19, CL-20"
+      ],
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/overview",
+          "title": "Overview — Claude Code Docs",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/quickstart",
+          "title": "Quickstart — Claude Code Docs",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/permission-modes",
+          "title": "Choose a permission mode — Claude Code Docs",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/security",
+          "title": "Security — Claude Code Docs",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/checkpointing",
+          "title": "Checkpointing — Claude Code Docs",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/memory",
+          "title": "How Claude remembers your project",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/sub-agents",
+          "title": "Create custom subagents",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/agent-teams",
+          "title": "Orchestrate teams of Claude Code sessions",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://claude.com/pricing",
+          "title": "Plans & pricing | Claude",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/consumer-terms",
+          "title": "Consumer Terms of Service",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.anthropic.com/legal/supported-regions",
+          "title": "Supported Regions Policy",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "API (Console) per-token prices",
+        "Exact desktop-app labels a beginner sees (screenshot before recording)"
+      ],
+      "instruction_files": {
+        "value_ar": "يقرأ تلقائيًا عند البدء `CLAUDE.md` في مجلد البدء وكل مجلد أعلى منه، وما تستورده بسطر مثل `@AGENTS.md`. ويقرأ `AGENTS.md` وحده فقط إذا لم يوجد `CLAUDE.md`. الجملة «اقرأ AGENTS.md» لا تكفي.",
+        "reads": [
+          "CLAUDE.md",
+          ".claude/CLAUDE.md",
+          "CLAUDE.local.md",
+          "@imports",
+          "AGENTS.md (only when no CLAUDE.md)"
+        ],
+        "check": "/memory · /context all",
+        "status": "verified",
+        "sources": [
+          "https://code.claude.com/docs/en/memory"
+        ],
+        "ref": "research/tools/INSTRUCTION_FILES.md §1"
+      },
+      "ui": {
+        "manual_mode": {
+          "value": "⏸ manual mode on",
+          "mode_name": "default",
+          "start_command": "claude --permission-mode manual",
+          "note_ar": "هذا ما يظهر في شريط الحالة في الوضع اليدوي، ويستأذنك قبل كل تعديل أو أمر.",
+          "status": "verified",
+          "checked_on": "2026-12-08",
+          "sources": [
+            "https://code.claude.com/docs/en/permission-modes",
+            "claude --help (v2.1.337, 2026-12-08)"
+          ],
+          "ref": "../AI-Mastery-Arabic-Course/sources/verified-facts.md VF-CC-12, VF-CC-13",
+          "alias": "claude --permission-mode default",
+          "note_flag": "Docs (checked 2026-12-08 21:27): Manual mode's config value is `default`, and the CLI accepts `manual` as an alias wherever you type the value. Claude Code 2.1.337 `--help` lists `manual` (not `default`); `default` is still accepted."
+        }
+      }
+    },
+    {
+      "id": "openai-codex",
+      "name": "OpenAI Codex",
+      "vendor": "OpenAI",
+      "category": "coding-agent",
+      "what_ar": "وكيل برمجة من OpenAI. يقرأ مجلد مشروعك ويكتب الكود ويشغّل الأوامر داخل حدود تحدّدها أنت.",
+      "when_ar": "بديل أو مكمّل لـ Claude Code عند بناء موقع، أو لمراجعة التعديلات قبل اعتمادها.",
+      "who_ar": "لمن لديه حساب ChatGPT. العمر 13 سنة فأكثر، ومن هو دون 18 يحتاج إذن وليّ الأمر.",
+      "access": {
+        "web": "https://chatgpt.com/codex",
+        "desktop": "ChatGPT desktop app (Codex mode)",
+        "mobile": "iOS (listed under Plus on the pricing page)",
+        "cli": "codex (terminal)",
+        "ide": "Codex IDE extension for VS Code and most VS Code forks (e.g. Cursor, Windsurf)",
+        "official_url": "https://learn.chatgpt.com/docs/quickstart",
+        "status": "verified",
+        "note": "developers.openai.com/codex pages now redirect to learn.chatgpt.com.",
+        "sources": [
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "https://learn.chatgpt.com/docs/quickstart",
+          "https://learn.chatgpt.com/docs/pricing"
+        ]
+      },
+      "install": {
+        "macos": "curl -fsSL https://chatgpt.com/codex/install.sh | sh   (or: brew install --cask codex)",
+        "linux": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+        "windows_powershell": "powershell -ExecutionPolicy ByPass -c \"irm https://chatgpt.com/codex/install.ps1 | iex\"",
+        "any_os_with_node": "npm install -g @openai/codex",
+        "start": "cd <project-folder>  then  codex  → choose «Sign in with ChatGPT»",
+        "desktop_alternative": "Codex inside the ChatGPT desktop app (no CLI install)",
+        "status": "verified",
+        "note": "From the official openai/codex README on 2026-12-08; it changes often. Re-copy before publishing.",
+        "sources": [
+          "https://raw.githubusercontent.com/openai/codex/main/README.md",
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "تسجّل الدخول بحساب ChatGPT، أو تستخدم مفتاح API بإعداد إضافي. قد يطلب تطبيق الكمبيوتر رقم جوال.",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "https://raw.githubusercontent.com/openai/codex/main/README.md"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مضمّن في خطط ChatGPT ومنها المجانية وGo بحدود استخدام. صفحة الأسعار تذكر Codex للخطة المجانية وGo في تطبيق الكمبيوتر، والطرفية والإضافة والويب تحت Plus. سعر Plus في السعودية: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free / Go",
+            "price": "included",
+            "currency": "-",
+            "billing": "-",
+            "note": "Codex in the desktop app, small model, subject to rollout; no Codex Cloud"
+          },
+          {
+            "name": "Plus",
+            "price": "20 (ChatGPT Plus)",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "Codex on web, CLI, IDE extension and iOS; Codex Cloud for eligible accounts"
+          },
+          {
+            "name": "API key",
+            "price": "API pricing",
+            "currency": "USD",
+            "billing": "usage",
+            "note": "CLI/SDK/IDE, no cloud features, billed separately"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "partial",
+        "note": "Inclusion and surfaces verified. Whether Free/Go can use the CLI is not confirmed (help centre vs pricing page). Plus price verified in USD on the help centre; Saudi price/VAT not verified.",
+        "sources": [
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "https://learn.chatgpt.com/docs/pricing",
+          "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        ]
+      },
+      "min_age": {
+        "value": "13+ (under 18 needs parent or guardian permission)",
+        "quote": "You must be at least 13 years old or the minimum age required in your country to consent to use the Services. If you are under 18 you must have your parent or legal guardian's permission to use the Services.",
+        "note_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج إذن وليّ الأمر. تسجيل الدخول بحساب ChatGPT يعني شروط ChatGPT نفسها.",
+        "status": "verified",
+        "sources": [
+          "https://openai.com/policies/row-terms-of-use/",
+          "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available",
+        "note_ar": "السعودية ضمن الدول المدعومة لـ ChatGPT وواجهة API. سوريا غير مدرجة.",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "يقرأ ويعدّل ويشغّل الأوامر داخل مجلد العمل في الوضع Auto",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-approvals-security"
+        },
+        {
+          "ar": "الإنترنت مغلق افتراضيًا داخل بيئة العمل",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-approvals-security"
+        },
+        {
+          "ar": "الأمر /init ينشئ ملف AGENTS.md للمشروع",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        },
+        {
+          "ar": "يقرأ ملفات AGENTS.md تلقائيًا قبل أي عمل",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+        },
+        {
+          "ar": "مراجعة التعديلات غير المحفوظة في Git دون تغيير ملفاتك",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/codex/cli"
+        },
+        {
+          "ar": "الأمر /status يعرض الاستخدام والمجلدات المسموحة",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "لا تستخدم الخيار --yolo؛ يلغي الحماية والموافقات",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-approvals-security"
+        },
+        {
+          "ar": "في مجلد بلا Git قد يبدأ للقراءة فقط؛ شغّل git init في مجلد التدريب",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-approvals-security"
+        },
+        {
+          "ar": "لم نجد أمر تراجع رسميًا؛ استخدم Git للتراجع",
+          "status": "needs-verification",
+          "source": "https://learn.chatgpt.com/docs/reference/slash-commands"
+        },
+        {
+          "ar": "الحدود تُحسب كل 5 ساعات وكل أسبوع، والمهام الطويلة تستهلك أكثر",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan"
+        },
+        {
+          "ar": "الدروس القديمة التي تستخدم القيمة untrusted لم تعد صالحة",
+          "status": "verified",
+          "source": "https://learn.chatgpt.com/docs/agent-approvals-security"
+        }
+      ],
+      "official_docs_url": "https://learn.chatgpt.com/docs/quickstart",
+      "first_exercise_ar": "أنشئ مجلدًا تدريبيًا وشغّل فيه git init، ثم افتحه في Codex واطلب منه شرح محتوياته دون تعديل. بعدها نفّذ /init وراجع ملف AGENTS.md المقترح قبل حفظه.",
+      "related_paths": [
+        "websites",
+        "project-context",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "كود أداة Codex CLI مفتوح بترخيص Apache-2.0. أما الناتج فتملكه أنت بينك وبين OpenAI، وقد يشبه ناتج غيرك.",
+        "status": "verified",
+        "sources": [
+          "https://raw.githubusercontent.com/openai/codex/main/README.md",
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "codex.md#CX-01..CX-40",
+        "codex.md#OA-01..OA-09",
+        "codex.md#CP-01..CP-08",
+        "codex.md#CX-NV-01..CX-NV-05"
+      ],
+      "sources": [
+        {
+          "url": "https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan",
+          "title": "Using Codex with your ChatGPT plan",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/quickstart",
+          "title": "Quickstart, ChatGPT Learn",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/pricing",
+          "title": "Pricing, ChatGPT Learn",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/agent-approvals-security",
+          "title": "Agent approvals & security",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/codex/cli",
+          "title": "Codex CLI",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/reference/slash-commands",
+          "title": "Slash commands",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "title": "Custom instructions with AGENTS.md",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/codex/main/README.md",
+          "title": "openai/codex README",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/policies/row-terms-of-use/",
+          "title": "Terms of Use (effective 1 Jan 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "title": "Supported countries and territories",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "title": "What is ChatGPT Plus?",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Can Free/Go users use the CLI and IDE extension, or only the desktop app?",
+        "Official undo command",
+        "Exact desktop permission-menu labels",
+        "Saudi price of Plus/Go"
+      ],
+      "instruction_files": {
+        "value_ar": "يقرأ `AGENTS.md` (أو `AGENTS.override.md`) مرة في بداية كل جلسة، من جذر المشروع حتى المجلد الحالي. لا يقرأ `CLAUDE.md` إلا إذا أضفته إلى قائمة في الإعدادات، ويحتاج جلسة جديدة بعد تعديل الملف.",
+        "reads": [
+          "~/.codex/AGENTS.md",
+          "AGENTS.override.md",
+          "AGENTS.md (root → current folder)"
+        ],
+        "check": "اطلب منه تلخيص تعليماته الحالية",
+        "status": "verified",
+        "sources": [
+          "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "https://learn.chatgpt.com/docs/config-file/config-reference"
+        ],
+        "ref": "research/tools/INSTRUCTION_FILES.md §1"
+      }
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "vendor": "OpenClaw Foundation (open source)",
+      "category": "agent-platform",
+      "what_ar": "برنامج مفتوح المصدر تشغّله على جهازك. يربط نموذج ذكاء اصطناعي بأدوات وملفات، فتعطي الوكيل مهمة وتراجع ما يفعله.",
+      "when_ar": "بعد إتقان الأساسيات، لتجربة وكيل ينفّذ مهمة محدودة داخل مجلد تدريبي.",
+      "who_ar": "للمتعلّم الذي بنى مشروعًا بسيطًا من قبل. يحتاج اشتراكًا أو مفتاح API من مزوّد نموذج، وتنطبق شروط عمر ذلك المزوّد.",
+      "access": {
+        "web": "Control UI in the browser, local default http://127.0.0.1:18789/",
+        "desktop": "macOS menu-bar app; Windows Hub app",
+        "mobile": null,
+        "cli": "openclaw",
+        "official_url": "https://openclaw.ai",
+        "status": "verified",
+        "sources": [
+          "https://docs.openclaw.ai/getting-started",
+          "https://docs.openclaw.ai/install"
+        ]
+      },
+      "install": {
+        "macos": "curl -fsSL https://openclaw.ai/install.sh | bash",
+        "linux": "curl -fsSL https://openclaw.ai/install.sh | bash  (also WSL2)",
+        "windows_powershell": "iwr -useb https://openclaw.ai/install.ps1 | iex   (or the Windows Hub app, or a WSL2 Gateway)",
+        "try_without_install": "npx openclaw@latest",
+        "check": "openclaw gateway status  (Gateway listening on port 18789), then  openclaw dashboard",
+        "requirements": "Node.js 24.16.0+ or 26.1.0+ (the installer can install Node)",
+        "status": "verified",
+        "sources": [
+          "https://docs.openclaw.ai/getting-started",
+          "https://docs.openclaw.ai/install"
+        ]
+      },
+      "account_required": {
+        "value": "no OpenClaw account; model access required",
+        "note_ar": "لا حساب لـ OpenClaw نفسه، لكنه يحتاج دخول Claude Code أو Codex CLI أو مفتاح API من مزوّد نموذج.",
+        "status": "verified",
+        "sources": [
+          "https://docs.openclaw.ai/getting-started"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "البرنامج مجاني مفتوح المصدر بلا خطة مدفوعة. التكلفة تأتي من مزوّد النموذج الذي تربطه.",
+        "plans": [
+          {
+            "name": "OpenClaw",
+            "price": "0",
+            "currency": "-",
+            "billing": "-",
+            "note": "\"no paid tier, hosted service, or token\""
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "sources": [
+          "https://github.com/openclaw/openclaw",
+          "https://docs.openclaw.ai/getting-started"
+        ]
+      },
+      "min_age": {
+        "value": "set by the model provider",
+        "note_ar": "لم نجد حدّ عمر في وثائق OpenClaw. يسري حدّ المزوّد: Claude 18+، وChatGPT/Codex 13+ بإذن وليّ الأمر لمن دون 18.",
+        "status": "needs-verification",
+        "sources": [
+          "https://docs.openclaw.ai/getting-started",
+          "https://www.anthropic.com/legal/consumer-terms",
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "saudi_availability": {
+        "value": "software runs locally; provider availability applies",
+        "note_ar": "برنامج يعمل على جهازك، ولم نجد قيدًا على الدول في وثائقه. Anthropic وOpenAI تدرجان السعودية.",
+        "status": "partial",
+        "sources": [
+          "https://docs.openclaw.ai/install",
+          "https://www.anthropic.com/legal/supported-regions",
+          "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "وكلاء لكل منهم مجلد وتعليمات وسجل محادثات",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/concepts/agents-and-templates"
+        },
+        {
+          "ar": "قائمة صلاحيات في كل محادثة: Read only وAsk me وAuto-review وFull access",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/gateway/permission-modes"
+        },
+        {
+          "ar": "بطاقة موافقة قبل الأوامر: Allow Once أو Don't Allow",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/tools/exec-approvals"
+        },
+        {
+          "ar": "قوائم سماح ومنع للأدوات، والمنع يغلب دائمًا",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated"
+        },
+        {
+          "ar": "يقرأ AGENTS.md وSOUL.md وUSER.md تلقائيًا في بداية الجلسة",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/concepts/system-prompt"
+        },
+        {
+          "ar": "وكلاء مساعدون (sub-agents) يعملون بالتوازي",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/tools/subagents"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "التثبيت الافتراضي قوي: الأدوات كاملة، والأوامر تعمل دون سؤال، والعزل مطفأ",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/tools/exec-approvals"
+        },
+        {
+          "ar": "مجلد العمل ليس قفصًا؛ المسارات الكاملة تصل إلى بقية الجهاز",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/concepts/agent-workspace"
+        },
+        {
+          "ar": "منع تعديل الملفات لا يكفي إذا بقي تشغيل الأوامر مسموحًا",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated"
+        },
+        {
+          "ar": "أي ملف أو صفحة يقرؤها الوكيل قد تحمل تعليمات خبيثة",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/gateway/security/prompt-injection"
+        },
+        {
+          "ar": "المفاتيح المحفوظة في ملفات يصل إليها الوكيل تبقى مقروءة",
+          "status": "verified",
+          "source": "https://docs.openclaw.ai/gateway/secrets/runtime-model"
+        }
+      ],
+      "official_docs_url": "https://docs.openclaw.ai",
+      "first_exercise_ar": "أنشئ وكيلًا تدريبيًا مجلده فيه 3 ملاحظات خيالية، وامنع عنه الأوامر والويب والرسائل. شغّله بوضع «Ask me» واطلب تلخيص الملاحظات في summary.md، ثم راجع النتيجة بنفسك.",
+      "related_paths": [
+        "agents-openclaw",
+        "project-context"
+      ],
+      "licensing": {
+        "summary_ar": "ترخيص MIT: استخدام ونسخ وتعديل مجاني مع إبقاء نص الترخيص، ودون ضمان. شروط الناتج تتبع مزوّد النموذج.",
+        "quote": "Copyright (c) 2026 OpenClaw Foundation",
+        "status": "verified",
+        "sources": [
+          "https://github.com/openclaw/openclaw/blob/main/LICENSE"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "openclaw.md#C01..C45",
+        "research/tools/notes/openclaw-local-docs.md#OCB-01..OCB-20"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.openclaw.ai/getting-started",
+          "title": "Getting started",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/install",
+          "title": "Install",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw",
+          "title": "GitHub README",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/openclaw/openclaw/blob/main/LICENSE",
+          "title": "LICENSE",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/concepts/agent-workspace",
+          "title": "Agent workspace (local docs v2026.12.1)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/concepts/system-prompt",
+          "title": "System prompt (local docs v2026.12.1)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/concepts/agents-and-templates",
+          "title": "Agents and Templates",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/gateway/permission-modes",
+          "title": "Session permission modes",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/tools/exec-approvals",
+          "title": "Exec approvals",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated",
+          "title": "Sandbox vs tool policy vs elevated",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/gateway/security/prompt-injection",
+          "title": "Prompt injection",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/gateway/secrets/runtime-model",
+          "title": "Secrets runtime model",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.openclaw.ai/tools/subagents",
+          "title": "Sub-agents",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Minimum age for the software itself (none found; absence is not proof)"
+      ],
+      "instruction_files": {
+        "value_ar": "يقرأ عند بدء الجلسة من مجلد عمل الوكيل: `AGENTS.md` و`SOUL.md` و`IDENTITY.md` و`USER.md` و`MEMORY.md` إن وُجد. الوكلاء الفرعيون يأخذون `AGENTS.md` فقط. لا يقرأ `CLAUDE.md`.",
+        "reads": [
+          "AGENTS.md",
+          "SOUL.md",
+          "IDENTITY.md",
+          "USER.md",
+          "BOOTSTRAP.md (new workspace only)",
+          "MEMORY.md"
+        ],
+        "check": "/context list · /context detail",
+        "status": "verified",
+        "sources": [
+          "https://docs.openclaw.ai/concepts/agent-workspace",
+          "https://docs.openclaw.ai/concepts/system-prompt"
+        ],
+        "ref": "research/tools/INSTRUCTION_FILES.md §1"
+      }
+    },
+    {
+      "id": "chatgpt-images",
+      "name": "ChatGPT Images",
+      "vendor": "OpenAI",
+      "category": "image-generation",
+      "what_ar": "توليد الصور وتعديلها داخل ChatGPT. تصف الصورة بالكلام، أو ترفع صورة وتطلب تعديلها.",
+      "when_ar": "لصورة إعلانية أو فكرة بصرية أو نسخة أولى قبل التصميم النهائي.",
+      "who_ar": "لمن لديه حساب ChatGPT. الخطة المجانية تشمل توليد الصور بعدد محدود.",
+      "access": {
+        "web": "https://chatgpt.com (Images section, or ask in any chat)",
+        "desktop": "ChatGPT desktop app",
+        "mobile": "ChatGPT iOS and Android apps",
+        "cli": null,
+        "official_url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ]
+      },
+      "install": {
+        "web": "No install",
+        "other": "Same apps as ChatGPT (see the chatgpt record)",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "قد يُطلب منك تسجيل الدخول أو إنشاء حساب مجاني قبل توليد الصور.",
+        "status": "partial",
+        "note": "The help article says signed-out users may be asked to log in or create a free account.",
+        "sources": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "كل خطط ChatGPT تشمل الصور في الدول المدعومة، ومنها المجانية. عدد الصور يختلف حسب الخطة ولا تنشره OpenAI. «الصور مع التفكير» في Plus وPro وBusiness.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "-",
+            "billing": "-",
+            "note": "Image creation with its own limit; no published number"
+          },
+          {
+            "name": "Plus",
+            "price": "20",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "Higher limits, not unlimited; Images with thinking"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "Saudi price/VAT for Plus not verified.",
+        "sources": [
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+          "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+          "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+        ]
+      },
+      "min_age": {
+        "value": "13+ (under 18 needs parent or guardian permission)",
+        "quote": "You must be at least 13 years old or the minimum age required in your country to consent to use the Services. If you are under 18 you must have your parent or legal guardian's permission to use the Services.",
+        "note_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج إذن وليّ الأمر.",
+        "status": "verified",
+        "sources": [
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available",
+        "note_ar": "السعودية ضمن الدول المدعومة، والصور متاحة في كل الخطط هناك.",
+        "status": "verified",
+        "sources": [
+          "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "صورة من وصف مكتوب",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "رفع صورة وطلب تعديلها",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "اختيار شكل الصورة قبل التوليد، أو تغييره بعده بالأمر Resize",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "على الويب: Comment للإشارة إلى موضع وتعديله",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "إضافة نص أو تفاصيل، أو خلفية شفافة",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "جودة الكتابة العربية داخل الصورة غير موثّقة؛ أضف النص العربي لاحقًا في محرّر",
+          "status": "needs-verification",
+          "source": "https://openai.com/index/introducing-images-2-6/"
+        },
+        {
+          "ar": "التعديل قد يتجاوز المنطقة التي اخترتها",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "لا يوجد رقم منشور لعدد الصور؛ عند الحد يظهر لك موعد المحاولة",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/11084440-images-in-chatgpt"
+        },
+        {
+          "ar": "الصور تحمل علامات مصدر (C2PA وSynthID)، لكنها ليست دليلًا قاطعًا",
+          "status": "verified",
+          "source": "https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools"
+        },
+        {
+          "ar": "ممنوع استخدام صورة شخص حقيقي دون موافقته إذا كان ذلك يضلّل الناس",
+          "status": "verified",
+          "source": "https://openai.com/policies/usage-policies/"
+        }
+      ],
+      "official_docs_url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+      "first_exercise_ar": "اطلب صورة مربّعة لكوب قهوة على طاولة خشبية بإضاءة صباحية، ثم اطلب تعديلًا واحدًا فقط هو الإضاءة. أضف العنوان العربي لاحقًا في محرّر، لا داخل الصورة.",
+      "related_paths": [
+        "images-visual-identity",
+        "visual-references",
+        "video",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "تملك الناتج بينك وبين OpenAI بقدر ما يسمح القانون، وقد يشبه ناتج غيرك. لا تقدّم الصورة على أنها من صنع إنسان.",
+        "quote": "you (a) retain your ownership rights in Input and (b) own the Output",
+        "status": "verified",
+        "sources": [
+          "https://openai.com/policies/row-terms-of-use/"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "creative.md#CG-01..CG-16",
+        "codex.md#IM-01..IM-04"
+      ],
+      "sources": [
+        {
+          "url": "https://help.openai.com/en/articles/11084440-images-in-chatgpt",
+          "title": "Images in ChatGPT",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq",
+          "title": "ChatGPT Free Tier FAQ",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+          "title": "What is ChatGPT Plus?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools",
+          "title": "Provenance signals",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/index/introducing-images-2-6/",
+          "title": "Introducing Images 2.6",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/policies/row-terms-of-use/",
+          "title": "Terms of Use",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openai.com/policies/usage-policies/",
+          "title": "Usage policies",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories",
+          "title": "Supported countries and territories",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Arabic text quality inside generated images (test before teaching)",
+        "List of available aspect ratios"
+      ]
+    },
+    {
+      "id": "capcut",
+      "name": "CapCut",
+      "vendor": "ByteDance (Bytedance Pte. Ltd.)",
+      "category": "video-editing",
+      "what_ar": "محرّر فيديو على الجوال والكمبيوتر والويب. تقصّ اللقطات وترتّبها وتضيف النصوص والترجمة.",
+      "when_ar": "لتركيب فيديو قصير عمودي من لقطاتك وصورك وصوتك.",
+      "who_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج موافقة وليّ الأمر. التطبيق مجاني مع مشتريات داخله.",
+      "access": {
+        "web": "https://www.capcut.com",
+        "desktop": "CapCut desktop",
+        "mobile": "iOS (Saudi App Store) and Android",
+        "cli": null,
+        "official_url": "https://www.capcut.com",
+        "status": "verified",
+        "note": "Terms list the mobile app, desktop version and web version.",
+        "sources": [
+          "https://www.capcut.com/clause/terms-of-service",
+          "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883"
+        ]
+      },
+      "install": {
+        "ios": "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883 (iOS 15+; rated 13+)",
+        "android": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas (Google Play label: 12+, Parental Guidance Recommended)",
+        "macos": "https://www.capcut.com/tools/desktop-video-editor (macOS 10.14 or later, as stated on the page)",
+        "windows": "https://www.capcut.com/tools/desktop-video-editor (Windows 7 or later, Windows 10 recommended, as stated on the page)",
+        "web": "No install: https://www.capcut.com",
+        "status": "verified",
+        "note": "Desktop OS minimums look like older page text; re-check. capcut.com/download now redirects to the mobile-app page.",
+        "sources": [
+          "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883",
+          "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=SA",
+          "https://www.capcut.com/tools/desktop-video-editor"
+        ]
+      },
+      "account_required": {
+        "value": "for in-app materials",
+        "note_ar": "تحتاج حسابًا لاستخدام القوالب والمؤثرات والأصوات داخل التطبيق.",
+        "status": "verified",
+        "sources": [
+          "https://www.capcut.com/clause/material-license-agreement"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني بأساسيات التحرير والقوالب المجانية. على الموقع للزائر من السعودية: Pro بـ 79.99 ريالًا شهريًا مع تجربة 7 أيام دون بطاقة. أسعار تطبيق iOS مختلفة: Standard بـ 29.99 ريالًا وPro بـ 59.99 ريالًا شهريًا.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "SAR",
+            "billing": "-",
+            "note": "Free templates and basic editing tools; export-resolution limit not stated"
+          },
+          {
+            "name": "Pro (web)",
+            "price": "79.99",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "1,200 AI credits/month, premium templates, 1 TB storage; 7-day trial, no card"
+          },
+          {
+            "name": "Ultra (web)",
+            "price": "294.99",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "8,645 AI credits/month"
+          },
+          {
+            "name": "Team (web)",
+            "price": "39.99 per seat",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "1,200 credits per seat, brand kit"
+          },
+          {
+            "name": "Standard Monthly (iOS)",
+            "price": "29.99",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "Saudi App Store in-app purchase"
+          },
+          {
+            "name": "Pro Monthly (iOS)",
+            "price": "59.99",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "Saudi App Store in-app purchase"
+          },
+          {
+            "name": "Yearly (iOS)",
+            "price": "299.99",
+            "currency": "SAR",
+            "billing": "yearly",
+            "note": "Tier not named on the listing"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "Web prices rendered in SAR for a Saudi visitor; «Plan availability and features may vary by region, platform, and current offering.»",
+        "sources": [
+          "https://www.capcut.com/pricing",
+          "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883"
+        ]
+      },
+      "min_age": {
+        "value": "13+ (under 18 needs parent or guardian consent)",
+        "note_ar": "13 سنة فأكثر، ومن هو دون 18 يحتاج موافقة وليّ الأمر. تقييم App Store السعودي 13+، وتقييم Google Play 12+، والشروط هي المرجع.",
+        "status": "verified",
+        "sources": [
+          "https://www.capcut.com/clause/terms-of-service",
+          "https://www.capcut.com/help/is-capcut-appropriate-for-kids",
+          "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883",
+          "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=SA"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available (iOS app on the Saudi App Store)",
+        "note_ar": "التطبيق في متجري App Store وGoogle Play السعوديين بواجهة عربية، وصفحة الأسعار تعرض الريال للزائر من السعودية.",
+        "status": "verified",
+        "sources": [
+          "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883",
+          "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=SA",
+          "https://www.capcut.com/pricing"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "قصّ اللقطات وترتيبها وإضافة النصوص",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883"
+        },
+        {
+          "ar": "واجهة عربية",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883"
+        },
+        {
+          "ar": "ترجمة تلقائية للكلام إلى نص، والعربية ضمن اللغات المدعومة",
+          "status": "partial",
+          "source": "https://www.capcut.com/help/how-to-import-subtitles"
+        },
+        {
+          "ar": "استيراد ملف ترجمة SRT في نسخة الكمبيوتر والويب فقط",
+          "status": "verified",
+          "source": "https://www.capcut.com/help/how-to-import-subtitles"
+        },
+        {
+          "ar": "مقاس عمودي 9:16 ومقاسات أخرى",
+          "status": "partial",
+          "source": "https://www.capcut.com/resource/how-to-edit-vertical-videos"
+        },
+        {
+          "ar": "المشتركون: تصدير حتى 4K و60 إطارًا دون علامة مائية",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "موسيقى «Sounds» للاستخدام الشخصي غير التجاري فقط",
+          "status": "verified",
+          "source": "https://www.capcut.com/clause/material-license-agreement"
+        },
+        {
+          "ar": "«Commercial Sounds» تُعرض فقط داخل CapCut وTikTok وTikTok for Business",
+          "status": "verified",
+          "source": "https://www.capcut.com/clause/material-license-agreement"
+        },
+        {
+          "ar": "خلط مواد تجارية وغير تجارية يجعل الفيديو كله غير تجاري",
+          "status": "verified",
+          "source": "https://www.capcut.com/clause/material-license-agreement"
+        },
+        {
+          "ar": "دقة الترجمة التلقائية للهجة السعودية غير موثّقة؛ راجع كل سطر",
+          "status": "needs-verification",
+          "source": "https://www.capcut.com/help/how-to-import-subtitles"
+        },
+        {
+          "ar": "رفعك للمحتوى يمنح ByteDance ترخيصًا واسعًا دائمًا لاستخدامه",
+          "status": "verified",
+          "source": "https://www.capcut.com/clause/terms-of-service"
+        },
+        {
+          "ar": "التصدير المجاني غالبًا بلا علامة مائية، لكنها تظهر مع خاتمة القالب أو المواد المدفوعة؛ احذفها قبل التصدير",
+          "status": "verified",
+          "source": "https://www.capcut.com/help/how-to-export-video-without-watermark"
+        },
+        {
+          "ar": "حد دقة التصدير في الخطة المجانية غير منشور",
+          "status": "needs-verification",
+          "source": "https://www.capcut.com/pricing"
+        }
+      ],
+      "official_docs_url": "https://www.capcut.com/help",
+      "first_exercise_ar": "ركّب فيديو عموديًا مدته 15 ثانية من 3 لقطات صوّرتها بنفسك، وأضف عنوانًا عربيًا وتعليقًا بصوتك. لا تستخدم موسيقى المكتبة في عمل تجاري.",
+      "related_paths": [
+        "video",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "مواد التطبيق نوعان: غير تجارية للاستخدام الشخصي، ومواد عليها علامة «commercial use» لاستخدام تجاري محدود. الأسلم في العمل التجاري: صوتك وموسيقى مرخّصة أو بلا موسيقى.",
+        "status": "verified",
+        "sources": [
+          "https://www.capcut.com/clause/material-license-agreement"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "creative.md#CC-01..CC-18",
+        "research/tools/notes/consumer-apps-gaps.md#D"
+      ],
+      "sources": [
+        {
+          "url": "https://www.capcut.com/clause/terms-of-service",
+          "title": "CapCut Terms of Service (updated 15 Apr 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/clause/material-license-agreement",
+          "title": "CapCut Materials License Agreement (updated 22 Jan 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/help/is-capcut-appropriate-for-kids",
+          "title": "Is CapCut Appropriate for Kids?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/app/capcut-video-photo-editor/id1500855883",
+          "title": "CapCut — App Store (Saudi Arabia)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/help/how-to-import-subtitles",
+          "title": "How Do I Import Subtitles?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/resource/how-to-edit-vertical-videos",
+          "title": "How to Edit Vertical Videos",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/pricing",
+          "title": "CapCut pricing (SAR shown to a Saudi visitor)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/tools/desktop-video-editor",
+          "title": "CapCut desktop video editor",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en&gl=SA",
+          "title": "CapCut — Google Play (SA)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/help/how-to-export-video-without-watermark",
+          "title": "How to export video without watermark",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.capcut.com/help/video-without-watermark",
+          "title": "Video without watermark",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Free-plan export resolution limit",
+        "Desktop OS minimums (page text looks old)",
+        "Arabic (Saudi dialect) caption accuracy",
+        "Which tier the iOS yearly SAR 299.99 item belongs to"
+      ]
+    },
+    {
+      "id": "higgsfield",
+      "name": "Higgsfield",
+      "vendor": "Higgsfield, Inc.",
+      "category": "video-image-generation",
+      "what_ar": "منصة ويب لتوليد الفيديو والصور بالذكاء الاصطناعي، فيها نماذجها ونماذج شركات أخرى، وأدوات لحركة الكاميرا.",
+      "when_ar": "عندما تريد لقطة فيديو قصيرة من وصف أو من صورة، مع تحكّم في حركة الكاميرا.",
+      "who_ar": "للبالغين فقط: 18 سنة فأكثر. تناسب المعلّم وصاحب المشروع، لا الطالب دون 18.",
+      "access": {
+        "web": "https://higgsfield.ai",
+        "desktop": null,
+        "mobile": null,
+        "cli": "API, MCP and CLI for developers (https://docs.higgsfield.ai)",
+        "official_url": "https://higgsfield.ai",
+        "status": "verified",
+        "note": "The vendor says the website is the only official Higgsfield platform.",
+        "sources": [
+          "https://higgsfield.ai/creator-hub/help-center/getting-started/official-higgsfield-platforms"
+        ]
+      },
+      "install": {
+        "web": "No install: open https://higgsfield.ai in a browser (also on a phone)",
+        "ios": "No official app",
+        "android": "No official app",
+        "macos": "No official app",
+        "windows": "No official app",
+        "status": "verified",
+        "note": "\"Higgsfield has no mobile apps and no desktop app … Any downloadable app that presents itself as Higgsfield is a copy\". The Saudi App Store developer page lists no apps.",
+        "sources": [
+          "https://higgsfield.ai/creator-hub/help-center/getting-started/official-higgsfield-platforms",
+          "https://apps.apple.com/sa/developer/higgsfield-inc/id1720531558"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "التصفح بلا حساب، أما التوليد فيحتاج حسابًا مجانيًا على higgsfield.ai.",
+        "status": "verified",
+        "sources": [
+          "https://higgsfield.ai/creator-hub/help-center/getting-started/official-higgsfield-platforms"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "توجد خطة مجانية بلا رصيد شهري وقد تضع علامة مائية. الخطط المدفوعة تبدأ من 19 دولارًا شهريًا (Starter، 270 رصيدًا) بأسعار أمريكية، وتُضاف الضريبة عند الدفع. السعر بالريال: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "No monthly credits; selected models; one generation at a time; possible watermark"
+          },
+          {
+            "name": "Starter",
+            "price": "19/month (or 228/year)",
+            "currency": "USD",
+            "billing": "monthly or annual",
+            "note": "270 credits/month"
+          },
+          {
+            "name": "Plus",
+            "price": "59/month (or 30/month billed 360/year)",
+            "currency": "USD",
+            "billing": "monthly or annual",
+            "note": "1,200 credits/month"
+          },
+          {
+            "name": "Ultra",
+            "price": "89 first month then 129/month (or 45/month billed 540/year)",
+            "currency": "USD",
+            "billing": "monthly or annual",
+            "note": "3,000 credits/month"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "US prices from the official pricing page (\"Last updated: 2026-12-08\"); \"Prices in other regions can differ\"; VAT added at checkout. Saudi price not shown. Subscription credits do not roll over; add-on credits last 90 days.",
+        "sources": [
+          "https://higgsfield.ai/pricing.md",
+          "https://higgsfield.ai/creator-hub/help-center/plans/what-does-the-free-plan-include",
+          "https://higgsfield.ai/creator-hub/help-center/billing/how-does-billing-work",
+          "https://higgsfield.ai/terms-of-use-agreement"
+        ]
+      },
+      "min_age": {
+        "value": "18+",
+        "quote": "You must be at least 18 years old, or the age of legal majority in your jurisdiction if higher, to create an Account or use the Service.",
+        "note_ar": "18 سنة فأكثر لإنشاء حساب أو استخدام الخدمة.",
+        "status": "verified",
+        "sources": [
+          "https://higgsfield.ai/terms-of-use-agreement"
+        ]
+      },
+      "saudi_availability": {
+        "value": "not stated",
+        "note_ar": "لا توجد قائمة دول. الشروط تمنع الدول الخاضعة لحظر أمريكي فقط، ولم نختبر التسجيل والدفع من السعودية.",
+        "status": "partial",
+        "sources": [
+          "https://higgsfield.ai/terms-of-use-agreement"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "فيديو من نص أو من صورة",
+          "status": "verified",
+          "source": "https://higgsfield.ai/llms.txt"
+        },
+        {
+          "ar": "Cinema Studio: تحكّم في الكاميرا والعدسة والحركة",
+          "status": "verified",
+          "source": "https://higgsfield.ai/llms.txt"
+        },
+        {
+          "ar": "لوحات قصة (storyboards) وشخصيات ثابتة الملامح بين اللقطات",
+          "status": "verified",
+          "source": "https://higgsfield.ai/llms.txt"
+        },
+        {
+          "ar": "تحريك الشفاه، والتعليق الصوتي، والترجمة",
+          "status": "verified",
+          "source": "https://higgsfield.ai/llms.txt"
+        },
+        {
+          "ar": "نماذج متعددة للصور والفيديو والصوت، وتتغيّر القائمة مع الوقت",
+          "status": "verified",
+          "source": "https://higgsfield.ai/creator-hub/help-center/ai-models/which-ai-model-should-i-use"
+        },
+        {
+          "ar": "تكلفة الرصيد تظهر قبل التوليد",
+          "status": "verified",
+          "source": "https://higgsfield.ai/pricing.md"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "للبالغين فقط (18+)",
+          "status": "verified",
+          "source": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "ar": "الخطة المجانية بلا رصيد شهري، وتوليد واحد في كل مرة، وقد تظهر علامة مائية",
+          "status": "verified",
+          "source": "https://higgsfield.ai/creator-hub/help-center/plans/what-does-the-free-plan-include"
+        },
+        {
+          "ar": "قد تدرّب Higgsfield نماذجها على مدخلاتك ونتائجك، إلا في عقود Enterprise",
+          "status": "verified",
+          "source": "https://higgsfield.ai/terms-of-use-agreement"
+        },
+        {
+          "ar": "تطبيقات كثيرة تنتحل الاسم؛ استخدم higgsfield.ai فقط",
+          "status": "verified",
+          "source": "https://higgsfield.ai/creator-hub/help-center/getting-started/official-higgsfield-platforms"
+        },
+        {
+          "ar": "لا توجد واجهة عربية موثّقة",
+          "status": "needs-verification",
+          "source": "https://higgsfield.ai/creator-hub/help-center"
+        }
+      ],
+      "official_docs_url": "https://higgsfield.ai/creator-hub/help-center",
+      "first_exercise_ar": "خطّط أولًا على الورق للقطة واحدة: الوصف وحركة الكاميرا والمدة. إن كان عمرك 18 فأكثر ولديك رصيد، ولّد اللقطة من صورة منتجك بحركة كاميرا بطيئة، وقارن النتيجة بخطتك.",
+      "related_paths": [
+        "video",
+        "images-visual-identity",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "تملك مدخلاتك ونتائجك، والاستخدام التجاري مسموح في كل الخطط ومنها المجانية، دون نسبة العمل للمنصة. النتائج غير حصرية، وعليك التأكد من حقوق الأشخاص والعلامات، والإفصاح عن الذكاء الاصطناعي حين يطلبه القانون.",
+        "quote": "Company does not claim ownership of any of your Inputs or Outputs, nor does it restrict your commercial use of Outputs.",
+        "status": "verified",
+        "sources": [
+          "https://higgsfield.ai/terms-of-use-agreement",
+          "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/creative-resources.md#1"
+      ],
+      "sources": [
+        {
+          "url": "https://higgsfield.ai/llms.txt",
+          "title": "Higgsfield official index",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/creator-hub/help-center/getting-started/official-higgsfield-platforms",
+          "title": "Official Higgsfield platforms",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/creator-hub/help-center/ai-models/which-ai-model-should-i-use",
+          "title": "Which AI model should I use?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/pricing.md",
+          "title": "Pricing (last updated 2026-12-08)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/creator-hub/help-center/plans/what-does-the-free-plan-include",
+          "title": "What does the free plan include?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/creator-hub/help-center/billing/how-does-billing-work",
+          "title": "How does billing work?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/terms-of-use-agreement",
+          "title": "Terms of Use (last updated 23 Oct 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially",
+          "title": "Who owns my generations?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/developer/higgsfield-inc/id1720531558",
+          "title": "Higgsfield, Inc. — Saudi App Store developer page",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Price in SAR and sign-up/payment from Saudi Arabia",
+        "Arabic interface",
+        "One help FAQ says «Higgsfield plans are paid» while a Free plan is listed"
+      ]
+    },
+    {
+      "id": "unsplash",
+      "name": "Unsplash",
+      "vendor": "Unsplash Inc.",
+      "category": "stock-photos",
+      "what_ar": "مكتبة صور فوتوغرافية حقيقية مجانية من مصوّرين، تستخدمها في مشاريعك ومنها التجارية.",
+      "when_ar": "عندما تحتاج صورة حقيقية لموقع أو إعلان، أو مرجعًا بصريًا قبل توليد صورة.",
+      "who_ar": "13 سنة فأكثر. التصفح والبحث بلا حساب.",
+      "access": {
+        "web": "https://unsplash.com",
+        "desktop": null,
+        "mobile": "iOS app «Unsplash»",
+        "cli": null,
+        "official_url": "https://unsplash.com",
+        "status": "verified",
+        "note": "Website languages: de, en, es, fr, id, it, ja, ko, pt. No Arabic.",
+        "sources": [
+          "https://unsplash.com/apps",
+          "https://apps.apple.com/sa/app/unsplash/id1290631746"
+        ]
+      },
+      "install": {
+        "web": "No install",
+        "ios": "https://apps.apple.com/sa/app/unsplash/id1290631746 (free, 13+, iOS/iPadOS 26.0 or later)",
+        "android": "No official Android app found on unsplash.com/apps",
+        "status": "verified",
+        "note": "Android: absence of a link is not proof (needs-verification).",
+        "sources": [
+          "https://apps.apple.com/sa/app/unsplash/id1290631746",
+          "https://unsplash.com/apps"
+        ]
+      },
+      "account_required": {
+        "value": "no for browsing; optional per the Terms for free downloads; yes for Unsplash+",
+        "note_ar": "التصفح والبحث بلا حساب. الشروط تجعل التسجيل اختياريًا، ولم نختبر هل يطلب الموقع الدخول قبل التنزيل. صور Unsplash+ تحتاج اشتراكًا مدفوعًا.",
+        "status": "partial",
+        "sources": [
+          "https://unsplash.com/terms",
+          "https://help.unsplash.com/en/articles/6536967-can-i-share-my-subscription-with-someone-else"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "الصور العادية مجانية للاستخدام التجاري وغير التجاري. Unsplash+ اشتراك مدفوع بالدولار وبسعر عرض مؤقت: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free (Unsplash License)",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "Free for commercial and non-commercial use"
+          },
+          {
+            "name": "Unsplash+",
+            "price": "Yearly launch special: 4/month billed 48/year (list 144); monthly shown as 10 (list 12)",
+            "currency": "USD",
+            "billing": "monthly or yearly, auto-renews",
+            "note": "Marked «Limited Launch Special»; SAR not shown"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "partial",
+        "note": "Free tier verified. Unsplash+ USD figures read on the official page, but the monthly figure is inconsistent ($10 in page data vs $12 list) and marked as a launch special.",
+        "sources": [
+          "https://unsplash.com/license",
+          "https://unsplash.com/plus"
+        ]
+      },
+      "min_age": {
+        "value": "13+",
+        "quote": "The Service is designed for use by people who are at least 13 years old. If you are not yet 13, then you can't use the Service.",
+        "note_ar": "13 سنة فأكثر، وتطبيق iOS مصنّف 13+.",
+        "status": "verified",
+        "sources": [
+          "https://unsplash.com/terms",
+          "https://apps.apple.com/sa/app/unsplash/id1290631746"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available (iOS app on the Saudi App Store; no country restriction in the Terms)",
+        "note_ar": "التطبيق في متجر App Store السعودي، ولا تذكر الشروط قيودًا على الدول.",
+        "status": "verified",
+        "note": "App listing verified; the absence of a country clause in the Terms is partial evidence only.",
+        "sources": [
+          "https://apps.apple.com/sa/app/unsplash/id1290631746",
+          "https://unsplash.com/terms"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "بحث وتصفح صور عالية الدقة",
+          "status": "verified",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "ar": "استخدام مجاني تجاري وغير تجاري دون إذن",
+          "status": "verified",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "ar": "ذكر المصوّر مستحسن وغير إلزامي",
+          "status": "verified",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "ar": "مجموعات وحفظ للصور بحساب",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/unsplash/id1290631746"
+        },
+        {
+          "ar": "Unsplash+: محتوى للأعضاء وضمان قانوني حتى 10,000 دولار للصورة",
+          "status": "verified",
+          "source": "https://unsplash.com/plus/license"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "الترخيص لا يشمل الشعارات والعلامات التجارية، ولا الأشخاص المعروفين، ولا الأعمال الفنية الظاهرة في الصورة",
+          "status": "verified",
+          "source": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks"
+        },
+        {
+          "ar": "لا ضمان لوجود إذن من الأشخاص في الصورة المجانية",
+          "status": "verified",
+          "source": "https://unsplash.com/terms"
+        },
+        {
+          "ar": "ممنوع بيع الصورة دون تعديل كبير، ومنه طباعتها على منتجات للبيع",
+          "status": "verified",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "ar": "ممنوع جمع الصور لبناء خدمة منافسة",
+          "status": "verified",
+          "source": "https://unsplash.com/license"
+        },
+        {
+          "ar": "الشروط تمنع استخدام الصور في بيانات تدريب الذكاء الاصطناعي",
+          "status": "verified",
+          "source": "https://unsplash.com/terms"
+        },
+        {
+          "ar": "بعض نتائج البحث صور Unsplash+ مدفوعة",
+          "status": "verified",
+          "source": "https://unsplash.com/plus"
+        },
+        {
+          "ar": "لا واجهة عربية",
+          "status": "verified",
+          "source": "https://unsplash.com/apps"
+        }
+      ],
+      "official_docs_url": "https://help.unsplash.com/en/",
+      "first_exercise_ar": "ابحث عن coffee shop واختر 3 صور لمقهى. سجّل لكل صورة اسم المصوّر ورابطها وما أعجبك فيها: الضوء أو الألوان أو الزاوية. تجنّب الصور التي فيها وجوه واضحة أو شعارات.",
+      "related_paths": [
+        "images-visual-identity",
+        "visual-references",
+        "websites",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "ترخيص Unsplash: نزّل الصورة وانسخها وعدّلها واستخدمها مجانًا، ومنها الاستخدام التجاري، دون إذن ودون ذكر المصوّر. الممنوع: بيع الصورة دون تعديل كبير، وجمع الصور لخدمة منافسة، واستخدامها في تدريب الذكاء الاصطناعي. صور Unsplash+ لها ترخيص مدفوع منفصل.",
+        "quote": "Unsplash grants you an irrevocable, nonexclusive, worldwide copyright license to download, copy, modify, distribute, perform, and use images from Unsplash for free, including for commercial purposes, without permission from or attributing the photographer or Unsplash.",
+        "not_allowed": [
+          "Selling images without significant modification (incl. prints/physical goods)",
+          "Compiling images to replicate a similar or competing service",
+          "Use in ML/AI datasets or training (Terms §8)"
+        ],
+        "status": "verified",
+        "sources": [
+          "https://unsplash.com/license",
+          "https://unsplash.com/terms",
+          "https://unsplash.com/plus/license",
+          "https://help.unsplash.com/en/articles/2612317-can-i-use-unsplash-images-as-part-of-a-product-to-sell"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/creative-resources.md#2"
+      ],
+      "sources": [
+        {
+          "url": "https://unsplash.com/license",
+          "title": "Unsplash License",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://unsplash.com/terms",
+          "title": "Unsplash Terms (no visible update date)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://unsplash.com/plus",
+          "title": "Unsplash+",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://unsplash.com/plus/license",
+          "title": "Unsplash+ License",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://unsplash.com/apps",
+          "title": "Apps & Plugins",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/app/unsplash/id1290631746",
+          "title": "Unsplash — App Store (Saudi Arabia)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.unsplash.com/en/articles/2612329-releases-and-trademarks",
+          "title": "Releases and trademarks",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.unsplash.com/en/articles/2646379-what-if-there-s-a-brand-or-identifiable-person-depicted-in-an-image-that-i-download",
+          "title": "Brand or identifiable person in an image",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.unsplash.com/en/articles/2612317-can-i-use-unsplash-images-as-part-of-a-product-to-sell",
+          "title": "Can I use Unsplash images as part of a product to sell?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://help.unsplash.com/en/articles/6536967-can-i-share-my-subscription-with-someone-else",
+          "title": "Can I share my subscription?",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Does uploading an Unsplash photo to an AI tool as a reference count as «use in AI datasets or training»? Not stated; teach learners to describe the reference or use their own photos",
+        "Is log-in required before a free download on the live site?",
+        "Unsplash+ monthly price ($10 vs $12) and SAR price",
+        "Terms update date"
+      ]
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "vendor": "Google",
+      "category": "typography",
+      "what_ar": "مكتبة خطوط مجانية مفتوحة المصدر من Google، فيها خطوط عربية مثل Cairo وTajawal وAlmarai وIBM Plex Sans Arabic.",
+      "when_ar": "عندما تختار خط موقعك أو هويتك البصرية، أو تبحث عن خط عربي واضح للعناوين والنصوص.",
+      "who_ar": "للجميع، ولا يحتاج حسابًا.",
+      "access": {
+        "web": "https://fonts.google.com (Arabic filter: https://fonts.google.com/?lang=ar_Arab)",
+        "desktop": null,
+        "mobile": null,
+        "cli": null,
+        "api": "Google Fonts CSS API (fonts.googleapis.com)",
+        "official_url": "https://fonts.google.com",
+        "status": "verified",
+        "sources": [
+          "https://fonts.google.com/faq",
+          "https://developers.google.com/fonts/docs/getting_started"
+        ]
+      },
+      "install": {
+        "web_embed": "Add the CSS API <link> that fonts.google.com gives you for the chosen family",
+        "download": "Download the font files from fonts.google.com or https://github.com/google/fonts, then install them on your computer or self-host them",
+        "macos": "Download the files, then open them to install (system font installer)",
+        "windows": "Download the files, then install them (system font installer)",
+        "status": "partial",
+        "note": "Embedding and downloading are verified on the FAQ; the per-OS install steps are general system behaviour, not taken from a Google page.",
+        "sources": [
+          "https://fonts.google.com/faq",
+          "https://developers.google.com/fonts/docs/getting_started"
+        ]
+      },
+      "account_required": {
+        "value": false,
+        "note_ar": "لا حساب للتصفح أو التنزيل أو الاستخدام في موقعك.",
+        "status": "verified",
+        "quote": "The use of the Google Fonts Web API is unauthenticated and the Google Fonts API does not set or log cookies.",
+        "sources": [
+          "https://fonts.google.com/faq"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني بالكامل، ولا توجد خطة مدفوعة.",
+        "plans": [
+          {
+            "name": "Google Fonts",
+            "price": "0",
+            "currency": "-",
+            "billing": "-",
+            "note": "\"Is there a cost for any of these fonts? No\""
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "sources": [
+          "https://fonts.google.com/faq"
+        ]
+      },
+      "min_age": {
+        "value": "none for Google Fonts (no account needed)",
+        "note_ar": "لا شرط عمر خاص بالخدمة لأنها بلا حساب. حساب Google نفسه يحتاج 13 سنة في السعودية.",
+        "status": "verified",
+        "sources": [
+          "https://policies.google.com/terms?hl=en",
+          "https://support.google.com/accounts/answer/1350409?hl=en"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available (observed)",
+        "note_ar": "الموقع يعمل من السعودية، ولم نجد قيدًا على الدول. شروط Google ظهرت بنسختها السعودية.",
+        "status": "partial",
+        "sources": [
+          "https://policies.google.com/terms?hl=en",
+          "https://fonts.google.com/faq"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "فلتر اللغة العربية: 54 عائلة خطوط من 1,961 بتاريخ 2026-12-08",
+          "status": "verified",
+          "source": "https://fonts.google.com/?lang=ar_Arab"
+        },
+        {
+          "ar": "استخدام تجاري، ومنه الشعارات والمواد التعليمية والمنتجات المبيعة",
+          "status": "verified",
+          "source": "https://fonts.google.com/faq"
+        },
+        {
+          "ar": "تضمين الخط في الموقع عبر CSS API أو استضافته على خادمك",
+          "status": "verified",
+          "source": "https://fonts.google.com/faq"
+        },
+        {
+          "ar": "خطوط متغيّرة (variable fonts) وتقليل حجم الملف بالمعامل text=",
+          "status": "verified",
+          "source": "https://developers.google.com/fonts/docs/getting_started"
+        },
+        {
+          "ar": "دروس في الطباعة والخطوط في قسم Knowledge",
+          "status": "verified",
+          "source": "https://fonts.google.com/knowledge"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "الخيارات العربية أقل من اللاتينية (54 عائلة)",
+          "status": "verified",
+          "source": "https://fonts.google.com/?lang=ar_Arab"
+        },
+        {
+          "ar": "الترخيص يختلف من خط لآخر (OFL أو Apache أو UFL)؛ راجعه قبل إعادة توزيع الملفات",
+          "status": "verified",
+          "source": "https://fonts.google.com/faq"
+        },
+        {
+          "ar": "ممنوع بيع ملف الخط وحده",
+          "status": "verified",
+          "source": "https://openfontlicense.org/open-font-license-official-text/"
+        },
+        {
+          "ar": "التضمين عبر API يرسل عنوان IP الزائر إلى Google؛ الاستضافة الذاتية تمنع ذلك",
+          "status": "verified",
+          "source": "https://fonts.google.com/faq"
+        }
+      ],
+      "official_docs_url": "https://fonts.google.com/faq",
+      "first_exercise_ar": "افتح فلتر اللغة العربية، واكتب جملة عن مشروعك في خانة المعاينة، وقارن 3 خطوط. اختر خطًا للعناوين وآخر للنص، وسجّل اسميهما وترخيصهما في ملف DESIGN_SYSTEM.md.",
+      "related_paths": [
+        "images-visual-identity",
+        "websites",
+        "project-context",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "أغلب الخطوط بترخيص SIL Open Font License (OFL)، وبعضها Apache أو Ubuntu Font Licence. تستخدمها مجانًا وتجاريًا، وتعدّلها بشرط بقاء النسخة المعدّلة بالترخيص نفسه، ولا تبيع ملف الخط وحده. التصاميم والمستندات التي تصنعها بالخط لا يقيّدها الترخيص.",
+        "quote": "The most common license is the SIL Open Font License. Some fonts are under the Apache license or Ubuntu Font License.",
+        "status": "verified",
+        "sources": [
+          "https://fonts.google.com/faq",
+          "https://openfontlicense.org/open-font-license-official-text/"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/creative-resources.md#3"
+      ],
+      "sources": [
+        {
+          "url": "https://fonts.google.com/faq",
+          "title": "Google Fonts FAQ (read in a browser; JS-only page)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://fonts.google.com/?lang=ar_Arab",
+          "title": "Google Fonts — Arabic filter",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://fonts.google.com/knowledge",
+          "title": "Google Fonts Knowledge",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://developers.google.com/fonts/docs/getting_started",
+          "title": "Google Fonts — Getting started",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://github.com/google/fonts",
+          "title": "google/fonts on GitHub",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://openfontlicense.org/open-font-license-official-text/",
+          "title": "SIL Open Font License — official text",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://policies.google.com/terms?hl=en",
+          "title": "Google Terms of Service (Saudi Arabia country version)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://support.google.com/accounts/answer/1350409?hl=en",
+          "title": "Age requirements on Google Accounts",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Apache and Ubuntu Font Licence texts not reviewed in detail",
+        "Count of Arabic families changes over time"
+      ]
+    },
+    {
+      "id": "adobe-firefly",
+      "name": "Adobe Firefly (image + video)",
+      "vendor": "Adobe",
+      "category": "image-video-generation",
+      "what_ar": "منصة Adobe لتوليد الصور والفيديو والصوت بالذكاء الاصطناعي، بنماذج Adobe ونماذج شركاء مثل Google Veo وKling.",
+      "when_ar": "لصورة أو مقطع فيديو قصير من نص أو صورة، حين تهمّك شروط الاستخدام التجاري لنماذج Adobe.",
+      "who_ar": "13 سنة فأكثر بحساب Adobe، ومن هو دون السن القانونية يحتاج موافقة وليّ الأمر. فيها خطة مجانية بتوليد يومي محدود.",
+      "access": {
+        "web": "https://firefly.adobe.com",
+        "desktop": null,
+        "mobile": "iOS app «Adobe Firefly: AI Generator» (iPhone only) and Android app",
+        "cli": null,
+        "official_url": "https://www.adobe.com/products/firefly.html",
+        "status": "partial",
+        "note": "Web app per the archived official Firefly FAQ (adobe.com and helpx.adobe.com returned 403 to this network). App listings verified.",
+        "sources": [
+          "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+          "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426",
+          "https://play.google.com/store/apps/details?id=com.adobe.firefly&hl=en&gl=SA"
+        ]
+      },
+      "install": {
+        "web": "No install: https://firefly.adobe.com",
+        "ios": "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426 (iPhone only, iOS 18.0+)",
+        "android": "https://play.google.com/store/apps/details?id=com.adobe.firefly",
+        "status": "verified",
+        "sources": [
+          "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426",
+          "https://play.google.com/store/apps/details?id=com.adobe.firefly&hl=en&gl=SA"
+        ]
+      },
+      "account_required": {
+        "value": true,
+        "note_ar": "تحتاج حساب Adobe (Adobe ID) واتصالًا ثابتًا بالإنترنت.",
+        "status": "partial",
+        "note": "From the archived official Firefly FAQ (capture 2026-11-21).",
+        "sources": [
+          "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "خطة مجانية بتوليد يومي محدود للصور والفيديو والصوت. الخطط المدفوعة شهريًا في السعودية شاملة الضريبة: Standard بـ 43.07 ريالًا، وPro بـ 86.17 ريالًا. الأسعار غير مؤكّدة من الصفحة نفسها: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "SAR",
+            "billing": "-",
+            "note": "Limited daily generations; video «Limited»"
+          },
+          {
+            "name": "Firefly Standard",
+            "price": "43.07 incl. 15% VAT (US $9.99)",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "2,000 credits; up to 20 five-second videos"
+          },
+          {
+            "name": "Firefly Pro",
+            "price": "86.17 incl. VAT (US $19.99)",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "4,000 credits on the compare chart; one Adobe card says 7,000 (conflict); up to 40 five-second videos"
+          },
+          {
+            "name": "Firefly Pro Plus",
+            "price": "215.05 incl. VAT (US $49.99)",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "10,000 credits; up to 100 five-second videos"
+          },
+          {
+            "name": "Firefly Premium",
+            "price": "862.50 incl. VAT (US $199.99)",
+            "currency": "SAR",
+            "billing": "monthly",
+            "note": "50,000 credits plus unlimited Firefly Video Model"
+          },
+          {
+            "name": "Firefly Mobile (iOS)",
+            "price": "19.99 monthly / 199.99 yearly",
+            "currency": "SAR",
+            "billing": "App Store",
+            "note": "Saudi App Store in-app purchase (verified)"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "partial",
+        "note": "Web prices come from Adobe's own price service (wcs.adobe.com, country=SA) and content origin used by the plans page; the rendered page returned 403. Credits reset monthly and do not roll over. Mobile prices verified on the Saudi App Store.",
+        "sources": [
+          "https://www.adobe.com/sa_en/products/firefly/plans.html",
+          "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/faq.plain.html",
+          "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/individuals/compare-plans.plain.html",
+          "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426"
+        ]
+      },
+      "min_age": {
+        "value": "13+ for an Adobe ID (below legal age: parental or guardian consent)",
+        "quote": "You must be 13 or older to register for an Adobe ID.",
+        "note_ar": "13 سنة فأكثر لإنشاء حساب Adobe، ومن هو دون السن القانونية يحتاج موافقة وليّ الأمر. تقييم App Store السعودي 13+.",
+        "status": "partial",
+        "note": "General Terms (effective 3 Oct 2025) read from Adobe's content origin; adobe.com/legal/terms.html returned 403. No separate higher age for generative features was found.",
+        "sources": [
+          "https://www.adobe.com/legal/terms.html",
+          "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/legal/terms-existing.plain.html",
+          "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426"
+        ]
+      },
+      "saudi_availability": {
+        "value": "available (app on the Saudi App Store; Saudi Arabia not on Firefly's exclusion list)",
+        "note_ar": "التطبيق في متجر App Store السعودي، والسعودية ليست ضمن الدول المستثناة. Adobe تقول إن بعض الميزات قد تُحجب في بعض الدول.",
+        "status": "partial",
+        "note": "Exclusion list: Russia, Belarus, China, plus sanctioned regions (archived FAQ, updated 10 Nov 2026).",
+        "sources": [
+          "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426",
+          "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+          "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/legal/terms-existing.plain.html"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "صورة من نص، وتعديل الصور",
+          "status": "partial",
+          "source": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent"
+        },
+        {
+          "ar": "فيديو من نص، أو من صورة كأول إطار أو آخر إطار",
+          "status": "partial",
+          "source": "http://web.archive.org/web/20260914191135/https://helpx.adobe.com/firefly/web/firefly-video-editor/generate-videos/generate-video-using-firefly-models.html"
+        },
+        {
+          "ar": "مدة المقطع حسب النموذج: أغلبها حتى 8 ثوانٍ وبعضها حتى 15 ثانية، وبدقة حتى 4K",
+          "status": "partial",
+          "source": "https://main--da-cc--adobecom.aem.live/products/firefly/features/ai-video-generator.plain.html"
+        },
+        {
+          "ar": "نماذج شركاء مثل Google Veo وKling وRunway وLuma",
+          "status": "verified",
+          "source": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent"
+        },
+        {
+          "ar": "بيانات اعتماد المحتوى (Content Credentials) على بعض الصادرات",
+          "status": "partial",
+          "source": "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "وصف «آمن تجاريًا» يخص نماذج Firefly؛ ناتج نماذج الشركاء مسؤوليتك",
+          "status": "partial",
+          "source": "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/faq.plain.html"
+        },
+        {
+          "ar": "تحقّق من قائمة النموذج قبل التوليد؛ قد يكون الافتراضي نموذج شريك",
+          "status": "partial",
+          "source": "http://web.archive.org/web/20260719005326/https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/generate-videos-using-text-prompts.html"
+        },
+        {
+          "ar": "توليد الفيديو غير متاح لحسابات المدارس K-12",
+          "status": "partial",
+          "source": "http://web.archive.org/web/20260521074419/https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/about-generate-video.html"
+        },
+        {
+          "ar": "قد تقل الجودة مع لغات لا تدعمها Adobe صراحةً، ودعم العربية غير مؤكّد",
+          "status": "partial",
+          "source": "http://web.archive.org/web/20261206062926/https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html"
+        },
+        {
+          "ar": "تطبيق iOS بلا واجهة عربية، ولـ iPhone فقط",
+          "status": "verified",
+          "source": "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426"
+        },
+        {
+          "ar": "الرصيد يتجدّد شهريًا ولا يُرحَّل",
+          "status": "partial",
+          "source": "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/faq.plain.html"
+        }
+      ],
+      "official_docs_url": "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+      "first_exercise_ar": "ولّد صورة منتج بخلفية بسيطة، ثم حوّلها إلى فيديو مدته 5 ثوانٍ بحركة كاميرا بطيئة. افتح قائمة النموذج وسجّل اسم النموذج الذي استخدمته وتاريخ التوليد.",
+      "related_paths": [
+        "images-visual-identity",
+        "video",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "ناتج الميزات غير التجريبية يجوز استخدامه تجاريًا، وناتج الميزات التجريبية أيضًا ما لم يذكر المنتج غير ذلك. ناتج نماذج الشركاء تقرّر أنت مدى ملاءمته. لا تحذف بيانات اعتماد المحتوى.",
+        "quote": "For features without the beta label, you can use Firefly-generated outputs in your commercial projects.",
+        "status": "partial",
+        "sources": [
+          "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+          "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/faq.plain.html",
+          "http://web.archive.org/web/20261206062926/https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "creative.md#AF-01..AF-20",
+        "research/tools/notes/consumer-apps-gaps.md#C"
+      ],
+      "sources": [
+        {
+          "url": "https://www.adobe.com/sa_en/products/firefly/plans.html",
+          "title": "Firefly plans (Saudi storefront) — 403 from this network",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/faq.plain.html",
+          "title": "Adobe content origin: Firefly plans FAQ fragment",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/products/firefly/plans/individuals/compare-plans.plain.html",
+          "title": "Adobe content origin: compare-plans fragment",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://main--da-cc--adobecom.aem.live/products/firefly/features/ai-video-generator.plain.html",
+          "title": "Adobe content origin: AI video generator page",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://main--da-cc--adobecom.aem.live/cc-shared/fragments/legal/terms-existing.plain.html",
+          "title": "Adobe General Terms fragment (effective 3 Oct 2025)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "http://web.archive.org/web/20261121103719/https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+          "title": "Adobe Firefly FAQ (updated 10 Nov 2026; capture 21 Nov 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "http://web.archive.org/web/20261206062926/https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html",
+          "title": "Adobe Generative AI User Guidelines (capture 6 Dec 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://news.adobe.com/news/2026/04/adobe-new-creative-agent",
+          "title": "Adobe press release, 15 Apr 2026",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://apps.apple.com/sa/app/adobe-firefly-ai-generator/id6742595426",
+          "title": "Adobe Firefly — App Store (Saudi Arabia)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://play.google.com/store/apps/details?id=com.adobe.firefly&hl=en&gl=SA",
+          "title": "Adobe Firefly — Google Play (SA)",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Confirm SAR prices on the rendered plans page",
+        "Pro credits: 4,000 or 7,000?",
+        "Firefly Video Model maximum clip length",
+        "Whether Arabic prompts are «explicitly supported»",
+        "Default video model for a first-time user today",
+        "Second set of App Store credit items (SAR 199.99–1,999.99) period"
+      ]
+    },
+    {
+      "id": "coolors",
+      "name": "Coolors",
+      "vendor": "Coolors s.r.l. (Rome, Italy)",
+      "category": "colour-palette",
+      "pick_justification": [
+        "Only candidate whose own pages state all three: a free plan, commercial use of palettes, and a minimum age (Realtime Colors has no Terms page; Adobe Color's free status and licence are not stated on current pages).",
+        "First step needs no account and no install: open the Generator and press the spacebar; an account is only for saving.",
+        "Free contrast checker (WCAG AA/AAA) and colour-blindness view, and palette exports that carry hex codes into a Claude Code or Codex prompt.",
+        "Actively maintained: help articles updated Nov–Dec 2026; iOS app and Chrome/Figma/Adobe add-ons.",
+        "Runners-up: Realtime Colors (best preview on a sample website and CSS export, but no Terms, one maintainer, last release Feb 2024); Adobe Color (good accessibility tools, now branded Adobe Express, pages block automated reading)."
+      ],
+      "what_ar": "أداة ويب تولّد مجموعات ألوان متناسقة بضغطة زر، وتفحص وضوح النص على الخلفية.",
+      "when_ar": "عندما تختار ألوان هويتك أو موقعك، وتريد التأكد أن النص مقروء على الخلفية.",
+      "who_ar": "لمن عمره أكثر من 14 سنة، ومن هو دون 18 يستخدمها بإشراف وليّ الأمر أو شخص بالغ. لا تحتاج حسابًا للبدء.",
+      "access": {
+        "web": "https://coolors.co/generate (Generator) · https://coolors.co/contrast-checker",
+        "desktop": null,
+        "mobile": "iOS app (no Android app: «we're working on it!»)",
+        "cli": null,
+        "official_url": "https://coolors.co",
+        "status": "verified",
+        "sources": [
+          "https://coolors-help.zendesk.com/hc/en-us/articles/360010536060-Where-is-Coolors-available",
+          "https://coolors.co/"
+        ]
+      },
+      "install": {
+        "web": "No install",
+        "ios": "https://apps.apple.com/app/coolors/id956480678 (optional)",
+        "chrome": "Coolors for Chrome extension (optional, linked from the coolors.co footer)",
+        "figma": "https://www.figma.com/community/plugin/1068919813159975006/Coolors (optional)",
+        "android": "Not available",
+        "status": "verified",
+        "sources": [
+          "https://coolors.co/",
+          "https://coolors-help.zendesk.com/hc/en-us/articles/360010536060-Where-is-Coolors-available"
+        ]
+      },
+      "account_required": {
+        "value": "no for generating and checking contrast; free account to save palettes",
+        "note_ar": "لا حساب لتوليد الألوان وفحص التباين، وحساب مجاني لحفظ المجموعات.",
+        "quote": "Users may also use the Service without registering or creating a User account, however, this may cause limited availability of certain features or functions.",
+        "status": "verified",
+        "sources": [
+          "https://coolors.co/terms-of-service",
+          "https://coolors-help.zendesk.com/hc/en-us/articles/360010536020-What-is-Coolors"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني مع إعلانات، حتى 5 ألوان في المجموعة و10 مجموعات محفوظة. Pro بـ 5 دولارات شهريًا، أو 3 دولارات شهريًا عند الدفع السنوي (36 دولارًا).",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "Ads; up to 5 colours per palette; save up to 10 palettes; pick colours from an image"
+          },
+          {
+            "name": "Pro",
+            "price": "5/month, or 3/month billed yearly (36/year)",
+            "currency": "USD",
+            "billing": "monthly or yearly",
+            "note": "No ads; up to 10 colours; unlimited saves; palette contrast check; advanced export; Coolors AI credits"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "Pro prices are filled in by JavaScript and were read from the rendered official page. No SAR currency option seen.",
+        "sources": [
+          "https://coolors.co/pricing"
+        ]
+      },
+      "min_age": {
+        "value": "older than 14; minors only under parental or adult supervision",
+        "quote": "Users must be older than 14; … Minors may only use Coolors under parental or adult supervision;",
+        "note_ar": "أكثر من 14 سنة، ومن هو دون 18 بإشراف وليّ الأمر أو شخص بالغ.",
+        "status": "verified",
+        "note": "Terms «Latest update: June 14, 2023».",
+        "sources": [
+          "https://coolors.co/terms-of-service"
+        ]
+      },
+      "saudi_availability": {
+        "value": "not stated",
+        "note_ar": "لا تذكر الشروط السعودية ولا قائمة دول؛ تمنع فقط الدول الخاضعة لحظر أمريكي.",
+        "status": "needs-verification",
+        "sources": [
+          "https://coolors.co/terms-of-service"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "توليد مجموعة ألوان بزر المسافة، وتثبيت اللون الذي يعجبك",
+          "status": "verified",
+          "source": "https://coolors-help.zendesk.com/hc/en-us/articles/360010536020-What-is-Coolors"
+        },
+        {
+          "ar": "استخراج الألوان من صورة",
+          "status": "verified",
+          "source": "https://coolors.co/pricing"
+        },
+        {
+          "ar": "فاحص تباين النص والخلفية (AA وAAA) مجانًا",
+          "status": "verified",
+          "source": "https://coolors.co/contrast-checker"
+        },
+        {
+          "ar": "عرض الألوان كما يراها مصابو عمى الألوان",
+          "status": "verified",
+          "source": "https://coolors-help.zendesk.com/hc/en-us/articles/360010651639-Using-the-Color-Blindness-feature"
+        },
+        {
+          "ar": "تصدير المجموعة رابطًا أو صورة أو PDF أو SCSS أو ASE",
+          "status": "partial",
+          "source": "https://coolors-help.zendesk.com/hc/en-us/articles/360010581920-Export-a-palette"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "إعلانات في الخطة المجانية، وحد 5 ألوان و10 مجموعات محفوظة",
+          "status": "verified",
+          "source": "https://coolors.co/pricing"
+        },
+        {
+          "ar": "فحص تباين المجموعة كاملة والتصدير المتقدم في Pro فقط",
+          "status": "verified",
+          "source": "https://coolors.co/pricing"
+        },
+        {
+          "ar": "لا تصدير CSS عادي في القائمة (يوجد SCSS)",
+          "status": "verified",
+          "source": "https://coolors-help.zendesk.com/hc/en-us/articles/360010581920-Export-a-palette"
+        },
+        {
+          "ar": "لا تطبيق Android ولا واجهة عربية موثّقة",
+          "status": "verified",
+          "source": "https://coolors-help.zendesk.com/hc/en-us/articles/360010536060-Where-is-Coolors-available"
+        }
+      ],
+      "official_docs_url": "https://coolors-help.zendesk.com/hc/en-us",
+      "first_exercise_ar": "اضغط زر المسافة حتى تجد ألوانًا تناسب مقهى محليًا، وثبّت لونًا من شعاره أو صورته، واحتفظ بـ 5 ألوان. افحص النص على الخلفية في فاحص التباين، ثم انسخ رموز الألوان إلى طلبك في Claude Code أو Codex.",
+      "related_paths": [
+        "images-visual-identity",
+        "websites",
+        "project-context",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "تستخدم الألوان في أعمالك التجارية وغير التجارية دون ذكر المصدر. الممنوع: بيع المجموعات أو إعادة توزيعها، ووضعها في قوالب تصميم أو مواقع صور، واستخدامها لتدريب الذكاء الاصطناعي، وتسجيلها علامة تجارية.",
+        "quote": "All the palettes on Coolors are available for your own commercial and non-commercial use and within your print and digital products, except…",
+        "status": "verified",
+        "sources": [
+          "https://coolors.co/license"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/picks-palette-inspiration-deploy.md#A"
+      ],
+      "sources": [
+        {
+          "url": "https://coolors.co/pricing",
+          "title": "Coolors pricing (rendered page)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors.co/license",
+          "title": "Coolors License (updated 16 Aug 2023)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors.co/terms-of-service",
+          "title": "Coolors Terms of Service (updated 14 Jun 2023)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors.co/contrast-checker",
+          "title": "Coolors Color Contrast Checker",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors-help.zendesk.com/hc/en-us/articles/360010536020-What-is-Coolors",
+          "title": "What is Coolors?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors-help.zendesk.com/hc/en-us/articles/360010536060-Where-is-Coolors-available",
+          "title": "Where is Coolors available?",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors-help.zendesk.com/hc/en-us/articles/360010581920-Export-a-palette",
+          "title": "Export a palette",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://coolors-help.zendesk.com/hc/en-us/articles/360010651639-Using-the-Color-Blindness-feature",
+          "title": "Using the Color Blindness feature",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.realtimecolors.com/",
+          "title": "Realtime Colors (runner-up)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://color.adobe.com/",
+          "title": "Adobe Color (runner-up)",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Saudi availability not stated",
+        "Which export formats are free vs Pro",
+        "Arabic interface"
+      ]
+    },
+    {
+      "id": "land-book",
+      "name": "Land-book",
+      "vendor": "Landbook Sp. z o.o. (Poland)",
+      "category": "website-inspiration",
+      "pick_justification": [
+        "Only candidate whose pricing page states a free tier («Use for free forever»); browsing needs no account.",
+        "Terms dated January 2026 set an age (16+) and state that showcased sites remain the creators' property, and ban scraping, AI training and commercial reuse of Land-book content, which matches the «look, don't copy» rule.",
+        "Organised by page type (Landing, Portfolio, Ecommerce, Pricing…) with filters for industry, style, typography and colour, and a «Visit website» link to each live site.",
+        "Shows practical, everyday business sites rather than experimental award sites (Awwwards), and was still adding entries in late 2026.",
+        "Runners-up: Lapa Ninja (pricing/Terms not verifiable; blocked our tools from Riyadh), SiteInspire (no Terms page), Awwwards (no minimum age; content not for commercial use without permission), Godly (now redirects to recent.design, no Terms)."
+      ],
+      "what_ar": "معرض لمواقع حقيقية منشورة، مرتّبة حسب نوع الصفحة والمجال والأسلوب، لتجمع منها مراجع لموقعك.",
+      "when_ar": "قبل بناء موقعك، لتختار 3 مراجع وتصف ما يعجبك فيها بكلماتك.",
+      "who_ar": "التصفح بلا حساب. الحساب لمن عمره 16 سنة فأكثر، ومن هو أصغر يتصفح مع المعلّم.",
+      "access": {
+        "web": "https://land-book.com (plans and FAQ: https://land-book.com/pro)",
+        "desktop": null,
+        "mobile": null,
+        "cli": null,
+        "official_url": "https://land-book.com",
+        "status": "partial",
+        "note": "The live site blocked automated tools (Cloudflare check) on 2026-12-08; facts come from web.archive.org captures of the official pages (Oct–Dec 2026). Do one manual check from Saudi Arabia.",
+        "sources": [
+          "https://web.archive.org/web/20261201234933/https://land-book.com/"
+        ]
+      },
+      "install": {
+        "web": "No install; any modern browser",
+        "status": "partial",
+        "sources": [
+          "https://web.archive.org/web/20261201234933/https://land-book.com/"
+        ]
+      },
+      "account_required": {
+        "value": "no for browsing; free account for boards (up to 3 on Free)",
+        "note_ar": "التصفح بلا حساب، والحفظ في لوحات يحتاج حسابًا مجانيًا.",
+        "status": "partial",
+        "sources": [
+          "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "مجاني دائمًا مع نتائج بحث وتصفية محدودة و3 لوحات حفظ. Pro بـ 9 دولارات شهريًا أو 72 دولارًا سنويًا. الأسعار من نسخة مؤرشفة: راجع الصفحة الرسمية.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "-",
+            "note": "«Use for free forever»; limited filter and search results; up to 3 boards; ads"
+          },
+          {
+            "name": "Pro",
+            "price": "9/month, or 72/year",
+            "currency": "USD",
+            "billing": "monthly or yearly",
+            "note": "Unlimited categories, filters and boards; screenshot downloads; ad-free"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "partial",
+        "note": "From the archived official Pro page (capture 2026-10-14); a 2026-12-01 banner offered a limited-time yearly discount.",
+        "sources": [
+          "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        ]
+      },
+      "min_age": {
+        "value": "16+ (or legal capacity under Polish law)",
+        "quote": "You must be at least 16 years old or have the legal capacity to enter into agreements under Polish law.",
+        "note_ar": "16 سنة فأكثر لإنشاء حساب.",
+        "status": "partial",
+        "note": "Terms «Last updated: January 2026», read from an archive capture (2026-10-14).",
+        "sources": [
+          "https://web.archive.org/web/20261014203950/https://land-book.com/terms-of-service"
+        ]
+      },
+      "saudi_availability": {
+        "value": "not stated",
+        "note_ar": "لا تذكر الشروط السعودية ولا قائمة دول.",
+        "status": "needs-verification",
+        "sources": [
+          "https://web.archive.org/web/20261014203950/https://land-book.com/terms-of-service"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "أكثر من 20,000 مثال لمواقع حقيقية",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        },
+        {
+          "ar": "تبويبات حسب نوع الصفحة: هبوط، وأعمال، ومتجر، وأسعار",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        },
+        {
+          "ar": "تصفية حسب المجال والأسلوب والخط واللون",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        },
+        {
+          "ar": "رابط «Visit website» لفتح الموقع الحقيقي",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261201234933/https://land-book.com/"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "النسخة المجانية محدودة وفيها إعلانات وقوالب مدفوعة",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261201234933/https://land-book.com/"
+        },
+        {
+          "ar": "الواجهة بالإنجليزية، ولم نرَ أمثلة عربية من اليمين إلى اليسار",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261201234933/https://land-book.com/"
+        },
+        {
+          "ar": "تنزيل لقطات الشاشة في Pro فقط",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261014192252/https://land-book.com/pro"
+        },
+        {
+          "ar": "ممنوع جمع المحتوى آليًا أو استخدامه لتدريب الذكاء الاصطناعي",
+          "status": "partial",
+          "source": "https://web.archive.org/web/20261014203950/https://land-book.com/terms-of-service"
+        }
+      ],
+      "official_docs_url": "https://land-book.com/pro",
+      "first_exercise_ar": "اختر مشروعًا صغيرًا مثل محمصة قهوة، وتصفّح تبويب Landing، واختر 3 مواقع وافتحها. اكتب لكل موقع: ترتيب الأقسام، والألوان بالكلمات، ونوع الخط، ومبدأً واحدًا تأخذه وشيئًا تتجنّبه. ثم اكتب وصفًا من 5 أسطر لموقعك بكلماتك.",
+      "related_paths": [
+        "websites",
+        "visual-references",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "المواقع المعروضة ملك أصحابها. تستلهم منها ولا تنسخ نصًا أو صورة أو شعارًا أو كودًا أو تصميمًا كاملًا، ولا تعطِ رابطها لوكيل ذكاء اصطناعي لينسخه.",
+        "quote": "All rights to submitted content remain with the original creators or owners",
+        "status": "partial",
+        "sources": [
+          "https://web.archive.org/web/20261014203950/https://land-book.com/terms-of-service"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/picks-palette-inspiration-deploy.md#B"
+      ],
+      "sources": [
+        {
+          "url": "https://land-book.com",
+          "title": "Land-book (live site blocked automated tools on 2026-12-08)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://web.archive.org/web/20261201234933/https://land-book.com/",
+          "title": "Land-book home (capture 2026-12-01)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://web.archive.org/web/20261014192252/https://land-book.com/pro",
+          "title": "Land-book Pro and FAQ (capture 2026-10-14)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://web.archive.org/web/20261014203950/https://land-book.com/terms-of-service",
+          "title": "Land-book Terms of Service, January 2026 (capture 2026-10-14)",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Manual check of pricing and Terms from Saudi Arabia (live site blocked tools)",
+        "How much the Free plan really shows",
+        "Saudi availability not stated",
+        "Privacy Policy not read"
+      ]
+    },
+    {
+      "id": "netlify-drop",
+      "name": "Netlify (Netlify Drop)",
+      "vendor": "Netlify, Inc.",
+      "category": "deployment",
+      "pick_justification": [
+        "Only candidate with a verified $0 plan and no personal/non-commercial restriction; the agreement explicitly allows hosting sites for third parties (Vercel Hobby is non-commercial only; GitHub Pages bans online-business and e-commerce use).",
+        "First deploy needs no account, Git, terminal or install: drag the folder onto app.netlify.com/drop and get a live URL, then claim it by signing up.",
+        "Minimum age 13 (Vercel 16; no age clause found for Cloudflare).",
+        "Beginner features in the docs: *.netlify.app URL, free HTTPS, a permanent link for every deploy, one-click rollback, custom domain with SSL later.",
+        "Runners-up: Cloudflare (generous free limits but account needed and new sites steered to a CLI-first Workers path), Vercel Drop (same ease but non-commercial and 16+), GitHub Pages (free, 13+, but repositories and a business-use ban)."
+      ],
+      "what_ar": "خدمة استضافة تنشر موقعك الثابت على الإنترنت. تسحب مجلد الموقع إلى صفحة Netlify Drop فتحصل على رابط حيّ.",
+      "when_ar": "عندما ينتهي موقعك الأول (ملف index.html ومعه الصور والتنسيق) وتريد رابطًا تفتحه من الجوال وترسله لغيرك.",
+      "who_ar": "13 سنة فأكثر. النشر الأول بلا حساب، والحساب المجاني يحفظ الموقع.",
+      "access": {
+        "web": "https://app.netlify.com/drop",
+        "desktop": null,
+        "mobile": null,
+        "cli": "Netlify CLI (optional, later)",
+        "official_url": "https://www.netlify.com",
+        "status": "verified",
+        "sources": [
+          "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/"
+        ]
+      },
+      "install": {
+        "web": "No install for the first deploy: drag the folder or .zip onto https://app.netlify.com/drop (latest Chromium-based browser recommended)",
+        "macos": "Optional later: Node.js 18.14.0+ then npm install -g netlify-cli",
+        "windows": "Optional later: Node.js 18.14.0+ then npm install -g netlify-cli",
+        "linux": "Optional later: Node.js 18.14.0+ then npm install -g netlify-cli",
+        "status": "verified",
+        "sources": [
+          "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/",
+          "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/"
+        ]
+      },
+      "account_required": {
+        "value": "no for the first drop; yes to keep (claim) the site",
+        "note_ar": "النشر الأول بلا حساب، والرابط محميّ بكلمة مرور حتى تطالب بالموقع بحساب مجاني خلال ساعة تقريبًا.",
+        "status": "verified",
+        "note": "No-account drop verified on the deploy docs; the 1-hour claim window is stated in the CLI doc and Netlify's blog, not the Drop guide (partial).",
+        "sources": [
+          "https://docs.netlify.com/deploy/create-deploys/",
+          "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
+          "https://www.netlify.com/blog/thirteen-years-of-netlify-drop/"
+        ]
+      },
+      "plan_or_cost": {
+        "summary_ar": "الخطة المجانية بـ 0 دولار دائمًا، وفيها 300 رصيد شهريًا بحد صارم. كل نشر يستهلك 15 رصيدًا، أي نحو 20 نشرًا في الشهر. Personal بـ 9 دولارات وPro بـ 20 دولارًا شهريًا.",
+        "plans": [
+          {
+            "name": "Free",
+            "price": "0",
+            "currency": "USD",
+            "billing": "forever",
+            "note": "300 credits/month hard limit; production deploy 15 credits; bandwidth 20 credits/GB; web requests 2 credits/10k"
+          },
+          {
+            "name": "Personal",
+            "price": "9/month",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "1,000 credits"
+          },
+          {
+            "name": "Pro",
+            "price": "20/month",
+            "currency": "USD",
+            "billing": "monthly",
+            "note": "3,000 credits; unlimited members"
+          }
+        ],
+        "checked_on": "2026-12-08",
+        "status": "verified",
+        "note": "Credit-based pricing for new accounts since 4 Sep 2025; prices change often. Prices load by JavaScript and were read from the rendered official page.",
+        "sources": [
+          "https://www.netlify.com/pricing/",
+          "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/"
+        ]
+      },
+      "min_age": {
+        "value": "13+",
+        "quote": "The Services may only be used or accessed by persons at least 13 years of age.",
+        "note_ar": "13 سنة فأكثر، وقد تتطلب بعض ميزات الذكاء الاصطناعي 18 سنة.",
+        "status": "verified",
+        "note": "Self-Serve Subscription Agreement, last updated 4 Nov 2026, §2.2.",
+        "sources": [
+          "https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf"
+        ]
+      },
+      "saudi_availability": {
+        "value": "not stated",
+        "note_ar": "لا تذكر Netlify السعودية؛ الاتفاقية تمنع الاستخدام في الدول الخاضعة لحظر أمريكي فقط.",
+        "status": "needs-verification",
+        "sources": [
+          "https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf"
+        ]
+      },
+      "capabilities": [
+        {
+          "ar": "رابط حيّ ينتهي بـ netlify.app بعد سحب المجلد",
+          "status": "verified",
+          "source": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/"
+        },
+        {
+          "ar": "HTTPS مجاني لكل المواقع",
+          "status": "verified",
+          "source": "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/"
+        },
+        {
+          "ar": "رابط دائم لكل نسخة، والرجوع لنسخة سابقة بزر «Publish deploy»",
+          "status": "verified",
+          "source": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/"
+        },
+        {
+          "ar": "تحديث الموقع بسحب المجلد المعدّل مرة أخرى",
+          "status": "verified",
+          "source": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/"
+        },
+        {
+          "ar": "نطاق خاص مع شهادة أمان في الخطة المجانية لاحقًا",
+          "status": "verified",
+          "source": "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/"
+        }
+      ],
+      "limitations": [
+        {
+          "ar": "إذا نفد الرصيد الشهري تتوقف كل مواقعك حتى بداية الشهر التالي",
+          "status": "verified",
+          "source": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/"
+        },
+        {
+          "ar": "الفرق الجديدة منذ 28 يوليو 2026 تبدأ مواقعها خاصة؛ اضغط «Make public»",
+          "status": "verified",
+          "source": "https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/"
+        },
+        {
+          "ar": "الأفضل أن يكون حجم المجلد أقل من 50 MB",
+          "status": "verified",
+          "source": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/"
+        },
+        {
+          "ar": "يجوز لـ Netlify إزالة مواقع الخطة المجانية مع إشعار أو دونه",
+          "status": "verified",
+          "source": "https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf"
+        }
+      ],
+      "official_docs_url": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/",
+      "first_exercise_ar": "اطلب من Claude Code أو Codex صفحة واحدة فيها index.html في أعلى المجلد. اسحب المجلد إلى app.netlify.com/drop وانسخ الرابط، ثم سجّل حسابًا مجانيًا لتحفظ الموقع. افتح الرابط من جوالك، وعدّل العنوان، واسحب المجلد مرة أخرى.",
+      "related_paths": [
+        "websites",
+        "complete-project"
+      ],
+      "licensing": {
+        "summary_ar": "الاتفاقية لا تقصر الخطة المجانية على الاستخدام الشخصي، وتسمح باستضافة مواقع لعملائك. الممنوع: المحتوى غير القانوني والاحتيال وانتحال الشخصية واستخدام الاستضافة لتخزين الملفات أو البث.",
+        "status": "verified",
+        "sources": [
+          "https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf",
+          "https://www.netlify.com/legal/acceptable-use-policy/"
+        ]
+      },
+      "verified_on": "2026-12-08",
+      "prior_research_refs": [
+        "research/tools/notes/picks-palette-inspiration-deploy.md#C"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/",
+          "title": "Netlify Drop quickstart",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/deploy/create-deploys/",
+          "title": "Create deploys",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/",
+          "title": "Get started with Netlify CLI",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.netlify.com/pricing/",
+          "title": "Netlify pricing (rendered page)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/credit-based-pricing-plans/",
+          "title": "Credit-based pricing plans",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/",
+          "title": "How credits work",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/manage/security/secure-access-to-sites/project-visibility/",
+          "title": "Project visibility",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/manage/domains/secure-domains-with-https/https-ssl/",
+          "title": "HTTPS (SSL)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/",
+          "title": "Manage deploys",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.netlify.com/pdf/self-serve-subscription-agreement.pdf",
+          "title": "Self-Serve Subscription Agreement (updated 4 Nov 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.netlify.com/legal/acceptable-use-policy/",
+          "title": "Acceptable Use Policy (4 Nov 2026)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://www.netlify.com/blog/thirteen-years-of-netlify-drop/",
+          "title": "Thirteen years of Netlify Drop",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://vercel.com/legal/terms",
+          "title": "Vercel Terms (runner-up: Hobby non-commercial, 16+)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+          "title": "GitHub Pages limits (runner-up)",
+          "checked_on": "2026-12-08"
+        },
+        {
+          "url": "https://developers.cloudflare.com/pages/",
+          "title": "Cloudflare Pages (runner-up)",
+          "checked_on": "2026-12-08"
+        }
+      ],
+      "open_questions": [
+        "Saudi availability not stated",
+        "Drop-specific claim window (1 hour per CLI doc and blog)",
+        "Live Drop page UI not opened; steps come from docs"
+      ]
+    }
+  ]
+}

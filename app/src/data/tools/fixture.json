@@ -1,0 +1,23 @@
+{
+  "_note": "TEST DATA ONLY. Used when ../research/tools/tools.json does not exist. These records describe no real tool; never show them to learners.",
+  "tools": [
+    {
+      "id": "fixture-tool-a",
+      "name": "أداة اختبار أ",
+      "category": "test",
+      "what_ar": "سجل اختبار لا يصف أداة حقيقية.",
+      "verified_on": null,
+      "access": { "official_url": null },
+      "related_paths": ["ai-foundations"]
+    },
+    {
+      "id": "fixture-tool-b",
+      "name": "أداة اختبار ب",
+      "category": "test",
+      "what_ar": "سجل اختبار ثان، لا يمثل أي منتج.",
+      "verified_on": null,
+      "access": { "official_url": null },
+      "related_paths": []
+    }
+  ]
+}

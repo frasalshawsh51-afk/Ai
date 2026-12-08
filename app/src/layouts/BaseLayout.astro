@@ -1,0 +1,39 @@
+---
+/*
+ * Page shell for every route: Arabic, right-to-left, skip link, header, <main>.
+ * Global CSS order matters: tokens first (values), then base (foundations).
+ */
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import SiteHeader from '@/components/layout/SiteHeader.astro';
+import SkipLink from '@/components/layout/SkipLink.astro';
+import { site } from '@/i18n/ar';
+import { indexable } from '@/lib/site';
+
+interface Props {
+  title: string;
+  description?: string | undefined;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <SkipLink />
+    <SiteHeader />
+    <main id="main" class="container" tabindex="-1">
+      <slot />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+diff --git a/index.html b/index.html
+new file mode 100644
+index 0000000..df3a4a0
+--- /dev/null
++++ b/index.html
+@@ -0,0 +1,163 @@
++<!DOCTYPE html>
++<html lang="ar" dir="rtl">
++<head>
++  <meta charset="UTF-8">
++  <meta name="viewport" content="width=device-width, initial-scale=1.0">
++  <title>اسم المقهى | قهوة مختصة</title>
++  <meta name="description" content="قهوة مختصة وحلويات طازجة في أجواء هادئة.">
++  <style>
++    :root {
++      --bg: #f7f1e8;
++      --card: #fffaf3;
++      --brown: #3b2418;
++      --accent: #b5652b;
++      --muted: #7a6558;
++    }
++    * { margin: 0; padding: 0; box-sizing: border-box; }
++    html { scroll-behavior: smooth; }
++    body {
++      font-family: "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
++      background: var(--bg);
++      color: var(--brown);
++      line-height: 1.8;
++    }
++    a { color: inherit; text-decoration: none; }
++
++    nav {
++      display: flex;
++      justify-content: space-between;
++      align-items: center;
++      flex-wrap: wrap;
++      gap: 12px;
++      padding: 16px 6%;
++    }
++    .logo { font-size: 1.4rem; font-weight: 700; }
++    nav ul { display: flex; gap: 24px; list-style: none; }
++    nav ul a:hover { color: var(--accent); }
++
++    header {
++      text-align: center;
++      padding: 100px 6%;
++      background: linear-gradient(160deg, #4a2d1d, #231409);
++      color: var(--bg);
++    }
++    header .cup { font-size: 4rem; }
++    header h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.4; }
++    header p { font-size: 1.15rem; opacity: .85; margin-bottom: 28px; }
++    .btn {
++      display: inline-block;
++      background: var(--accent);
++      color: #fff;
++      padding: 10px 32px;
++      border-radius: 999px;
++      font-weight: 600;
++    }
++    .btn:hover { filter: brightness(1.1); }
++
++    section { padding: 70px 6%; max-width: 1100px; margin: 0 auto; text-align: center; }
++    h2 { font-size: 2rem; margin-bottom: 20px; }
++    .about p { max-width: 640px; margin: 0 auto; color: var(--muted); }
++
++    .grid {
++      display: grid;
++      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
++      gap: 20px;
++      text-align: right;
++    }
++    .card {
++      background: var(--card);
++      border-radius: 16px;
++      padding: 24px;
++      box-shadow: 0 4px 18px rgba(59, 36, 24, .08);
++    }
++    .card h3 { color: var(--accent); margin-bottom: 8px; }
++    .item {
++      display: flex;
++      justify-content: space-between;
++      padding: 8px 0;
++      border-bottom: 1px dashed #e0d3c3;
++    }
++    .item:last-child { border-bottom: 0; }
++
++    footer {
++      text-align: center;
++      padding: 24px;
++      background: var(--brown);
++      color: var(--bg);
++      font-size: .9rem;
++    }
++  </style>
++</head>
++<body>
++
++  <nav>
++    <a href="#" class="logo">☕ اسم المقهى</a>
++    <ul>
++      <li><a href="#about">من نحن</a></li>
++      <li><a href="#menu">المنيو</a></li>
++      <li><a href="#visit">زورونا</a></li>
++    </ul>
++  </nav>
++
++  <header>
++    <div class="cup">☕</div>
++    <h1>قهوتك على مزاجك</h1>
++    <p>قهوة مختصة وحلويات طازجة في أجواء هادئة</p>
++    <a href="#menu" class="btn">شوف المنيو</a>
++  </header>
++
++  <section id="about" class="about">
++    <h2>من نحن</h2>
++    <p>
++      مقهى يجمع بين جودة القهوة ودفء المكان. نختار حبوبنا بعناية ونحضّر كل كوب باهتمام،
++      سواء جيت تشتغل أو تذاكر أو تسولف مع أصحابك.
++    </p>
++  </section>
++
++  <section id="menu">
++    <h2>المنيو</h2>
++    <div class="grid">
++      <div class="card">
++        <h3>قهوة ساخنة</h3>
++        <div class="item"><span>إسبريسو</span><span>10 ر.س</span></div>
++        <div class="item"><span>فلات وايت</span><span>17 ر.س</span></div>
++        <div class="item"><span>V60</span><span>20 ر.س</span></div>
++      </div>
++      <div class="card">
++        <h3>مشروبات باردة</h3>
++        <div class="item"><span>آيس لاتيه</span><span>19 ر.س</span></div>
++        <div class="item"><span>كولد برو</span><span>21 ر.س</span></div>
++        <div class="item"><span>آيس أمريكانو</span><span>15 ر.س</span></div>
++      </div>
++      <div class="card">
++        <h3>حلويات</h3>
++        <div class="item"><span>تشيز كيك</span><span>24 ر.س</span></div>
++        <div class="item"><span>كوكيز</span><span>12 ر.س</span></div>
++        <div class="item"><span>كرواسون</span><span>14 ر.س</span></div>
++      </div>
++    </div>
++  </section>
++
++  <section id="visit">
++    <h2>زورونا</h2>
++    <div class="grid">
++      <div class="card">
++        <h3>📍 الموقع</h3>
++        <p>اسم الشارع، الحي، المدينة</p>
++      </div>
++      <div class="card">
++        <h3>🕐 أوقات العمل</h3>
++        <p>يوميًا من 7 صباحًا إلى 12 منتصف الليل</p>
++      </div>
++      <div class="card">
++        <h3>📞 تواصل معنا</h3>
++        <p dir="ltr" style="text-align: right;">05X XXX XXXX</p>
++        <p>إنستغرام: <span dir="ltr">@your_cafe</span></p>
++      </div>
++    </div>
++  </section>
++
++  <footer>© 2026 اسم المقهى. جميع الحقوق محفوظة.</footer>
++
++</body>
++</html>

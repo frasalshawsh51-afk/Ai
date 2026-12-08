@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صَنعة — مبادئ الحركة</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Each demo loops on a 3.2 s cycle so the principle can be watched and key-framed.
+     Durations come from tokens: place 420 ms, lift 220 ms, pin 520 ms, measure 420 ms. */
+  body { padding: var(--s-5) var(--gutter) var(--s-7); }
+  .wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: var(--s-5); }
+  .intro { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; justify-content: space-between; }
+  .intro h1 { font-family: var(--font-display); font-weight: 650; font-size: var(--fs-h2); margin: 0; }
+  .rm-note { font-size: 16px; color: var(--graphite); }
+  .demos { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .demos { grid-template-columns: repeat(4, 1fr); } }
+  .demo { background: var(--sheet); border-radius: var(--r-card); box-shadow: var(--shadow-rest); padding: var(--s-4); display: grid; gap: var(--s-3); }
+  .demo h2 { margin: 0; font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .demo p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--graphite); }
+  .stage { position: relative; height: 190px; border-radius: 10px; background: var(--paper); overflow: hidden; }
+  .stage .bench { position: absolute; inset-inline: 10px; bottom: 12px; height: 46px; border-radius: 8px 8px 4px 4px; padding: 0; }
+  .spec { font-family: var(--font-mono); font-size: 13px; color: var(--graphite); direction: ltr; text-align: right; }
+
+  /* 1 · place: slides up 14 px and settles — ease-out with weight, no bounce */
+  .obj { position: absolute; bottom: 46px; inset-inline-start: calc(50% - 50px); width: 100px; height: 72px; border-radius: 8px; background: var(--sheet);
+    box-shadow: var(--shadow-rest); border: 1px solid rgba(133,122,108,.35); display: grid; place-items: center; color: var(--clay-deep); }
+  .obj .icon { width: 30px; height: 30px; }
+  .a-place { animation: place 3200ms var(--e-place) infinite both; }
+  @keyframes place { 0% { opacity: 0; transform: translateY(var(--place-y)); } 13.1% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: none; } }
+
+  /* 2 · lift: picking a tool raises it 4 px and deepens its shadow */
+  .tools { position: absolute; inset-inline: 0; bottom: 46px; display: flex; justify-content: center; gap: 12px; }
+  .tool { width: 58px; height: 58px; border-radius: 10px; background: var(--sheet); border: 1px solid rgba(133,122,108,.35); display: grid; place-items: center; box-shadow: var(--shadow-rest); color: var(--ink); }
+  .a-lift { animation: lift 3200ms var(--e-lift) infinite both; color: var(--clay-deep); }
+  @keyframes lift { 0% { transform: none; box-shadow: var(--shadow-rest); } 6.9%, 80% { transform: translateY(-8px); box-shadow: var(--shadow-lift); } 86.9%, 100% { transform: none; box-shadow: var(--shadow-rest); } }
+
+  /* 3 · pin: finished work rises to the wall, tilts slightly, the pin drops in */
+  .wallzone { position: absolute; inset-inline: 10px; top: 10px; height: 96px; border-radius: 8px; background-image: radial-gradient(rgba(133,122,108,.25) 1px, transparent 1.2px); background-size: 12px 12px; }
+  .card { position: absolute; inset-inline-start: calc(50% - 46px); top: 18px; width: 92px; height: 74px; border-radius: 4px; background: var(--sheet); box-shadow: var(--shadow-pinned); padding: 6px; }
+  .card i { display: block; height: 38px; border-radius: 2px; background: var(--bench); }
+  .card b { display: block; height: 6px; width: 70%; margin-top: 7px; border-radius: 3px; background: var(--line); }
+  .a-pin { animation: pinmove 3200ms var(--e-pin) infinite both; }
+  @keyframes pinmove { 0% { transform: translateY(96px) rotate(0deg); } 16.25% { transform: translateY(0) rotate(-1.5deg); } 100% { transform: translateY(0) rotate(-1.5deg); } }
+  .card .pin { top: -8px; inset-inline-start: calc(50% - 8px); width: 16px; height: 16px; animation: pindrop 3200ms var(--e-place) infinite both; }
+  @keyframes pindrop { 0%, 11% { opacity: 0; transform: translateY(-10px) scale(1.3); } 17% { opacity: 1; transform: none; } 100% { opacity: 1; transform: none; } }
+
+  /* 4 · measure: progress fills the next ruler segment from the reading start (right in RTL) */
+  .stage--ruler { display: grid; align-content: center; padding: 0 16px; }
+  .stage--ruler .ruler__track { height: 26px; }
+  .ruler__seg--fill { position: relative; }
+  .ruler__seg--fill > b { position: absolute; top: -8px; inset-inline: 0; height: 8px; background: var(--olive); transform-origin: right center; animation: measure 3200ms var(--e-place) infinite both; }
+  [dir="ltr"] .ruler__seg--fill > b { transform-origin: left center; }
+  @keyframes measure { 0% { transform: scaleX(0); } 13.1%, 100% { transform: scaleX(1); } }
+
+  /* ---------- Reduced motion: no travel, no tilt, no scale — a short fade carries the same news ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .a-place { animation-name: fade; } .a-lift { animation-name: lift-rm; } .a-pin { animation-name: none; transform: rotate(0); }
+    .card .pin { animation-name: fade; } .ruler__seg--fill > b { animation-name: fade-fill; }
+  }
+  html.rm .a-place { animation-name: fade; } html.rm .a-lift { animation-name: lift-rm; } html.rm .a-pin { animation-name: none; transform: rotate(0); }
+  html.rm .card .pin { animation-name: fade; } html.rm .ruler__seg--fill > b { animation-name: fade-fill; }
+  @keyframes fade { 0% { opacity: 0; } 5.6% { opacity: 1; } 100% { opacity: 1; } }
+  @keyframes fade-fill { 0% { opacity: 0; transform: none; } 5.6%, 100% { opacity: 1; transform: none; } }
+  @keyframes lift-rm { 0% { outline: 3px solid transparent; outline-offset: 2px; } 5.6%, 80% { outline: 3px solid var(--clay); outline-offset: 2px; } 85.6%, 100% { outline: 3px solid transparent; outline-offset: 2px; } }
+</style>
+</head>
+<body>
+<!--SPRITE:START--><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol viewBox="0 0 24 24">, fill none, stroke currentColor, stroke-width 1.75,
+  round caps + joins, live area 20×20 (2 px padding), at most one small solid accent.
+  Direction-dependent icons (next, back) are drawn LTR here and mirrored in RTL with:
+    [dir="rtl"] .icon--dir { transform: scaleX(-1); }
+  so «التالي» points left and «رجوع» points right in Arabic.
+  Forbidden: robots, brains, circuits, sparkle stars, wands, light bulbs, gradients.
+-->
+<!-- images & identity: a flat brush with a paint swatch -->
+<symbol id="i-images" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M14.5 3.5l6 6-6.2 6.2-6-6z"/>
+  <path d="M8.3 9.7l-2.6 2.6a2 2 0 0 0 0 2.8l.2.2"/>
+  <path d="M5.9 15.3c-1.2 1.2-1.6 3.2-2.4 5.2 2-.8 4-1.2 5.2-2.4a2 2 0 0 0 0-2.8z"/>
+  <path d="M11.2 7.5l3.6 3.6"/>
+</symbol><symbol id="i-websites" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2.75" y="4" width="18.5" height="16" rx="2"/>
+  <path d="M2.75 8.5h18.5"/>
+  <path d="M6.5 12.25h6M6.5 15.5h4"/>
+  <rect x="15" y="11.5" width="3.25" height="5" rx=".6"/>
+  <circle cx="5.6" cy="6.25" r=".55" fill="currentColor" stroke="none"/>
+</symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="2.75" y="9" width="12.5" height="10" rx="1.75"/>
+  <path d="M15.25 12.5l6-3v9l-6-3"/>
+  <circle cx="5.75" cy="5.75" r="2.5"/>
+  <circle cx="11.75" cy="5.75" r="2.5"/>
+</symbol><symbol id="i-agents" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="7.5" r="3"/>
+  <path d="M6.5 20a5.5 5.5 0 0 1 11 0"/>
+  <circle cx="5" cy="9.5" r="2.1"/>
+  <path d="M2 18.5a3.6 3.6 0 0 1 3.4-3.6"/>
+  <circle cx="19" cy="9.5" r="2.1"/>
+  <path d="M22 18.5a3.6 3.6 0 0 0-3.4-3.6"/>
+</symbol><symbol id="i-content" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 20.5H5.5a1.75 1.75 0 0 1-1.75-1.75V5.25A1.75 1.75 0 0 1 5.5 3.5h9A1.75 1.75 0 0 1 16.25 5.25V9"/>
+  <path d="M7 7.5h6M7 11h5M7 14.5h3"/>
+  <path d="M19.8 11.7l1 1-5.3 5.3-2.3.9.9-2.3z"/>
+</symbol><symbol id="i-project" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M2.75 7a1.75 1.75 0 0 1 1.75-1.75h4.6l2 2.25h8.4A1.75 1.75 0 0 1 21.25 9.25v9A1.75 1.75 0 0 1 19.5 20h-15a1.75 1.75 0 0 1-1.75-1.75z"/>
+  <path d="M2.75 10.5h18.5"/>
+</symbol><symbol id="i-not-sure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9.25"/>
+  <path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/>
+  <circle cx="12" cy="17.4" r=".9" fill="currentColor" stroke="none"/>
+</symbol><symbol id="i-try" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15.5 3.75l4.75 4.75L9 19.75l-5.5.75.75-5.5z"/>
+  <path d="M13.25 6l4.75 4.75"/>
+  <path d="M13 20.5h7.5"/>
+</symbol><symbol id="i-improve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"/>
+  <circle cx="15" cy="6" r="2"/>
+  <circle cx="9" cy="12" r="2"/>
+  <circle cx="17" cy="18" r="2"/>
+</symbol><symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 12h15.5"/>
+  <path d="M13.5 6l6 6-6 6"/>
+</symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 12H4.5"/>
+  <path d="M10.5 6l-6 6 6 6"/>
+</symbol><symbol id="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="12" cy="12" r="9.25"/>
+  <path d="M7.75 12.25l2.9 2.9 5.6-5.9"/>
+</symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M9 3.5h6"/>
+  <path d="M10 3.5v5.2l-3.2 3.4v1.4h10.4v-1.4L14 8.7V3.5"/>
+  <path d="M12 13.5v7"/>
+</symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="8.25" y="8.25" width="12.5" height="12.5" rx="1.75"/>
+  <path d="M15.75 8.25V5a1.75 1.75 0 0 0-1.75-1.75H5A1.75 1.75 0 0 0 3.25 5v9A1.75 1.75 0 0 0 5 15.75h3.25"/>
+</symbol><symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="rotate(45 12 12)">
+    <rect x="9.6" y="13.25" width="4.8" height="8.5" rx="2.2"/>
+    <path d="M12 13.25V4.5"/>
+    <path d="M10.75 4.5h2.5"/>
+  </g>
+</symbol><symbol id="i-deeper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="10.5" cy="10.5" r="6.75"/>
+  <path d="M15.5 15.5l5.25 5.25"/>
+  <path d="M10.5 7.75v5.5M7.75 10.5h5.5"/>
+</symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg><!--SPRITE:END-->
+<div class="wrap">
+  <div class="intro">
+    <h1>الأشياء تُوضَع، تُرفَع، تُثبَّت</h1>
+    <span class="rm-note">مع «تقليل الحركة»: ظهور تدريجي فقط، بلا انتقال أو ميلان.</span>
+  </div>
+  <div class="demos">
+    <section class="demo">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-project"/></svg>ضَع</h2>
+      <div class="stage"><div class="bench"></div><div class="obj a-place"><svg class="icon" aria-hidden="true"><use href="#i-websites"/></svg></div></div>
+      <p>كل نتيجة جديدة تنزل على الطاولة وتستقر. بلا ارتداد.</p>
+      <span class="spec">420ms · cubic-bezier(.2,.8,.25,1) · 14px</span>
+    </section>
+    <section class="demo">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-tool"/></svg>اِرفع</h2>
+      <div class="stage"><div class="bench"></div><div class="tools"><span class="tool"><svg class="icon" aria-hidden="true"><use href="#i-images"/></svg></span><span class="tool a-lift"><svg class="icon" aria-hidden="true"><use href="#i-websites"/></svg></span><span class="tool"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg></span></div></div>
+      <p>الأداة التي تختارها ترتفع قليلًا. الباقي يبقى في مكانه.</p>
+      <span class="spec">220ms · cubic-bezier(.3,.7,.4,1) · −8px</span>
+    </section>
+    <section class="demo">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>ثبّت</h2>
+      <div class="stage"><div class="wallzone"></div><div class="bench"></div><div class="card a-pin"><span class="pin"></span><i></i><b></b></div></div>
+      <p>العمل المكتمل يصعد إلى الحائط ويُثبَّت بدبوس.</p>
+      <span class="spec">520ms · cubic-bezier(.25,.9,.3,1)</span>
+    </section>
+    <section class="demo">
+      <h2><svg class="icon" aria-hidden="true"><use href="#i-done"/></svg>قِس</h2>
+      <div class="stage stage--ruler">
+        <div class="ruler"><span class="ruler__label">الخطوة 4 من 7</span>
+          <span class="ruler__track" style="--steps:7" aria-hidden="true"><i class="ruler__seg ruler__seg--done"></i><i class="ruler__seg ruler__seg--done"></i><i class="ruler__seg ruler__seg--done"></i><i class="ruler__seg ruler__seg--fill"><b></b></i><i class="ruler__seg"></i><i class="ruler__seg"></i><i class="ruler__seg"></i></span></div>
+      </div>
+      <p>التقدّم يُقاس بالمسطرة ويمتلئ من بداية السطر.</p>
+      <span class="spec">420ms · fill from inline-start</span>
+    </section>
+  </div>
+</div>
+<script>
+  // ?rm=1 or #rm forces the reduced-motion version (for review); the real trigger is the OS setting.
+  if (location.hash === '#rm' || /[?&]rm=1/.test(location.search)) document.documentElement.classList.add('rm');
+</script>
+</body>
+</html>

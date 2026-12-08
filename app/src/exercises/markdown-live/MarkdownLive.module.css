@@ -1,0 +1,270 @@
+/*
+ * MarkdownLive: structure and states only, tokens only.
+ * Hooks for the design system:
+ *   [data-exercise='markdown-live'][data-ready][data-view='text'|'preview']
+ *   [data-pane='text'|'preview'], [data-rendered] (the rendered document), .mdHeading[data-md-level]
+ *   li[data-task='done'|'todo'], .coach[data-coach]
+ */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+}
+
+.training {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tag {
+  padding-inline: var(--space-2);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.snippets,
+.viewSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip,
+.viewButton {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.chip:disabled,
+.viewButton:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.viewButton[aria-pressed='true'] {
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-text);
+}
+
+.panes {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.editorPane,
+.previewPane {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.paneLabel {
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.fileName {
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-regular);
+}
+
+/* Each line takes its own direction: Arabic lines right-to-left, code and English left-to-right. */
+.editor {
+  width: 100%;
+  min-height: 20rem;
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  line-height: var(--line-height-body);
+  unicode-bidi: plaintext;
+  text-align: start;
+  resize: vertical;
+}
+
+.privacy,
+.status {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.status:empty {
+  display: none;
+}
+
+.coach {
+  margin: 0;
+  min-height: calc(var(--font-size-sm) * var(--line-height-body));
+  font-size: var(--font-size-sm);
+}
+
+.coachLabel {
+  padding-inline: var(--space-2);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.rendered {
+  min-width: 0;
+  min-height: 20rem;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.rendered > :first-child {
+  margin-block-start: 0;
+}
+
+.rendered > :last-child {
+  margin-block-end: 0;
+}
+
+/* Rendered Markdown keeps the visual order of its own levels, whatever the HTML level. */
+.mdHeading {
+  margin-block: var(--space-6) var(--space-2);
+  line-height: var(--line-height-heading);
+}
+
+.mdHeading[data-md-level='1'] {
+  font-size: var(--font-size-xl);
+}
+
+.mdHeading[data-md-level='2'] {
+  font-size: var(--font-size-lg);
+}
+
+.mdHeading:not([data-md-level='1'], [data-md-level='2']) {
+  font-size: var(--font-size-base);
+}
+
+.rendered ul,
+.rendered ol {
+  margin-block: 0 var(--space-3);
+}
+
+.rendered li[data-task] {
+  list-style: none;
+}
+
+.taskBox {
+  margin-inline-end: var(--space-2);
+}
+
+.tightText {
+  display: inline;
+}
+
+.quote {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: var(--space-4);
+  border-inline-start: calc(var(--border-width) * 3) solid var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.quote p {
+  margin-block-end: var(--space-2);
+}
+
+.codeBlock {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.rule {
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border-strong);
+}
+
+.image {
+  color: var(--color-text-muted);
+}
+
+.tableWrap {
+  max-width: 100%;
+  margin-block: 0 var(--space-3);
+  overflow-x: auto;
+}
+
+.tableWrap table {
+  border-collapse: collapse;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The switch is for narrow frames; wide frames show both panes side by side. */
+@container (min-width: 44rem) {
+  .panes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viewSwitch {
+    display: none;
+  }
+}
+
+@container (max-width: 43.99rem) {
+  .root[data-ready='true'][data-view='text'] [data-pane='preview'],
+  .root[data-ready='true'][data-view='preview'] [data-pane='text'] {
+    display: none;
+  }
+}
+
+.noScript {
+  display: none;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (scripting: none) {
+  .noScript {
+    display: block;
+  }
+
+  .toolbar,
+  .actions {
+    display: none;
+  }
+}

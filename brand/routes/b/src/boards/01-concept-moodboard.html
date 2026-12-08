@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>01 الفكرة</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="../results.css">
+<link rel="stylesheet" href="boards.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 40px; height: 100%; }
+  .demo .sentence { font-size: 40px; line-height: 1.7; }
+  .demo .part { white-space: nowrap; }
+  .demo .sheet { border-bottom-width: 2px; padding-bottom: 6px; }
+  .lanes { height: 40px; }
+  .stage { padding: 18px; }
+  .row3 { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; align-items: stretch; }
+  .res { display: flex; flex-direction: column; gap: 8px; }
+  .res .cap { font-size: 14px; color: var(--on-stage-muted); display: flex; justify-content: space-between; }
+  .cafe-hero { grid-template-columns: 96px 1fr; }
+  .cafe-art { width: 96px; height: 96px; }
+  .cafe-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--c-soft); background: #fff; padding: 3px 8px; border-radius: 6px; }
+  .cafe-copy h4 { font-size: 20px; }
+  .poster, .story { flex: 1; border-radius: 12px; overflow: hidden; }
+  .poster svg, .story svg { width: 100%; height: 100%; display: block; }
+  .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .ref { background: var(--paper); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rule); overflow: hidden; }
+  .ref svg { width: 100%; height: 120px; display: block; }
+  .ref p { margin: 0; padding: 8px 10px 10px; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .ref p span { display: block; font-weight: 400; color: var(--slate); font-size: 13px; }
+  .words { display: flex; flex-wrap: wrap; gap: 8px; }
+  .words span { font-size: 17px; font-weight: 500; padding: 6px 12px; border-radius: 8px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
+  .yesno { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .yesno div { background: var(--paper); border-radius: 12px; padding: 12px 14px; box-shadow: inset 0 0 0 1px var(--rule); font-size: 16px; line-height: 1.7; }
+  .yesno b { display: block; font-size: 15px; color: var(--slate); }
+  .side { display: grid; gap: 22px; align-content: start; }
+</style>
+</head>
+<body>
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Route B «يصير» icon set. 24×24 grid, 1.75 stroke, round caps and joins, currentColor, no fills.
+       Text lines inside icons are right-aligned (Arabic reads from the right).
+       Direction: «next» and «back» are drawn RTL-native (next points left). In LTR contexts mirror them with .dir-mirror. -->
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15.5" cy="9" r="1.75"/><path d="M3 17l5.5-4.5 4.5 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-website" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M17.5 12.5h-9M17.5 16h-5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9.2L15 12l-4.5 2.8z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><circle cx="14.5" cy="8.5" r="2.75"/><path d="M9.5 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><circle cx="7.5" cy="9.5" r="2.25"/><path d="M9.2 14.3A4.5 4.5 0 0 0 3 18.5"/></symbol>
+  <symbol id="i-content" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5M16 12h-7M16 16h-4.5"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><path d="M21 7a2 2 0 0 0-2-2h-4l-2 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-notsure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.6a2.5 2.5 0 1 0-3.5 2.3c.6.3 1 .9 1 1.6v.6"/><path d="M12 17.2h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-try" viewBox="0 0 24 24"><path d="M8 5v14M6.5 5h3M6.5 19h3M20 9.5h-8M20 14.5h-5"/></symbol>
+  <symbol id="i-improve" viewBox="0 0 24 24"><path d="M20 8h-9M7 8H4M20 16h-3M13 16H4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5"/></symbol>
+  <symbol id="i-preview" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><rect x="12" y="4" width="9" height="5" rx="1"/><path d="M16.5 9v5a2 2 0 0 1-2 2H10"/><rect x="3" y="12.5" width="7" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg><!--/ICONS-->
+<div class="board">
+  <header class="b-head">
+    <div><h1>كلامك يصير شيئًا</h1><p>الجملة هي المادة. تكتب سطرًا بلغتك، ونريك أي كلمة صنعت أي جزء من النتيجة.</p></div>
+    <div class="b-meta"><img src="../logo/yseer-wordmark-light.svg" alt="يصير"><span class="b-num">01 / 06</span></div>
+  </header>
+  <div class="b-body">
+    <div class="grid">
+      <section class="demo connect-scope" data-route="v">
+        <div class="sheet">
+          <div class="sheet-label"><span>سطر المتعلّم</span><span class="tags" style="margin:0"><span class="tag what">ماذا</span><span class="tag who">لمن</span></span></div>
+          <p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="16">قهوة مختصة</mark> <mark class="part who" data-link="k2" data-drop="32">للطلاب</mark><span class="caret"></span></p>
+        </div>
+        <div class="lanes"></div>
+        <div class="stage">
+          <div class="stage-head"><span>السطر نفسه يصير موقعًا، أو صورة، أو مشهدًا</span><span class="sim">محاكاة جاهزة</span></div>
+          <div class="row3">
+            <div class="res"><div class="cap"><span>موقع</span></div>
+              <div class="cafe">
+                <div class="cafe-nav"><b>مقهى</b><span><span>القائمة</span></span></div>
+                <div class="cafe-hero">
+                  <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><path d="M48 20c-5 6 5 10 0 16M60 16c-5 7 5 11 0 18M72 20c-5 6 5 10 0 16" fill="none" stroke="#8A4B2A" stroke-width="3" stroke-linecap="round" opacity=".6"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+                  <div class="cafe-copy"><span class="eyebrow region who" data-target="k2" data-anchor="right">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4><span class="cafe-btn">اطلب الآن</span></div></div>
+              </div>
+            </div>
+            <div class="res"><div class="cap"><span>صورة</span></div>
+              <div class="poster"><svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="200" fill="#2B1D14"/><circle cx="80" cy="78" r="44" fill="#8A4B2A"/><circle cx="80" cy="78" r="30" fill="#F3EBDD"/><path d="M80 64c-9 3-12 9-3 13 8-2 12-8 3-13z" fill="#8A4B2A"/><text x="142" y="158" text-anchor="start" direction="rtl" font-family="Readex Pro" font-weight="700" font-size="21" fill="#F3EBDD">قهوة مختصة</text><text x="142" y="182" text-anchor="start" direction="rtl" font-family="Readex Pro" font-weight="500" font-size="13" fill="#E7D6BD">للمذاكرة والهدوء</text></svg></div>
+            </div>
+            <div class="res"><div class="cap"><span>مشهد</span></div>
+              <div class="story"><svg viewBox="0 0 160 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="200" fill="#1F242B"/><rect x="10" y="12" width="140" height="78" rx="4" fill="#F3EBDD"/><rect x="10" y="12" width="140" height="78" rx="4" fill="none"/><rect x="22" y="58" width="116" height="8" fill="#C9A47E"/><rect x="96" y="26" width="34" height="30" rx="2" fill="#E7D6BD"/><circle cx="56" cy="50" r="9" fill="#8A4B2A"/><rect x="10" y="102" width="66" height="44" rx="4" fill="#E7D6BD"/><circle cx="43" cy="124" r="12" fill="#8A4B2A"/><rect x="84" y="102" width="66" height="44" rx="4" fill="#E7D6BD"/><path d="M117 108v20" stroke="#2B1D14" stroke-width="3"/><ellipse cx="117" cy="134" rx="10" ry="4" fill="#8A4B2A"/><text x="144" y="84" text-anchor="end" font-family="Readex Pro" font-size="11" fill="#56606E">1</text><text x="146" y="162" text-anchor="end" font-family="Readex Pro" font-size="12" fill="#A3ABB6">2</text><text x="72" y="162" text-anchor="end" font-family="Readex Pro" font-size="12" fill="#A3ABB6">3</text></svg></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="side">
+        <div><p class="lbl">من أين جاءت الفكرة (رسوم خاصة بالمسار)</p>
+          <div class="refs">
+            <div class="ref"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#F7F7F4"/><rect x="20" y="40" width="120" height="10" rx="3" fill="#D6D9D3"/><rect x="58" y="62" width="62" height="18" rx="3" fill="#CFE8F4"/><rect x="20" y="66" width="30" height="10" rx="3" fill="#D6D9D3"/><rect x="126" y="66" width="14" height="10" rx="3" fill="#D6D9D3"/><path d="M121 58v26M57 58v26" stroke="#2251D1" stroke-width="2.5"/><circle cx="121" cy="56" r="4" fill="#2251D1"/><circle cx="57" cy="86" r="4" fill="#2251D1"/></svg><p>تحديد النص<span>الكلمة المختارة تصير قابلة للتغيير</span></p></div>
+            <div class="ref"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#F7F7F4"/><rect x="56" y="26" width="84" height="8" rx="3" fill="#D6D9D3"/><rect x="70" y="44" width="70" height="8" rx="3" fill="#D6D9D3"/><rect x="92" y="62" width="48" height="8" rx="3" fill="#CDEDDC"/><rect x="60" y="80" width="80" height="8" rx="3" fill="#D6D9D3"/><path d="M92 74v12a6 6 0 0 1-6 6H40" fill="none" stroke="#2B8A5C" stroke-width="2"/><rect x="14" y="84" width="26" height="18" rx="3" fill="none" stroke="#2B8A5C" stroke-width="2"/></svg><p>علامة المصحّح<span>خط رفيع يصل الكلمة بأثرها</span></p></div>
+            <div class="ref"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#14171C"/><rect x="46" y="22" width="68" height="76" rx="2" fill="#F3EBDD"/><circle cx="80" cy="54" r="16" fill="#8A4B2A"/><rect x="58" y="80" width="44" height="6" rx="2" fill="#2B1D14"/><path d="M40 106h80" stroke="#A3ABB6" stroke-width="1.5"/></svg><p>جدار المعرض<span>النتيجة تُعرض على خلفية داكنة</span></p></div>
+          </div>
+        </div>
+        <div><p class="lbl">الإحساس</p>
+          <div class="words"><span>واضح</span><span>دقيق</span><span>هادئ</span><span>واثق</span><span>مقروء</span><span>مبهج بهدوء</span></div>
+        </div>
+        <div class="yesno">
+          <div><b>نعم</b>كلمات المتعلّم، ونتائج كبيرة، وخطوط تشرح ما تغيّر.</div>
+          <div><b>لا</b>روبوت، ولا دماغ يلمع، ولا نجمة، ولا فقاعات محادثة.</div>
+        </div>
+        <div class="yesno" style="grid-template-columns:1fr">
+          <div style="box-shadow:inset 0 0 0 1.5px var(--ink)"><b>سطر العلامة المقترح في الاستراتيجية</b><span style="font-size:26px;font-weight:700;line-height:1.5">فكرتك تصير شيئًا تراه<span class="caret"></span></span><br><span style="font-size:18px">وللحملة: «تقدر تبني موقع؟ يصير»</span></div>
+        </div>
+        <div class="yesno" style="grid-template-columns:1fr">
+          <div><b>كيف يجيب عن التوترات؟</b>ذكاء بلا تعقيد: سطر واحد يكفي للبدء. تقنية بلا تخويف: لا شيء آلي على الشاشة، فقط كلامك ونتيجته. ثقة بلا مبالغة: كل نتيجة تحمل «محاكاة جاهزة» أو اسم الأداة والتاريخ.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="../connect.js"></script>
+</body>
+</html>

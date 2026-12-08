@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>02 الألوان والخط</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="boards.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; height: 100%; }
+  .sw-group { margin-bottom: 18px; }
+  .sws { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .sw { border-radius: 10px; overflow: hidden; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
+  .sw .chip-c { height: 62px; display: flex; align-items: flex-end; justify-content: space-between; padding: 8px 10px; font-size: 13px; font-weight: 600; }
+  .sw .info { padding: 8px 10px 10px; font-size: 13px; line-height: 1.5; }
+  .sw .info b { display: block; font-size: 14px; font-weight: 600; }
+  .sw .info code { font-size: 12px; color: var(--slate); }
+  .ratio { font-family: var(--font-mono); font-size: 12px; direction: ltr; unicode-bidi: isolate; }
+  .use-bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; outline: 1px solid var(--slate); outline-offset: 0; margin-top: 8px; }
+  .use-bar i { display: block; height: 100%; }
+  .type-row { display: grid; grid-template-columns: 1fr 120px; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+  .type-row .spec { font-family: var(--font-mono); font-size: 12px; color: var(--slate); direction: ltr; text-align: left; }
+  .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .voice .box { background: var(--paper); border-radius: 12px; padding: 14px 16px; box-shadow: inset 0 0 0 1px var(--rule); }
+  .voice .box .sentence { font-size: 24px; }
+  .part { white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="b-head">
+    <div><h1>الألوان والخط: صوتان ولون إشارة واحد</h1><p>صفحة فاتحة باردة. الأزرق للإجراء فقط. ثلاث صبغات تعلّم أجزاء الجملة. المسرح الداكن للنتائج فقط.</p></div>
+    <div class="b-meta"><span>المسار B</span><span class="b-num">02 / 06</span></div>
+  </header>
+  <div class="b-body">
+    <div class="grid">
+      <section>
+        <div class="sw-group"><p class="lbl">الصفحة والحبر</p>
+          <div class="sws">
+            <div class="sw"><div class="chip-c" style="background:#F7F7F4;color:#12161C">Porcelain<span class="ratio">16.9</span></div><div class="info"><b>خلفية الصفحة</b><code>#F7F7F4</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#FFFFFF;color:#12161C;box-shadow:inset 0 -1px 0 #D6D9D3">Paper<span class="ratio">18.2</span></div><div class="info"><b>البطاقات والحقول</b><code>#FFFFFF</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#12161C;color:#F7F7F4">Ink<span class="ratio">16.9</span></div><div class="info"><b>النص والأيقونات</b><code>#12161C</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#56606E;color:#FFFFFF">Slate<span class="ratio">5.9</span></div><div class="info"><b>نص ثانوي</b><code>#56606E</code></div></div>
+          </div>
+        </div>
+        <div class="sw-group"><p class="lbl">الإشارة والمسرح</p>
+          <div class="sws">
+            <div class="sw"><div class="chip-c" style="background:#2251D1;color:#fff">Cobalt<span class="ratio">6.6</span></div><div class="info"><b>المؤشر، الزر، الرابط</b><code>#2251D1</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#14171C;color:#F7F7F4">Stage<span class="ratio">16.7</span></div><div class="info"><b>خلف النتائج فقط</b><code>#14171C</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#14171C;color:#A3ABB6">Muted<span class="ratio">7.8</span></div><div class="info"><b>نص ثانوي على المسرح</b><code>#A3ABB6</code></div></div>
+            <div class="sw"><div class="chip-c" style="background:#14171C;color:#8DAAF7">Cobalt/Stage<span class="ratio">7.9</span></div><div class="info"><b>المؤشر على المسرح</b><code>#8DAAF7</code></div></div>
+          </div>
+        </div>
+        <div class="sw-group"><p class="lbl">أجزاء الجملة: صبغة خلف الكلمة، وخط بلون أعمق يصلها بالنتيجة</p>
+          <div class="sws" style="grid-template-columns:repeat(3,1fr)">
+            <div class="sw"><div class="chip-c" style="background:#CDEDDC;color:#12161C;box-shadow:inset 0 -4px 0 #2B8A5C">ماذا<span class="ratio">14.5</span></div><div class="info"><b>Mint</b><code>#CDEDDC</code>، والخط <code>#2B8A5C</code><br><span class="ratio">line 4.0 / 4.2 stage</span></div></div>
+            <div class="sw"><div class="chip-c" style="background:#CFE8F4;color:#12161C;box-shadow:inset 0 -4px 0 #2B7DAF">لمن<span class="ratio">14.3</span></div><div class="info"><b>Sky</b><code>#CFE8F4</code>، والخط <code>#2B7DAF</code><br><span class="ratio">line 4.2 / 4.0 stage</span></div></div>
+            <div class="sw"><div class="chip-c" style="background:#F4E2BF;color:#12161C;box-shadow:inset 0 -4px 0 #A87314">الأسلوب<span class="ratio">14.2</span></div><div class="info"><b>Sand</b><code>#F4E2BF</code>، والخط <code>#A87314</code><br><span class="ratio">line 3.8 / 4.4 stage</span></div></div>
+          </div>
+        </div>
+        <p class="lbl" style="margin-top:4px">النسبة في الشاشة: فاتح أولًا</p>
+        <div class="use-bar" aria-hidden="true"><i style="width:62%;background:#F7F7F4"></i><i style="width:16%;background:#FFFFFF"></i><i style="width:8%;background:#12161C"></i><i style="width:8%;background:#14171C;opacity:.85"></i><i style="width:2%;background:#2251D1"></i><i style="width:1.3%;background:#CDEDDC"></i><i style="width:1.3%;background:#CFE8F4"></i><i style="width:1.4%;background:#F4E2BF"></i></div>
+        <p class="mini" style="margin-top:8px">43 زوج نص وخلفية وعنصر واجهة، كلها فوق حد WCAG 2.2 AA. أقل نسبة للنص <span class="ratio">5.47:1</span>، وأقل نسبة للعناصر <span class="ratio">3.21:1</span>.</p>
+      </section>
+      <section>
+        <p class="lbl">صوت المدرسة: Readex Pro (عربي ولاتيني)، مقاس الجوال / سطح المكتب</p>
+        <div class="type-row"><span style="font-size:36px;font-weight:700;line-height:1.3">ماذا تريد أن تصنع؟</span><span class="spec">display 36/64, 700</span></div>
+        <div class="type-row"><span style="font-size:30px;font-weight:700;line-height:1.35">ابنِ موقعك بلغتك</span><span class="spec">h1 30/44, 700</span></div>
+        <div class="type-row"><span style="font-size:24px;font-weight:600">من الفكرة إلى المشهد</span><span class="spec">h2 24/32, 600</span></div>
+        <div class="type-row"><span style="font-size:20px;font-weight:600">حوّل فكرتك إلى تصميم</span><span class="spec">h3 20/24, 600</span></div>
+        <div class="type-row"><span style="font-size:18px;line-height:1.75">سنستخدم Claude Code لأنه يعمل داخل مجلد مشروعك، ثم نفتح الملف <code>README.md</code> معًا.</span><span class="spec">body 18/19, 400, 1.75</span></div>
+        <div class="type-row"><span style="font-size:16px;font-weight:600">ابدأ أول مشروع</span><span class="spec">label 16/17, 600</span></div>
+        <div class="type-row"><span style="font-size:15px;color:var(--slate)">الخطوة 4 من 7</span><span class="spec">small 15, 400</span></div>
+        <div class="voice">
+          <div class="box"><p class="lbl">صوتك: Noto Naskh Arabic</p><p class="sentence">مقهى صغير في الرياض يقدّم <mark class="part what">قهوة مختصة</mark> <mark class="part who">للطلاب</mark><span class="caret"></span></p><p class="spec mini" style="direction:ltr;text-align:left;font-family:var(--font-mono);font-size:12px">sentence 24/34, 500, 1.85</p></div>
+          <div class="box"><p class="lbl">الملفات والأوامر: JetBrains Mono</p><p style="margin:6px 0 0;font-family:var(--font-mono);font-size:16px;line-height:1.9;direction:ltr;text-align:left">README.md<br>CLAUDE.md<br>claude --version</p></div>
+        </div>
+        <div class="box" style="margin-top:16px;background:var(--mist);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.7">
+          <b>لماذا Readex Pro للنص أيضًا؟</b> في اختبار الجوال (18px) كان ارتفاع حروفه 85، وحروف IBM Plex كانت 79، فيُقرأ أكبر وأوضح. ثمنه أسطر أكثر بنحو 40%. نقبل ذلك لأن شاشة الدرس فيها فكرة واحدة وثلاث جمل على الأكثر. للنصوص الطويلة في «تعمّق أكثر» نختبر IBM Plex Sans Arabic بديلًا.
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>

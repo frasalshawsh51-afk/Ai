@@ -1,0 +1,17 @@
+---
+title: 'مختبر: استوديو البرومبت'
+summary: صفحة داخلية لتجربة استوديو البرومبت، ولا تظهر في المسارات.
+level: 1
+minutes: 3
+draft: false
+---
+
+import { getEntry } from 'astro:content';
+import PromptStudio from '@/exercises/prompt-studio/PromptStudio';
+
+export const claudeCode = await getEntry('tools', 'claude-code');
+export const manualMode = /claude --permission-mode \S+/.exec(String(claudeCode?.data?.install?.start ?? ''))?.[0];
+
+اختر هدفًا، واملأ خمس خانات قصيرة، وخذ برومبتًا جاهزًا للنسخ. التجميع يتم في متصفحك من قوالب المدرسة.
+
+<PromptStudio client:load toolFacts={manualMode ? { 'claude-code.manual_mode': manualMode } : {}} />

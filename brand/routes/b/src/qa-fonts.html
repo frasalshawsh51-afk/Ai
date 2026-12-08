@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فحص تحميل الخطوط</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; padding: 24px; background: #F7F7F4; color: #12161C; font: 16px/1.5 system-ui; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #D6D9D3; padding: 10px 8px; text-align: right; vertical-align: middle; }
+  .s { font-size: 26px; }
+  .ok { color: #1E6B47; font-weight: 700; } .no { color: #B3261E; font-weight: 700; }
+  code { font-family: ui-monospace, monospace; font-size: 13px; direction: ltr; unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+<h1 style="font-size:20px;margin:0 0 12px">فحص تحميل الخطوط (يُملأ بعد تحميلها)</h1>
+<table id="t"><tr><th>الخط</th><th>عيّنة بالخط</th><th>عيّنة بخط النظام</th><th>محمّل؟</th><th>العرض: الخط / النظام</th></tr></table>
+<script>
+const faces = [
+  ['Readex Pro', '700', 'ماذا تريد أن تصنع اليوم؟ Claude Code'],
+  ['Readex Pro', '400', 'ابدأ بفكرتك. تعلّم وأنت تصنعها.'],
+  ['Noto Naskh Arabic', '500', 'مقهى صغير في الرياض يقدّم قهوة مختصة للطلاب'],
+  ['JetBrains Mono', '400', 'README.md CLAUDE.md'],
+];
+Promise.all(faces.map(([f, w]) => document.fonts.load(`${w} 26px "${f}"`))).then(() => {
+  const t = document.getElementById('t'), c = document.createElement('canvas').getContext('2d');
+  for (const [f, w, txt] of faces) {
+    const ok = document.fonts.check(`${w} 26px "${f}"`);
+    c.font = `${w} 26px "${f}"`; const a = c.measureText(txt).width;
+    c.font = `${w} 26px serif`; const b = c.measureText(txt).width;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><code>${f} ${w}</code></td><td class="s" style="font-family:'${f}';font-weight:${w}">${txt}</td><td class="s" style="font-family:serif;font-weight:${w}">${txt}</td><td class="${ok ? 'ok' : 'no'}">${ok ? 'نعم' : 'لا'}</td><td><code>${a.toFixed(0)} / ${b.toFixed(0)}</code></td>`;
+    t.appendChild(tr);
+  }
+});
+</script>
+</body>
+</html>

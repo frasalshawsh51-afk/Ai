@@ -1,0 +1,11 @@
+---
+// Stub. The prompt studio (directive §20) is a Phase Three feature: it will
+// live in src/features/studio/ as one island with local templates (no AI API).
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+---
+
+<BaseLayout title={ui.studio.title}>
+  <h1>{ui.studio.title}</h1>
+  <p>{ui.studio.stub}</p>
+</BaseLayout>

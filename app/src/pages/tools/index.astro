@@ -1,0 +1,83 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+import { isSafeExternalUrl, routes } from '@/lib/urls';
+
+const tools = await getCollection('tools');
+const source = tools[0]?.data.source ?? 'fixture';
+const pathTitles = new Map((await getCollection('paths')).map((path) => [path.id, path.data.title]));
+---
+
+<BaseLayout title={ui.tools.title}>
+  <h1>{ui.tools.title}</h1>
+  {source === 'fixture' && <p class="notice" role="note">{ui.tools.fixtureNotice}</p>}
+  <ul class="tools" data-tools-source={source}>
+    {
+      tools.map(({ data: tool }) => {
+        const official = tool.access?.official_url ?? tool.official_docs_url;
+        const related = (tool.related_paths ?? []).filter((id) => pathTitles.has(id));
+        return (
+          <li class="tool" data-tool-id={tool.id}>
+            <h2>
+              <bdi>{tool.name}</bdi>
+            </h2>
+            {tool.what_ar && <p>{tool.what_ar}</p>}
+            {tool.verified_on && (
+              <p class="meta">
+                {ui.tools.checkedOn}: <time datetime={tool.verified_on}>{tool.verified_on}</time>
+              </p>
+            )}
+            {isSafeExternalUrl(official) && (
+              <p>
+                <a href={official} rel="noopener noreferrer">
+                  {ui.tools.official}
+                  <span class="visually-hidden">
+                    {' '}
+                    <bdi>{tool.name}</bdi> ({ui.tools.external})
+                  </span>
+                </a>
+              </p>
+            )}
+            {related.length > 0 && (
+              <p class="meta">
+                {ui.tools.relatedPaths}:{' '}
+                {related.map((id, index) => (
+                  <>
+                    {index > 0 && '، '}
+                    <a href={routes.path(id)}>{pathTitles.get(id)}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</BaseLayout>
+
+<style>
+  .tools {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--measure);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool {
+    padding-block-end: var(--space-6);
+    border-block-end: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  .tool h2 {
+    margin-block-start: 0;
+  }
+
+  .meta,
+  .notice {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

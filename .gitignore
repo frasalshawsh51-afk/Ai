@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+app/dist/
+app/.astro/
+app/test-results/
+app/playwright-report/
+# scratch
+tmp/
+*.log
+.DS_Store
+# local-only environments
+.venv/
+__pycache__/

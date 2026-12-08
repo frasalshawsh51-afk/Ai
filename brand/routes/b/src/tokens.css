@@ -1,0 +1,99 @@
+/* Route B «يصير» — Words Become Things. Design tokens (editable source).
+   Contrast ratios for every pair are in ../ROUTE.md §4 (computed with tools/contrast.py, WCAG 2.x formula). */
+:root {
+  /* ── Colour: page (light by default) ───────────────────────── */
+  --porcelain: #F7F7F4;      /* page background */
+  --paper: #FFFFFF;          /* raised surfaces: cards, the writing sheet */
+  --mist: #EDEEE9;           /* quiet fills, tracks, chips at rest */
+  --rule: #D6D9D3;           /* decorative hairlines only (never the only cue) */
+  --ink: #12161C;            /* text, icons */
+  --slate: #56606E;          /* secondary text, idle field underline (≥3:1) */
+
+  /* ── Colour: the one signal ────────────────────────────────── */
+  --cobalt: #2251D1;         /* caret, primary action, links, focus ring */
+  --cobalt-press: #1B44B3;   /* hover / pressed */
+  --on-cobalt: #FFFFFF;
+
+  /* ── Colour: sentence parts (tints are backgrounds only; text on them is Ink) ── */
+  --part-what: #CDEDDC;      /* Mint  «ماذا»  */
+  --part-who: #CFE8F4;       /* Sky   «لمن»   */
+  --part-style: #F4E2BF;     /* Sand  «الأسلوب» */
+  /* line colours: connectors, region brackets, dashed «missing» slots. ≥3:1 on porcelain, paper, stage and on the tints */
+  --line-what: #2B8A5C;
+  --line-who: #2B7DAF;
+  --line-style: #A87314;
+
+  /* ── Colour: the result stage (only behind made results; never the page) ── */
+  --stage: #14171C;
+  --stage-raise: #1F242B;
+  --on-stage: #F7F7F4;
+  --on-stage-muted: #A3ABB6;
+  --cobalt-on-stage: #8DAAF7;
+
+  /* ── Type families: two voices ─────────────────────────────── */
+  --font-school: "Readex Pro", "Noto Naskh Arabic", system-ui, sans-serif;          /* the school speaks */
+  --font-learner: "Noto Naskh Arabic", "Readex Pro", serif;                         /* the learner writes */
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;                            /* files, prompts */
+
+  /* ── Type scale: phone first (desktop overrides below) ─────── */
+  --fs-display: 36px;  --lh-display: 1.3;   --fw-display: 700;
+  --fs-h1: 30px;       --lh-h1: 1.35;       --fw-h1: 700;
+  --fs-h2: 24px;       --lh-h2: 1.4;        --fw-h2: 600;
+  --fs-h3: 20px;       --lh-h3: 1.45;       --fw-h3: 600;
+  --fs-body: 18px;     --lh-body: 1.75;     --fw-body: 400;
+  --fs-sentence: 24px; --lh-sentence: 1.85; --fw-sentence: 500;   /* Noto Naskh */
+  --fs-small: 15px;    --lh-small: 1.6;     --fw-small: 400;
+  --fs-label: 16px;    --lh-label: 1.4;     --fw-label: 600;      /* buttons, chips, tabs */
+  --fs-mono: 15px;     --lh-mono: 1.6;
+
+  /* ── Space (4-point) ───────────────────────────────────────── */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --gutter: 20px;            /* phone page margin */
+  --measure: 34em;           /* longest body line */
+  --tap: 48px;               /* minimum touch target */
+
+  /* ── Radii: precise, not bubbly ────────────────────────────── */
+  --r-mark: 3px;             /* selection marks */
+  --r-s: 8px;                /* chips, small controls */
+  --r-m: 12px;               /* buttons, cards */
+  --r-l: 20px;               /* the stage */
+
+  /* ── Lines and shadows ─────────────────────────────────────── */
+  --hair: 1px;
+  --connector: 1.5px;
+  --focus: 0 0 0 2px var(--porcelain), 0 0 0 4px var(--cobalt);
+  --shadow-1: 0 1px 2px rgba(18, 22, 28, .06), 0 1px 1px rgba(18, 22, 28, .04);
+  --shadow-2: 0 2px 6px rgba(18, 22, 28, .06), 0 12px 32px rgba(18, 22, 28, .08);
+
+  /* ── Motion: words get marked, the line travels, the thing changes ── */
+  --t-caret: 1060ms;         /* full blink cycle, steps(1) */
+  --t-mark: 220ms;           /* a tint sweeps across a word (start → end of the word, RTL) */
+  --t-connect: 320ms;        /* connector draws from word to result */
+  --t-result: 280ms;         /* the matching region of the result updates */
+  --t-settle: 360ms;         /* layout blocks fall into place */
+  --t-stagger: 60ms;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-std: cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --fs-display: 64px;  --lh-display: 1.2;
+    --fs-h1: 44px;       --lh-h1: 1.25;
+    --fs-h2: 32px;       --lh-h2: 1.35;
+    --fs-h3: 24px;       --lh-h3: 1.4;
+    --fs-body: 19px;
+    --fs-sentence: 34px; --lh-sentence: 1.75;
+    --fs-small: 15px;
+    --gutter: 48px;
+  }
+}
+
+/* Reduced motion: no sweeps, no drawing, no blinking. Tints appear; results cross-fade quickly. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-mark: 0ms; --t-connect: 0ms; --t-settle: 0ms; --t-stagger: 0ms;
+    --t-result: 120ms;
+  }
+}

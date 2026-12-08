@@ -1,0 +1,38 @@
+/* Static page sketch for comparisons. Tokens only; restyled by the design system. */
+.sketch {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  min-height: 14rem;
+  padding: var(--space-8) var(--space-6) var(--space-6);
+  background-color: var(--color-bg);
+}
+
+.bar {
+  width: 30%;
+  height: var(--space-2);
+  background-color: var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
+}
+
+.text {
+  max-width: 32ch;
+  color: var(--color-text-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-4);
+  background-color: var(--color-action);
+  border-radius: var(--radius-md);
+  color: var(--color-on-action);
+  font-weight: var(--font-weight-bold);
+}

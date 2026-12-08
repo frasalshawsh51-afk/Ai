@@ -1,0 +1,15 @@
+@import url("../src/tokens.css");
+@import url("../src/components.css");
+html,body{width:1600px;height:1000px;overflow:hidden}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font:400 18px/1.6 var(--f-ui);position:relative}
+.bd{position:absolute;inset:0;padding:44px 56px 40px;display:flex;flex-direction:column}
+.bh{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.bh .t{display:flex;align-items:baseline;gap:16px}
+.bh .no{font:800 20px/1 var(--f-ui);border:2px solid var(--c-ink);border-radius:999px;padding:6px 12px}
+.bh h1{font:800 44px/1.15 var(--f-display);margin:0}
+.bh .route{font:500 16px/1.4 var(--f-ui);color:var(--c-ink-2);text-align:left}
+.bh .route img{height:30px;margin:0 0 4px auto}
+.lab{font:600 15px/1.35 var(--f-ui);color:var(--c-ink-2);margin:0 0 8px}
+.tile{background:var(--c-surface);border:var(--b-hair);border-radius:20px;box-shadow:var(--sh-card);padding:18px;position:relative;overflow:hidden}
+.tile.paper{background:var(--c-paper-2);box-shadow:none}
+.bf{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;font:500 14px/1.4 var(--f-ui);color:var(--c-ink-2)}

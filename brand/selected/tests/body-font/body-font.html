@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار خط الفقرات الطويلة</title>
+<link rel="stylesheet" href="../../fonts.css">
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+  /* Test page only. Same text, same size, same measure; only the paragraph face changes. */
+  body { margin: 0; background: var(--color-page); color: var(--color-text); font-family: var(--font-school); }
+  .wrap { max-width: 1200px; margin-inline: auto; padding: 20px var(--layout-gutter) 40px; }
+  .grid { display: grid; gap: 28px; }
+  @media (min-width: 900px) { .grid { grid-template-columns: 1fr 1fr 1fr; gap: 32px; } }
+  .case-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px;
+    font: 600 16px/1.4 var(--font-school); color: var(--color-text-muted); }
+  .case-label b { color: var(--color-text); }
+  .panel { background: var(--color-raised); border-radius: var(--radius-md); padding: 20px 20px 8px;
+    box-shadow: var(--elevation-1), inset 0 0 0 1px var(--color-hairline); }
+  .panel h3 { margin: 0 0 12px; font: 600 var(--text-h3)/1.4 var(--font-school); }
+  .panel p { margin: 0 0 16px; max-width: var(--measure-reading); font-size: var(--text-reading); }
+  .readex p { font-family: var(--font-school); line-height: var(--leading-body); }
+  .plex p { font-family: var(--font-reading); line-height: var(--leading-reading); }
+  .readex17 p { font-family: var(--font-school); line-height: var(--leading-body); font-size: calc(var(--text-reading) - 1px); }
+  code { font-family: var(--font-code); font-size: 0.86em; direction: ltr; unicode-bidi: isolate; }
+  .metrics { margin-top: 10px; font: 500 16px/1.5 var(--font-school); color: var(--color-text-muted); }
+  h1 { font: 700 24px/1.35 var(--font-school); margin: 0 0 6px; }
+  .sub { margin: 0 0 20px; color: var(--color-text-muted); font-size: 16px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>للتعمّق: أي خط يناسب الفقرات الطويلة؟</h1>
+  <p class="sub">النص نفسه، بالحجم نفسه، في العرض نفسه. يتغيّر خط الفقرات فقط.</p>
+  <div class="grid">
+    <section class="case readex" data-case="readex">
+      <p class="case-label"><b>Readex Pro 400</b><span>18 بكسل، تباعد 1.75</span></p>
+      <div class="panel">
+        <h3>لماذا يبدأ المشروع بملف قصير؟</h3>
+        <p>حين تفتح <bdi dir="ltr">Claude Code</bdi> داخل مجلد مشروعك، يقرأ ملف <code>CLAUDE.md</code> قبل أي طلب منك. ما تكتبه فيه يصير قاعدة في كل جلسة: لغة الصفحة، والألوان، وما لا يجوز تغييره.</p>
+        <p>لهذا يبدأ كثير من المحترفين مشاريعهم بملف قصير، لا بطلب طويل. سطر مثل «الصفحة بالعربية، من اليمين إلى اليسار» يوفّر عليك تكراره في كل رسالة، ويمنع الوكيل من التخمين.</p>
+        <p>قارن نتيجتين للطلب نفسه: مرة بلا ملف، ومرة مع ملف من 5 أسطر. الفرق يظهر في التفاصيل الصغيرة: اسم المقهى، والجمهور، ونبرة الكلام. هذه التفاصيل تجعل الصفحة لك أنت.</p>
+      </div>
+      <p class="metrics" data-metrics></p>
+    </section>
+    <section class="case plex" data-case="plex">
+      <p class="case-label"><b>IBM Plex Sans Arabic 400</b><span>18 بكسل، تباعد 1.8</span></p>
+      <div class="panel">
+        <h3>لماذا يبدأ المشروع بملف قصير؟</h3>
+        <p>حين تفتح <bdi dir="ltr">Claude Code</bdi> داخل مجلد مشروعك، يقرأ ملف <code>CLAUDE.md</code> قبل أي طلب منك. ما تكتبه فيه يصير قاعدة في كل جلسة: لغة الصفحة، والألوان، وما لا يجوز تغييره.</p>
+        <p>لهذا يبدأ كثير من المحترفين مشاريعهم بملف قصير، لا بطلب طويل. سطر مثل «الصفحة بالعربية، من اليمين إلى اليسار» يوفّر عليك تكراره في كل رسالة، ويمنع الوكيل من التخمين.</p>
+        <p>قارن نتيجتين للطلب نفسه: مرة بلا ملف، ومرة مع ملف من 5 أسطر. الفرق يظهر في التفاصيل الصغيرة: اسم المقهى، والجمهور، ونبرة الكلام. هذه التفاصيل تجعل الصفحة لك أنت.</p>
+      </div>
+      <p class="metrics" data-metrics></p>
+    </section>
+    <section class="case readex17" data-case="readex17">
+      <p class="case-label"><b>Readex Pro 400</b><span>17 بكسل، تباعد 1.75</span></p>
+      <div class="panel">
+        <h3>لماذا يبدأ المشروع بملف قصير؟</h3>
+        <p>حين تفتح <bdi dir="ltr">Claude Code</bdi> داخل مجلد مشروعك، يقرأ ملف <code>CLAUDE.md</code> قبل أي طلب منك. ما تكتبه فيه يصير قاعدة في كل جلسة: لغة الصفحة، والألوان، وما لا يجوز تغييره.</p>
+        <p>لهذا يبدأ كثير من المحترفين مشاريعهم بملف قصير، لا بطلب طويل. سطر مثل «الصفحة بالعربية، من اليمين إلى اليسار» يوفّر عليك تكراره في كل رسالة، ويمنع الوكيل من التخمين.</p>
+        <p>قارن نتيجتين للطلب نفسه: مرة بلا ملف، ومرة مع ملف من 5 أسطر. الفرق يظهر في التفاصيل الصغيرة: اسم المقهى، والجمهور، ونبرة الكلام. هذه التفاصيل تجعل الصفحة لك أنت.</p>
+      </div>
+      <p class="metrics" data-metrics></p>
+    </section>
+  </div>
+</main>
+<script>
+  // Count rendered lines per paragraph (distinct line boxes of a Range), panel height and characters per line.
+  function measure() {
+    const out = {};
+    document.querySelectorAll('[data-case]').forEach((section) => {
+      let lines = 0, chars = 0;
+      section.querySelectorAll('.panel p').forEach((p) => {
+        const range = document.createRange(); range.selectNodeContents(p);
+        const tops = new Set([...range.getClientRects()].map((r) => Math.round(r.top)));
+        lines += tops.size; chars += p.textContent.replace(/\s+/g, ' ').trim().length;
+      });
+      const panel = section.querySelector('.panel').getBoundingClientRect();
+      const face = section.dataset.case;
+      out[face] = { lines, panelHeight: Math.round(panel.height), charsPerLine: Math.round(chars / lines),
+        fontLoaded: document.fonts.check(face === 'plex' ? '18px "IBM Plex Sans Arabic"' : '18px "Readex Pro"', 'نص'), fontSize: getComputedStyle(section.querySelector('.panel p')).fontSize };
+      section.querySelector('[data-metrics]').textContent = `${lines} سطرًا، ارتفاع اللوحة ${out[face].panelHeight} بكسل، نحو ${out[face].charsPerLine} حرفًا في السطر`;
+    });
+    window.__metrics = out;
+  }
+  document.fonts.ready.then(() => requestAnimationFrame(measure));
+</script>
+</body>
+</html>

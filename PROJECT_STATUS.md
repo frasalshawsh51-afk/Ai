@@ -1,0 +1,63 @@
+# PROJECT_STATUS — authoritative state
+
+Last updated: 2026-12-08 21:28 (Asia/Riyadh) by the lead agent (main OpenClaw session).
+
+## Current phase
+**Phase One — Brand and Creative Direction:** routes done and evaluated; **Route B «يصير» selected 21:12**; design system and logo refinement running. In parallel (independent of the brand): Phase Two learning design, tool research, and the technical architecture spike. No website building before a visual identity is selected.
+
+## Decisions
+| # | Decision | Why | Reversible |
+|---|---|---|---|
+| D1 | The interactive school replaces the PDF course as the primary product. `../AI-Mastery-Arabic-Course/` is a source of verified research, genuine AI runs and project examples, not the product. | Owner directive 19:45 | — |
+| D2 | Claude Code is the main coding workflow; OpenAI Codex returns as an alternative/complementary tool (directive §12). This replaces the 17:29 «Claude only» decision, which applied to the PDF course. | New directive is explicit | Yes — owner can drop Codex again |
+| D3 | Language: natural, simple Arabic familiar to Saudi users (directive §6). Short hooks and headings may use light Saudi phrasing like the owner's examples («خلّنا نبني أول موقع لك»); explanations use simple, clear فصحى. This project-specific rule overrides the general «formal فصحى» preference. | Owner directive §6 | Yes |
+| D4 | No paid AI API inside the product; the prompt studio uses local templates; simulations are labelled. | Directive §20, §24 | — |
+| D5 | Working folder `ai-school`; the brand name is chosen in Phase One. «AI SCHOOL» in the owner's sketch is not a decision. | Directive §3 | — |
+| D7 | Brand name: «يصير» Yseer is the strategist's recommendation; final choice together with the visual route. Trademarks «غير متحقق»; nothing registered. | `brand/strategy/NAMES.md` | Yes |
+| D8 | The «not sure» card uses the owner's own words «ما أعرف من وين أبدأ» (owner sketch), not «لا أعرف من أين أبدأ». | D3, owner sketch | Yes |
+| D9 | Form of address: first-person buttons and neutral phrasing where natural; generic masculine imperative otherwise; no gender toggle in v1. Listed as an owner question. | Simplicity | Yes |
+| D10 | Phase Four destinations stay as real cards leading to short pages with two genuinely working steps (no «قريبًا» placeholders, no empty lessons). | Directive §27, §29 | Yes |
+| D11 | Phone → computer hand-off: «انسخ إجاباتي» / download file by default; a link that carries answers is optional, created by the learner, with a visible privacy note. | Privacy | Yes |
+| D12 | Genuine runs: Claude Code runs are authorised now (local, isolated folders, cleaned transcripts). ChatGPT Images, Codex and ChatGPT runs wait until the owner's OpenAI limit resets (2026-12-10 11:40) and the owner confirms. | Directive §13; owner cost | Yes |
+| D13 | `tools.json` gains `instruction_files` (5 tools) and `ui.manual_mode` (Claude Code) from verified sources, so lesson placeholders resolve. | Learning design request | — |
+| D14 | **Selected identity: Route B «كلامك يصير شيئًا», name «يصير».** Both the lead and the independent panel chose B (lead 8.15 vs C 7.7 vs A 7.2; panel weighted 7.58 vs 6.93 vs 6.33). Fixes and borrowings in `brand/selected/SELECTION.md`. | `brand/review/` | Yes (one token file) |
+| D6 | Agents run on the Claude subscription (its 5-hour window reset at 19:20). If it hits the limit, respawn on the API-key profile. | Cost | Yes |
+
+## Agents and ownership
+| Track | Agent (task name) | Workspace (write scope) | Deliverables | Status |
+|---|---|---|---|---|
+| Brand strategy + naming | `brand-strategy` | `brand/strategy/`, `research/audience/`, `research/references/` | `BRAND_STRATEGY.md`, `NAMES.md`, `CREATIVE_BRIEF.md` (3 creative territories for the designers) | run 252668f8 · **done** 20:30 — recommended name «يصير» Yseer (second «سوّي» Sawwi); «صنعة» dropped (San3a Academy, Cairo); route C name changed «نبني» → «سوّي» (nabni.sa taken); brief v1.2 |
+| Learning design (Phase Two) | `learning-design` | `learning/`, `CONTENT_GUIDELINES.md` | philosophy, learning model, homepage IA, journeys, prototype lesson scripts | run e61e733e · **done** 21:01 — philosophy, learning model, homepage IA, journeys, 9 lesson scripts + prompt studio + 5 context templates; all first results ≈ 3–4 min (estimates, untested) |
+| Tool research | `tools-research` | `research/tools/` | `tools.json`, `TOOLS.md`, `INSTRUCTION_FILES.md` | run 971bef98 · **done** 20:24 — 14 verified tool records, `INSTRUCTION_FILES.md`, `TOOLS.md` (193 verified / 42 partial / 9 needs-verification facts) |
+| Architecture spike | `tech-architecture` | `app/`, `ARCHITECTURE.md`, `TESTING.md` | stack decision + building, tested skeleton with no visual identity | run f3f243a1 · stalled 20:24 after building; **lead verified and documented** (`ARCHITECTURE.md`, `TESTING.md`): Astro 7 static + React islands + MDX; 103 tests pass |
+| Visual routes A, B, C | `brand-route-a|b|c` | `brand/routes/<a|b|c>/`, `research/typography/` (shared, append-only) | concept, moodboard, palette, type, logo concept, icons, illustration, photography, UI examples (desktop + mobile), motion, learning cards — rendered previews | **done**: A 20:41, C 20:50, B 20:56 — 6 boards each |
+| Interactive components (Phase Two prototypes) | `interaction-components` | `app/src/exercises/<component>/`, `app/src/content/lessons/lab-*.mdx`, `app/tests/e2e/<component>.spec.ts`, strings in `app/src/i18n/ar.ts` | LessonStepper, PromptCompare, PromptStudio, MarkdownLive, BeforeAfter, DevicePreview, FileTree — brand-neutral (tokens only), tested | run cf294378 · started 20:33 |
+| Route evaluation | `brand-evaluation` (independent) + lead | `brand/review/` | `EVALUATION_INDEPENDENT.md`, `EVALUATION_LEAD.md`, `compare-routes.png` | **done** 21:12 — both chose B; `brand/selected/SELECTION.md` |
+| Genuine runs (with vs without project files) | `real-runs-context` | `runs/` | `runs/context-demo/` with cleaned transcripts, diffs, shots, README | run 1f1d5dec · **done** 21:24 — same request «سوّ لي صفحة تعريفية لمقهاي», Claude Code 2.1.337 / claude-sonnet-5-5: with files 11/11 checks, without 2/11 (+5 partial); `/context all` shows CLAUDE.md + AGENTS.md loaded via `@AGENTS.md`; evidence `runs/context-demo/` (shots/compare-860.png) |
+| Design system (from route B) | `design-system` | `DESIGN_SYSTEM.md`, `brand/selected/` (not `logo/`), `app/src/styles/`, `app/src/assets/fonts/`, `app/src/components/ui|layout/`, `BaseLayout.astro` | tokens, components foundations, guidelines, example interfaces, app integration | run 41a56df5 started 21:13 |
+| Logo refinement | `logo-design` | `brand/selected/logo/` | custom «يصير» lettering, app icon, favicon, size tests, LOGO.md | run 32d82387 started 21:13 |
+| Phase Three build | feature agents (to be planned) | `app/` per feature | homepage, path selection, AI intro, website journey, visual journey, Markdown lesson, prompt studio, tool directory, progress | after design system |
+
+## Findings that changed files
+- Claude Code reads `AGENTS.md` only when no `CLAUDE.md` exists, and a plain sentence asking it to read `AGENTS.md` does not load it (research/tools/INSTRUCTION_FILES.md §2, official docs checked 2026-12-08). `CLAUDE.md` now imports it with `@AGENTS.md`. The old PDF course teaches the plain-sentence version; noted in its `review/outstanding-issues.md` #17.
+- Typography: lead tested 16 OFL Arabic faces at 390 px (`research/typography/TYPOGRAPHY.md`). The middle dot «·» beside numbers reads as the Arabic zero «٠»; do not use it as a separator in Arabic UI.
+- No verified tool yet for adding Arabic text to images (tools research); pick one before the images path is built.
+
+- **Claude Code permission flag:** docs (checked 21:27) say Manual mode's config value is `default` and the CLI accepts `manual` as an alias; `claude --help` on 2.1.337 lists only `manual`. Lessons teach `claude --permission-mode manual` and mention `default` (tools.json updated).
+- **Real result for the context lesson:** `runs/context-demo/` replaces the prepared simulation on `context-markdown` screen 4.2 (update its copy: the real «without» run used no internet font and said it had not tested the page in a browser).
+- **Usage (Claude subscription, 21:12 reading from the run's rate-limit records):** 5-hour window 69% (resets 2026-12-09 00:30), 7-day window 35% with a warning (resets 2026-12-15 02:00). Phase Three builders may need the API-key profile (D6).
+
+## Shared helpers
+- `tools/render.mjs <file.html> <out-prefix> [widths] [--full] [--webkit]` renders local HTML to PNG and prints horizontal overflow (uses playwright-core from the previous project).
+
+## Owner questions (not blocking)
+1. Approve OpenAI runs after 2026-12-10 11:40 (ChatGPT Images coffee promo, Codex build prompt, one ChatGPT brief)?
+2. Wording of the fixed «a tool helped» disclosure line in delivery notes, and the disclosure for code-drawn illustrations (legal review flagged in the old course).
+3. A think-aloud pilot with 5–8 learners to replace estimated times with measured ones.
+4. Gender of address (D9).
+
+## Next tasks
+1. Collect strategy → spawn the three visual routes.
+2. Evaluate routes with evidence; select; finalize the design system.
+3. Plan and run the Phase Three build on the tested skeleton.
+4. Test the full journey; quality score against directive §28.

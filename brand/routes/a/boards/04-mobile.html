@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>04 الجوال</title>
+<link rel="stylesheet" href="board.css">
+<style>
+  .row { display: grid; grid-template-columns: repeat(4, 300px); justify-content: space-between; height: 100%; }
+  .col { display: grid; grid-template-rows: auto 650px auto; gap: 12px; }
+  .col h2 { margin: 0; font-size: 20px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+  .col h2 .n { font-family: var(--font-mono); font-size: 14px; color: var(--clay-deep); }
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; color: var(--graphite); }
+  .notes li::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--clay); transform: rotate(37deg); margin-inline-end: 8px; vertical-align: middle; }
+</style></head>
+<body>
+<div class="board">
+  <header class="board__head">
+    <div class="board__title"><span class="board__no">A · 04</span><h1>الجوال أولًا · 390</h1></div>
+    <div class="board__route">الورشة المفتوحة <img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="صَنعة"></div>
+  </header>
+  <main class="board__body">
+    <div class="row">
+      <section class="col"><h2><span class="n">1</span>الرئيسية</h2><div class="phone"><img src="../previews/home-390.png" alt=""></div>
+        <ul class="notes"><li>سؤال واحد وزر واحد</li><li>خمس محطات على طاولة واحدة</li></ul></section>
+      <section class="col"><h2><span class="n">2</span>جرّب</h2><div class="phone"><img src="../previews/lesson-try-390.png" alt=""></div>
+        <ul class="notes"><li>المسطرة: الخطوة 4 من 7</li><li>النتيجة تنزل على الطاولة، وعليها «محاكاة جاهزة»</li></ul></section>
+      <section class="col"><h2><span class="n">3</span>ينقصها شيء</h2><div class="phone"><img src="../previews/feedback-weak-390.png" alt=""></div>
+        <ul class="notes"><li>ملاحظة واحدة، بلا لون أحمر</li><li>الزر يعيدك للمحاولة</li></ul></section>
+      <section class="col"><h2><span class="n">4</span>تمّ</h2><div class="phone"><img src="../previews/feedback-success-390.png" alt=""></div>
+        <ul class="notes"><li>العمل يُثبَّت على حائطك</li><li>الخطوة التالية مكتوبة بوضوح</li></ul></section>
+    </div>
+  </main>
+  <footer class="board__foot"><span>نص الجسم 18px بارتفاع سطر 1.8 · الأزرار 54px · صفر تمرير أفقي عند 390 و1280</span><span class="mono">previews/*-390.png</span></footer>
+</div>
+</body>
+</html>

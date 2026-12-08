@@ -1,0 +1,26 @@
+/* Route C — lesson screens (phone first). One task per screen; the marker layer stays at the edges. */
+.phone{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--c-paper)}
+.l-top{display:flex;align-items:center;gap:12px;padding:12px var(--gutter) 6px}
+.l-top .title{font:600 17px/1.3 var(--f-ui);flex:1}
+.l-prog{padding:6px var(--gutter) 0}
+.l-prog .count{display:flex;justify-content:space-between;align-items:center;font:500 16px/1.4 var(--f-ui);color:var(--c-ink-2);margin-bottom:8px}
+.l-body{padding:20px var(--gutter) 0;flex:1;display:flex;flex-direction:column;gap:16px}
+.l-body .lead{max-width:22ch}
+.l-step{display:flex;align-items:center;justify-content:space-between}
+.l-step .tag .icon{width:18px;height:18px}
+.l-foot{position:sticky;bottom:0;padding:14px var(--gutter) 22px;background:linear-gradient(to top,var(--c-paper) 70%,rgba(255,252,245,0))}
+.field-wrap{position:relative}
+.field-wrap .mk{position:absolute;pointer-events:none}
+.res{border-radius:var(--r-card);border:var(--b-hair);background:var(--c-paper-2);padding:14px;display:flex;gap:14px;align-items:center}
+.res .thumb{width:96px;flex:none;aspect-ratio:360/520;border-radius:10px;overflow:hidden;background:#FBF6EA;border:1px solid var(--c-line)}
+.res .thumb img{width:100%;height:100%}
+.res .txt{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.fb{border-radius:var(--r-card);padding:16px 16px 18px;display:flex;gap:12px;align-items:flex-start;font:500 18px/1.7 var(--f-ui)}
+.fb .icon{margin-top:4px}
+.fb.fix{background:var(--c-tomato-tint);border:1.5px solid var(--c-tomato)}
+.fb.fix .icon{color:var(--c-tomato)}
+.fb.ok{background:var(--c-green-tint);border:1.5px solid var(--c-green)}
+.fb.ok .icon{color:var(--c-green)}
+.fb b{font-weight:700}
+.answer{position:relative;background:var(--c-sun-tint);border:1.5px solid var(--c-line-strong);border-radius:16px;padding:14px 18px;font:var(--t-body)}
+.answer .who{font:500 15px/1.3 var(--f-ui);color:var(--c-ink-2);display:block;margin-bottom:4px}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>05 سطح المكتب</title>
+<link rel="stylesheet" href="board.css">
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 440px; gap: 32px; height: 100%; }
+  .browser { border-radius: 14px; overflow: hidden; background: var(--sheet); box-shadow: 0 1px 0 rgba(34,30,26,.06), 0 30px 40px -30px rgba(34,30,26,.55); display: grid; grid-template-rows: 34px 1fr; height: 100%; }
+  .browser .bar { display: flex; align-items: center; gap: 7px; padding: 0 14px; background: var(--bench); }
+  .browser .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--bench-edge); }
+  .browser .bar span { margin-inline-start: 18px; font-family: var(--font-mono); font-size: 12px; color: var(--graphite); direction: ltr; }
+  .browser .view { overflow: hidden; }
+  .browser .view img { width: 100%; display: block; }
+  .side { display: grid; grid-template-rows: 1fr; gap: 20px; min-height: 0; }
+  .toolcrop { height: 100%; background: var(--bench) url(../previews/tool-card-1280.png) center 6px / 1000px auto no-repeat; }
+  .side .shot { height: 100%; }
+  .cap { margin-top: 6px; }
+  .side figure { margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 0; }
+</style></head>
+<body>
+<div class="board">
+  <header class="board__head">
+    <div class="board__title"><span class="board__no">A · 05</span><h1>سطح المكتب · 1280</h1></div>
+    <div class="board__route">الورشة المفتوحة <img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="صَنعة"></div>
+  </header>
+  <main class="board__body">
+    <div class="grid">
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>localhost · home.html</span></div><div class="view"><img src="../previews/home-1280.png" alt=""></div></div>
+      <div class="side">
+        <figure><div class="shot toolcrop"></div><figcaption class="cap">بطاقة أداة على لوح الأدوات. الحقائق من research/tools، وما لم يُتحقق منه يظهر «[يُؤكَّد]».</figcaption></figure>
+      </div>
+    </div>
+  </main>
+  <footer class="board__foot"><span>على سطح المكتب: السؤال يمينًا، والعمل المثبّت على الحائط يسارًا، والطاولة بعرض الصفحة.</span><span class="mono">previews/*-1280.png</span></footer>
+</div>
+</body>
+</html>

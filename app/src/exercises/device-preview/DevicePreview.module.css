@@ -1,0 +1,113 @@
+/*
+ * DevicePreview: structure and states only, tokens only.
+ * Hooks: [data-exercise='device-preview'][data-device='phone'|'desktop'][data-ready], .frame[data-scaled], --scale
+ */
+
+.root {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.switchButton {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.switchButton[aria-pressed='true'] {
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-text);
+}
+
+.switchButton:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.width {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.viewport {
+  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* The frame box has the scaled size; the iframe inside keeps the real device width. */
+.frame {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.root[data-device='phone'] .frame {
+  margin-inline: auto;
+}
+
+.iframe {
+  display: block;
+  border: 0;
+}
+
+.frame[data-scaled='true'] .iframe {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  transform: scale(var(--scale, 1));
+  transform-origin: top left;
+}
+
+.frame[data-scaled='true'] .iframe:dir(rtl) {
+  transform-origin: top right;
+}
+
+/* Before measuring (and without JavaScript) the page simply fills the column. */
+.frame:not([data-scaled='true']) .iframe {
+  width: 100%;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.size {
+  font-weight: var(--font-weight-bold);
+}
+
+.noScript {
+  display: none;
+}
+
+@media (scripting: none) {
+  .noScript {
+    display: block;
+  }
+
+  .switch,
+  .size {
+    display: none;
+  }
+}

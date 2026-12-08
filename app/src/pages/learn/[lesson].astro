@@ -1,0 +1,76 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry, render } from 'astro:content';
+import LessonCompleteToggle from '@/features/progress/LessonCompleteToggle';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const lessons = await getCollection('lessons', ({ data }) => !data.draft);
+  return lessons.map((lesson) => ({ params: { lesson: lesson.id }, props: { lesson } }));
+}) satisfies GetStaticPaths;
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+
+// The first path (by home order) that lists this lesson gives the "path" link and the next lesson.
+const paths = (await getCollection('paths')).sort((a, b) => a.data.order - b.data.order);
+const parent = paths.find((path) => path.data.lessons.some((ref) => ref.id === lesson.id));
+const siblings = parent?.data.lessons.map((ref) => ref.id) ?? [];
+const nextId = siblings[siblings.indexOf(lesson.id) + 1];
+const next = nextId ? await getEntry('lessons', nextId) : undefined;
+
+const templates = [];
+for (const ref of lesson.data.templates) {
+  const template = await getEntry(ref);
+  if (!template) throw new Error(`Lesson "${lesson.id}" lists a missing template: "${ref.id}".`);
+  templates.push(template);
+}
+---
+
+<BaseLayout title={lesson.data.title} description={lesson.data.summary}>
+  <article class="prose">
+    {
+      parent && (
+        <p class="lesson-path">
+          {ui.lesson.pathLabel}: <a href={routes.path(parent.id)}>{parent.data.title}</a>
+        </p>
+      )
+    }
+    <h1>{lesson.data.title}</h1>
+    <Content />
+    {
+      templates.length > 0 && (
+        <section aria-labelledby="downloads-heading">
+          <h2 id="downloads-heading">{ui.lesson.downloads}</h2>
+          <ul>
+            {templates.map((template) => (
+              <li>
+                <a href={routes.template(template.data.file)} download={template.data.file}>
+                  {template.data.title}
+                </a>{' '}
+                <code>{template.data.file}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <LessonCompleteToggle client:load lessonId={lesson.id} />
+    {
+      next && !next.data.draft && (
+        <p>
+          {ui.lesson.next}: <a href={routes.lesson(next.id)}>{next.data.title}</a>
+        </p>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .lesson-path {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+</style>

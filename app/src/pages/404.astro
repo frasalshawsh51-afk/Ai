@@ -1,0 +1,10 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+---
+
+<BaseLayout title={ui.notFound.title}>
+  <h1>{ui.notFound.title}</h1>
+  <p><a href={routes.home()}>{ui.notFound.back}</a></p>
+</BaseLayout>

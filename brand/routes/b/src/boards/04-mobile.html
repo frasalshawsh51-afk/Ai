@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>04 الجوال</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="boards.css">
+<style>
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; justify-items: center; }
+  figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+  .ph { width: 338px; height: 731px; border-radius: 30px; overflow: hidden; background: var(--porcelain); box-shadow: 0 0 0 1px var(--rule), 0 18px 40px rgba(18,22,28,.10); }
+  .ph img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 17px; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+  figcaption span { font-size: 14px; font-weight: 400; color: var(--slate); }
+</style>
+</head>
+<body>
+<div class="board">
+  <header class="b-head">
+    <div><h1>الجوال أولًا: 390 بكسل</h1><p>السؤال، والسطر، والنتيجة على شاشة واحدة. الخط يصل الكلمة بما صنعته، بلا ازدحام.</p></div>
+    <div class="b-meta"><img src="../logo/yseer-wordmark-light.svg" alt="يصير"><span class="b-num">04 / 06</span></div>
+  </header>
+  <div class="b-body">
+    <div class="phones">
+      <figure><div class="ph"><img src="../../previews/home-390.png" alt="الرئيسية على الجوال"></div><figcaption>الرئيسية<span>سطر ونتيجة</span></figcaption></figure>
+      <figure><div class="ph"><img src="../../previews/lesson-try-390.png" alt="خطوة جرّب"></div><figcaption>جرّب<span>الخطوة 4 من 7</span></figcaption></figure>
+      <figure><div class="ph"><img src="../../previews/feedback-weak-390.png" alt="محاولة ناقصة"></div><figcaption>محاولة ناقصة<span>مكان فارغ منقّط</span></figcaption></figure>
+      <figure><div class="ph"><img src="../../previews/feedback-success-390.png" alt="نجاح"></div><figcaption>نجاح<span>كل كلمة موصولة</span></figcaption></figure>
+    </div>
+  </div>
+</div>
+</body>
+</html>

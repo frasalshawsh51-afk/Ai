@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>03 الشعار</title>
+<link rel="stylesheet" href="board.css">
+<style>
+  .grid { display: grid; grid-template-columns: 820px 1fr; gap: 36px; height: 100%; }
+  .hero { background: var(--sheet); border-radius: 16px; display: grid; grid-template-rows: 1fr auto; padding: 34px 40px 26px; box-shadow: 0 1px 0 rgba(34,30,26,.06), 0 18px 30px -24px rgba(34,30,26,.5); }
+  .hero .mark { display: grid; place-items: center; }
+  .hero .mark img { width: 600px; }
+  .story { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; border-top: 1px solid var(--rule); padding-top: 18px; }
+  .story div { font-size: 16px; line-height: 1.6; }
+  .story b { display: block; font-size: 18px; margin-bottom: 2px; }
+  .story .k { color: var(--blueprint); font-weight: 600; }
+  .side { display: grid; grid-template-rows: auto auto 1fr auto; gap: 18px; }
+  .swap { border-radius: 14px; background: var(--sheet); padding: 16px 20px; display: grid; gap: 12px; align-content: center; box-shadow: inset 0 0 0 1.5px var(--blueprint); }
+  .swaprow { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .swaprow .sym { width: 104px; height: 104px; } .swaprow .lk { width: 440px; }
+  .clear { border-radius: 14px; background: var(--sheet); display: grid; place-items: center; position: relative; box-shadow: inset 0 0 0 1px rgba(34,30,26,.08); }
+  .clear .box { position: relative; padding: 30px 36px; outline: 1.5px dashed var(--blueprint); }
+  .clear .box img { height: 64px; display: block; outline: 1px solid rgba(42,86,116,.35); }
+  .clear .note { position: absolute; bottom: 10px; inset-inline-start: 16px; font-size: 14px; color: var(--blueprint); font-weight: 600; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tile { border-radius: 14px; display: grid; place-items: center; padding: 18px; background: var(--sheet); box-shadow: inset 0 0 0 1px rgba(34,30,26,.08); }
+  .tile.dark { background: var(--walnut); }
+  .tile img { width: 100%; }
+  .icons { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; background: var(--bench); border-radius: 14px; padding: 18px 20px 24px; box-shadow: inset 0 -8px 0 var(--bench-edge); }
+  .icons .big { display: flex; gap: 14px; }
+  .icons .big img { width: 112px; height: 112px; }
+  .mini { display: grid; gap: 10px; }
+  .row { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+  .row figure { margin: 0; display: grid; justify-items: center; gap: 4px; }
+  .row figcaption { font-family: var(--font-mono); font-size: 12px; color: var(--graphite); direction: ltr; }
+  .tab { display: flex; align-items: center; gap: 8px; background: var(--sheet); border-radius: 10px 10px 0 0; padding: 8px 12px; font-size: 14px; width: max-content; box-shadow: 0 -1px 0 rgba(34,30,26,.08); }
+  .rule { font-size: 15px; line-height: 1.6; background: var(--sheet); border-radius: 12px; padding: 12px 16px; }
+  .rule b { color: var(--clay-deep); }
+</style></head>
+<body>
+<div class="board">
+  <header class="board__head">
+    <div class="board__title"><span class="board__no">A · 03</span><h1>الشعار: النقطة على الطاولة</h1></div>
+    <div class="board__route">الورشة المفتوحة <img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="صَنعة"></div>
+  </header>
+  <main class="board__body">
+    <div class="grid">
+      <section class="hero">
+        <div class="mark"><img src="../src/logo/sanaa-wordmark-construction.svg" alt="صَنعة — البناء"></div>
+        <div class="story">
+          <div><b>النقطة</b>في الخط العربي، النقطة <span class="k">وحدة القياس</span> لكل حرف. نأخذ نقطة النون من خط Markazi كما هي.</div>
+          <div><b>بلون الطين</b>هي أول شيء تصنعه. لون واحد فقط في الشعار، وهو لون الزر الأساسي.</div>
+          <div><b>على السطر</b>السطر الذي تجلس عليه الحروف هو <span class="k">الطاولة</span>. الرمز: النقطة موضوعة على أول الطاولة.</div>
+        </div>
+      </section>
+      <section class="side">
+        <div class="pair">
+          <div class="tile"><img src="../src/logo/sanaa-lockup-ar-latin-light.svg" alt="صَنعة Sanʿa"></div>
+          <div class="tile dark"><img src="../src/logo/sanaa-lockup-ar-latin-dark.svg" alt="صَنعة Sanʿa"></div>
+        </div>
+        <div class="icons">
+          <div class="big"><img src="../src/logo/sanaa-symbol-light.svg" alt=""><img src="../src/logo/sanaa-symbol-dark.svg" alt=""></div>
+          <div class="mini">
+            <p class="lbl" style="margin:0">أصغر حجم</p>
+            <div class="row">
+              <figure><img src="../src/logo/sanaa-symbol-light.svg" alt="" width="16"><figcaption>16</figcaption></figure>
+              <figure><img src="../src/logo/sanaa-symbol-light.svg" alt="" width="24"><figcaption>24</figcaption></figure>
+              <figure><img src="../src/logo/sanaa-symbol-light.svg" alt="" width="32"><figcaption>32</figcaption></figure>
+              <figure><img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="" style="height:18px"><figcaption>18px</figcaption></figure>
+              <figure><img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="" style="height:26px"><figcaption>26px</figcaption></figure>
+            </div>
+            <div class="tab"><img src="../src/logo/sanaa-symbol-light.svg" alt="" width="18">صَنعة · ماذا تريد أن تصنع اليوم؟</div>
+          </div>
+        </div>
+        <div class="swap"><p class="lbl" style="margin:0">اختبار التبديل: الرمز نفسه، والمعالجة نفسها، باسم «يصير»</p>
+          <div class="swaprow"><img class="sym" src="../src/logo/sanaa-symbol-light.svg" alt=""><img class="lk" src="../src/logo/swap-yseer-lockup-light.svg" alt="يصير Yseer"></div></div>
+        <div class="rule"><b>الاسم قابل للتبديل.</b> القاعدة لا تخص كلمة «صنعة»: أي اسم فيه نقطة تأخذ إحدى نقاطه لون الطين، والرمز يبقى كما هو. لا روبوت، لا دماغ، لا نجمة لامعة.</div>
+      </section>
+    </div>
+  </main>
+  <footer class="board__foot"><span>مسارات من خط Markazi Text (OFL) عبر HarfBuzz. النقطة شكلها الأصلي مكبّرًا. المسافة الحرة = عرض نقطتين.</span><span class="mono">src/logo/*.svg · light · dark · symbol · lockup</span></footer>
+</div>
+</body>
+</html>

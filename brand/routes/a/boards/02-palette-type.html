@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>02 الألوان والخطوط</title>
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  .cols { display: grid; grid-template-columns: 700px 1fr; gap: 48px; height: 100%; }
+  .sw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .s { border-radius: 12px; padding: 14px 16px 12px; min-height: 112px; display: grid; align-content: space-between; box-shadow: inset 0 0 0 1px rgba(34,30,26,.08); }
+  .s b { font-size: 19px; font-weight: 600; display: block; }
+  .s .r { font-size: 14px; line-height: 1.45; }
+  .s .h { font-family: var(--font-mono); font-size: 13px; direction: ltr; text-align: right; }
+  .s .c { font-size: 14px; line-height: 1.45; }
+  .sw--acc .s { min-height: 128px; }
+  .group + .group { margin-top: 18px; }
+  .rules { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 15px; line-height: 1.5; }
+  .rules div { background: var(--sheet); border-radius: 10px; padding: 10px 14px; }
+  .rules b { color: var(--clay-deep); }
+  .type { display: grid; gap: 14px; align-content: start; }
+  .spec { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  .spec .m { font-family: var(--font-mono); font-size: 12.5px; color: var(--graphite); direction: ltr; white-space: nowrap; }
+  .inuse { margin-top: 22px; display: flex; align-items: center; gap: 22px; background: var(--bench); border-radius: 12px; padding: 18px 22px 24px; box-shadow: inset 0 -8px 0 var(--bench-edge); }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--rule); }
+  th { color: var(--graphite); font-weight: 600; }
+  td.n { font-family: var(--font-mono); font-size: 13px; direction: ltr; text-align: right; }
+</style></head>
+<body>
+<div class="board">
+  <header class="board__head">
+    <div class="board__title"><span class="board__no">A · 02</span><h1>الألوان والخطوط</h1></div>
+    <div class="board__route">الورشة المفتوحة <img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="صَنعة"></div>
+  </header>
+  <main class="board__body">
+    <div class="cols">
+      <section>
+        <div class="group">
+          <p class="lbl">الأساس: ورق وحبر</p>
+          <div class="sw">
+            <div class="s" style="background:#F4EEE3"><b>ورق Paper</b><span class="r">خلفية الصفحة</span><span class="h">#F4EEE3</span></div>
+            <div class="s" style="background:#FFFCF7"><b>صفحة Sheet</b><span class="r">البطاقات والحقول</span><span class="h">#FFFCF7</span></div>
+            <div class="s" style="background:#E8DFCF;box-shadow:inset 0 -8px 0 #D3C5AE"><b>طاولة Bench</b><span class="r">سطح العمل · الحافة #D3C5AE</span><span class="h">#E8DFCF</span></div>
+            <div class="s" style="background:#EFE2BF"><b>شريط Tape</b><span class="r">وسم الخطوة «جرّب»</span><span class="h">#EFE2BF · Ink 12.9:1</span></div>
+            <div class="s" style="background:#221E1A;color:#F4EEE3"><b>حبر Ink</b><span class="r">النص · 14.3:1 على الورق</span><span class="h">#221E1A</span></div>
+            <div class="s" style="background:#655E54;color:#FFFCF7"><b>رصاص Graphite</b><span class="r">نص ثانوي · 5.5:1 على الورق</span><span class="h">#655E54</span></div>
+          </div>
+        </div>
+        <div class="group">
+          <p class="lbl">لون واحد في كل مرة</p>
+          <div class="sw sw--acc">
+            <div class="s" style="background:#A8481F;color:#FFFCF7"><b>طين Clay</b><span class="r">الزر الأساسي فقط</span><span class="c">نص الزر 5.7:1 · على الورق 5.0:1</span><span class="h">#A8481F</span></div>
+            <div class="s" style="background:#4F5E27;color:#FFFCF7"><b>زيتون Olive</b><span class="r">تمّ · التقدّم</span><span class="c">6.1:1 على الورق</span><span class="h">#4F5E27</span></div>
+            <div class="s" style="background:#2A5674;color:#FFFCF7"><b>مخطّط Blueprint</b><span class="r">روابط · تركيز · «محاكاة جاهزة»</span><span class="c">6.8:1 على الورق</span><span class="h">#2A5674</span></div>
+            <div class="s" style="background:#F7E4D8"><b style="color:#86391A">ينقصها شيء</b><span class="r">خلفية الملاحظة</span><span class="c">الحبر 13.4:1 · العنوان 6.5:1</span><span class="h">#F7E4D8 · #86391A</span></div>
+            <div class="s" style="background:#E5E8D2"><b style="color:#4F5E27">تمّ</b><span class="r">خلفية النجاح</span><span class="c">الحبر 13.3:1 · الزيتون 5.7:1</span><span class="h">#E5E8D2</span></div>
+            <div class="s" style="background:#E0E8ED"><b style="color:#2A5674">محاكاة جاهزة</b><span class="r">خلفية المعلومة</span><span class="c">المخطّط 6.3:1</span><span class="h">#E0E8ED</span></div>
+          </div>
+        </div>
+        <div class="rules">
+          <div><b>طين</b> لا يُكتب به نص على الطاولة (4.4:1)؛ نستعمل الطين الداكن <span class="mono">#86391A</span></div>
+          <div><b>45 زوجًا</b> محسوبًا بمعادلة WCAG 2.2 · كلها ≥ AA</div>
+        </div>
+        <div class="inuse">
+          <span class="btn btn--primary">ابدأ أول مشروع</span>
+          <span class="tag">جرّب</span>
+          <span class="sim">محاكاة جاهزة</span>
+          <span class="link">تعمّق أكثر</span>
+        </div>
+      </section>
+      <section class="type">
+        <div class="spec"><div style="font-family:var(--font-display);font-weight:650;font-size:66px;line-height:1.15">ماذا تريد أن تصنع اليوم؟</div><span class="m">Markazi Text 650<br>78 / 46 px</span></div>
+        <div class="spec"><div style="font-family:var(--font-display);font-weight:600;font-size:40px;line-height:1.3">ابنِ موقعك بلغتك</div><span class="m">Markazi Text 600<br>40 / 31 px</span></div>
+        <div class="spec"><div style="font-weight:600;font-size:24px">Claude Code · ماذا يفعل؟</div><span class="m">IBM Plex Sans Arabic 600<br>24 / 20 px</span></div>
+        <div class="spec"><div style="font-size:19px;line-height:1.85;max-width:34em">ابدأ بفكرتك. تعلّم وأنت تصنعها. اكتب في سطر واحد: ماذا يبيع مشروعك، ولمن؟ ثم افتح <span class="mono" style="font-size:16px">README.md</span> واطلب من Claude Code أن يقرأه.</div><span class="m">Plex Sans Arabic 400<br>19 / 18 px · 1.8</span></div>
+        <div class="spec"><div class="mono" style="font-size:17px">CLAUDE.md · PROJECT_BRIEF.md · prompt.txt</div><span class="m">IBM Plex Mono<br>16 / 15 px</span></div>
+        <table>
+          <tr><th>الدور</th><th>جوال</th><th>سطح المكتب</th><th>ارتفاع السطر</th></tr>
+          <tr><td>عرض</td><td class="n">46</td><td class="n">78</td><td class="n">1.22 / 1.14</td></tr>
+          <tr><td>عنوان 1 · 2</td><td class="n">38 · 31</td><td class="n">56 · 40</td><td class="n">1.28 · 1.32</td></tr>
+          <tr><td>عنوان 3</td><td class="n">20</td><td class="n">24</td><td class="n">1.55</td></tr>
+          <tr><td>نص</td><td class="n">18</td><td class="n">19</td><td class="n">1.8 / 1.85</td></tr>
+          <tr><td>صغير · تسمية</td><td class="n">16 · 16</td><td class="n">16 · 16</td><td class="n">1.7 · 1.4</td></tr>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer class="board__foot"><span>العناوين بخط نسخي دافئ، والنص والواجهة بخط واضح. الحروف اللاتينية ضيف.</span><span class="mono">OFL · Markazi Text · IBM Plex Sans Arabic · IBM Plex Sans · IBM Plex Mono</span></footer>
+</div>
+</body>
+</html>

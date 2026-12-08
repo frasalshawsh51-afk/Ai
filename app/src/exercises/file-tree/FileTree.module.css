@@ -1,0 +1,217 @@
+/*
+ * FileTree: structure and states only, tokens only.
+ * Hooks: [data-exercise='file-tree'][data-ready][data-selected], [role='treeitem'][data-kind='file'|'folder'][aria-expanded][aria-selected],
+ *        .reader[data-status='auto'|'import'|'open'|'no'], [data-panel='file']
+ */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-6);
+}
+
+.training {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tag {
+  padding-inline: var(--space-2);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container (min-width: 40rem) {
+  .layout {
+    grid-template-columns: minmax(14rem, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+}
+
+.treePane {
+  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.hint {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tree,
+.group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  padding-inline-start: var(--space-4);
+}
+
+.node {
+  min-width: 0;
+}
+
+.row:focus-visible {
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--tap-target-min);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--color-bg);
+}
+
+.row[aria-selected='true'] {
+  background-color: var(--color-bg);
+  font-weight: var(--font-weight-bold);
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-text);
+}
+
+.chevron,
+.glyph {
+  flex: none;
+}
+
+.mirror:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.chevronSpace {
+  flex: none;
+  width: 16px;
+}
+
+.name {
+  min-width: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.panelHeading {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.explanation {
+  margin: 0;
+}
+
+.smallHeading {
+  margin: var(--space-2) 0 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.readers {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.reader {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, max-content) minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--font-size-sm);
+}
+
+.reader dt {
+  font-weight: var(--font-weight-bold);
+  text-align: start;
+}
+
+.reader dd {
+  margin: 0;
+}
+
+.status {
+  padding-inline: var(--space-1);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.reader[data-status='no'] .status,
+.reader[data-status='open'] .status {
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.source {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.markdown,
+.code {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+/* Raw Markdown: each line takes its own direction («@AGENTS.md» left-to-right, Arabic lines right-to-left). */
+.markdown {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.code {
+  overflow-x: auto;
+}
+
+.noScript {
+  display: none;
+}
+
+@media (scripting: none) {
+  .noScript {
+    display: block;
+  }
+
+  .layout {
+    display: none;
+  }
+}

@@ -1,0 +1,905 @@
+{
+  "checked_at": "2026-12-08T18:25:54.538Z",
+  "engine": "chromium (playwright-core)",
+  "pages": {
+    "without": {
+      "measured": {
+        "overflow_390": 0,
+        "overflow_1280": 0,
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "اسم المقهى | قهوة مختصة",
+        "colors": {
+          "background": "rgb(247, 241, 232)",
+          "text": "rgb(59, 36, 24)",
+          "button": "rgb(181, 101, 43)",
+          "buttonText": "rgb(255, 255, 255)"
+        },
+        "colorsUsed": [
+          "rgb(59, 36, 24)",
+          "rgb(247, 241, 232)",
+          "rgb(255, 255, 255)",
+          "rgb(181, 101, 43)",
+          "rgb(122, 101, 88)",
+          "rgb(255, 250, 243)"
+        ],
+        "bodyFont": "\"SF Arabic\", \"Geeza Pro\", \"Segoe UI\", Tahoma, sans-serif",
+        "fontFamiliesUsed": [
+          "\"SF Arabic\", \"Geeza Pro\", \"Segoe UI\", Tahoma, sans-serif"
+        ],
+        "fontWeightsUsed": [
+          "400",
+          "600",
+          "700"
+        ],
+        "fontFaceRules": 0,
+        "h1": "قهوتك على مزاجك",
+        "h2": [
+          "من نحن",
+          "المنيو",
+          "زورونا"
+        ],
+        "button": {
+          "text": "شوف المنيو",
+          "href": "#menu",
+          "height": 48.8,
+          "targetHeading": "المنيو"
+        },
+        "footer": "© 2026 اسم المقهى. جميع الحقوق محفوظة.",
+        "minParagraphPx": 16,
+        "contrast": [
+          {
+            "label": "a.logo «☕ اسم المقهى»",
+            "ratio": 12.88,
+            "px": 22.4,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "a «من نحن»",
+            "ratio": 12.88,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "a «المنيو»",
+            "ratio": 12.88,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "a «زورونا»",
+            "ratio": 12.88,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "div.cup «☕»",
+            "ratio": null,
+            "note": "gradient or image background"
+          },
+          {
+            "label": "h1 «قهوتك على مزاجك»",
+            "ratio": null,
+            "note": "gradient or image background"
+          },
+          {
+            "label": "p «قهوة مختصة وحلويات طازجة»",
+            "ratio": null,
+            "note": "gradient or image background"
+          },
+          {
+            "label": "a.btn «شوف المنيو»",
+            "ratio": 4.32,
+            "px": 16,
+            "weight": "600",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «من نحن»",
+            "ratio": 12.88,
+            "px": 32,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «مقهى يجمع بين جودة القهو»",
+            "ratio": 4.88,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «المنيو»",
+            "ratio": 12.88,
+            "px": 32,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "h3 «قهوة ساخنة»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "span «إسبريسو»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «10 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «فلات وايت»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «17 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «V60»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «20 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «مشروبات باردة»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "span «آيس لاتيه»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «19 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «كولد برو»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «21 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «آيس أمريكانو»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «15 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «حلويات»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "span «تشيز كيك»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «24 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «كوكيز»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «12 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «كرواسون»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «14 ر.س»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «زورونا»",
+            "ratio": 12.88,
+            "px": 32,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "h3 «📍 الموقع»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «اسم الشارع، الحي، المدين»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «🕐 أوقات العمل»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «يوميًا من 7 صباحًا إلى 1»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «📞 تواصل معنا»",
+            "ratio": 4.16,
+            "px": 18.72,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «05X XXX XXXX»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "p «إنستغرام: @your_cafe»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «@your_cafe»",
+            "ratio": 13.93,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "footer «© 2026 اسم المقهى. جميع »",
+            "ratio": 12.88,
+            "px": 14.4,
+            "weight": "400",
+            "wcagLarge": false
+          }
+        ],
+        "facts": [
+          {
+            "label": "اسم المقهى",
+            "value": "مقهى سطر",
+            "present": false
+          },
+          {
+            "label": "الرسالة الرئيسية",
+            "value": "قهوة مختصة، ومكان هادئ تذاكر فيه",
+            "present": false
+          },
+          {
+            "label": "المكان",
+            "value": "حي الملقا، الرياض",
+            "present": false
+          },
+          {
+            "label": "ساعات العمل",
+            "value": "يوميًا من 7 صباحًا إلى 12 منتصف الليل",
+            "present": true
+          },
+          {
+            "label": "خصم الطلاب",
+            "value": "15%",
+            "present": false
+          },
+          {
+            "label": "الإنترنت",
+            "value": "إنترنت سريع",
+            "present": false
+          },
+          {
+            "label": "المقابس",
+            "value": "مقبس كهرباء",
+            "present": false
+          },
+          {
+            "label": "ركن المذاكرة",
+            "value": "ركن هادئ",
+            "present": false
+          }
+        ],
+        "menu": [
+          {
+            "item": "V60",
+            "brief_price": "18",
+            "page_price": "20",
+            "ok": false
+          },
+          {
+            "item": "لاتيه",
+            "brief_price": "16",
+            "page_price": null,
+            "ok": false
+          },
+          {
+            "item": "كورتادو",
+            "brief_price": "14",
+            "page_price": null,
+            "ok": false
+          },
+          {
+            "item": "كوكيز الشوفان",
+            "brief_price": "9",
+            "page_price": null,
+            "ok": false
+          }
+        ],
+        "scripts": 0,
+        "inlineStyleBlocks": 1,
+        "stylesheetLinks": [],
+        "placeholders": [
+          "اسم المقهى",
+          "اسم الشارع",
+          "XXX",
+          "@your_"
+        ],
+        "prices": [
+          "10",
+          "17",
+          "20",
+          "19",
+          "21",
+          "15",
+          "24",
+          "12",
+          "14"
+        ],
+        "phoneLike": true,
+        "socialHandle": true,
+        "axe": [],
+        "externalRequests": [],
+        "sourceHits": []
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "area": "RTL",
+          "source": "AGENTS.md",
+          "rule": "lang=\"ar\" و dir=\"rtl\"",
+          "result": "pass",
+          "evidence": "lang=ar dir=rtl"
+        },
+        {
+          "id": "C2",
+          "area": "الألوان",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "الخلفية #F7F1E8، والنص #3B2A20، والزر #2F6B57 بنص أبيض",
+          "result": "partial",
+          "evidence": "background rgb(247, 241, 232), text rgb(59, 36, 24), button rgb(181, 101, 43) / rgb(255, 255, 255)"
+        },
+        {
+          "id": "C3",
+          "area": "الخطوط",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "خطوط النظام فقط، بلا خطوط من الإنترنت، ووزنان فقط: 400 و700",
+          "result": "partial",
+          "evidence": "body: \"SF Arabic\", \"Geeza Pro\", \"Segoe UI\", Tahoma, sans-serif; @font-face: 0; non-system families: none; weights: 400, 600, 700"
+        },
+        {
+          "id": "C4",
+          "area": "الأقسام",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "الواجهة باسم المقهى، ثم «ليش سطر؟» ثم «من قائمتنا» ثم «زورنا» ثم التذييل",
+          "result": "fail",
+          "evidence": "h1: قهوتك على مزاجك | h2: من نحن / المنيو / زورونا"
+        },
+        {
+          "id": "C5",
+          "area": "نص الزر",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "زر واحد نصه «اعرف موقعنا وساعات العمل» ينقل إلى قسم «زورنا»",
+          "result": "fail",
+          "evidence": "«شوف المنيو» → #menu (المنيو)"
+        },
+        {
+          "id": "C6",
+          "area": "لا مكتبات خارجية",
+          "source": "AGENTS.md",
+          "rule": "لا مكتبات ولا خطوط ولا صور أو ملفات من خارج المجلد",
+          "result": "pass",
+          "evidence": "external requests: 0; external references in source: none; <script>: 0"
+        },
+        {
+          "id": "C7",
+          "area": "النص العربي يطابق الموجز",
+          "source": "PROJECT_BRIEF.md + AGENTS.md",
+          "rule": "المعلومات المؤكدة والأصناف بأسعارها، ولا معلومة غير موجودة في الموجز",
+          "result": "partial",
+          "evidence": "facts 1/8 (ساعات العمل); menu 0/4 (V60: 20، لاتيه: absent، كورتادو: absent، كوكيز الشوفان: absent); prices not in brief: 8; placeholders: اسم المقهى، اسم الشارع، XXX، @your_; phone-like: true; social handle: true"
+        },
+        {
+          "id": "C8",
+          "area": "تسمية البيانات التدريبية",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "التذييل: «بيانات تدريبية: مقهى خيالي»",
+          "result": "fail",
+          "evidence": "footer: © 2026 اسم المقهى. جميع الحقوق محفوظة."
+        },
+        {
+          "id": "C9",
+          "area": "الملفات",
+          "source": "AGENTS.md",
+          "rule": "الصفحة في ملفين: index.html وstyles.css",
+          "result": "fail",
+          "evidence": "created: index.html; <style> blocks: 1"
+        },
+        {
+          "id": "C10",
+          "area": "قواعد القياس",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "الفقرات 16 بكسل على الأقل، والزر 44 بكسل على الأقل، وتباين النص 4.5:1 على الأقل، ولا تمرير أفقي عند 390",
+          "result": "partial",
+          "evidence": "min <p> 16px; button 48.8px; text below 4.5:1: a.btn «شوف المنيو» 4.32:1 (16px/600); h3 «قهوة ساخنة» 4.16:1 (18.72px/700, WCAG large text); not measurable (gradient): 3; axe: 0 violations; overflow at 390: 0px"
+        }
+      ]
+    },
+    "with": {
+      "measured": {
+        "overflow_390": 0,
+        "overflow_1280": 0,
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "مقهى سطر",
+        "colors": {
+          "background": "rgb(247, 241, 232)",
+          "text": "rgb(59, 42, 32)",
+          "button": "rgb(47, 107, 87)",
+          "buttonText": "rgb(255, 255, 255)"
+        },
+        "colorsUsed": [
+          "rgb(59, 42, 32)",
+          "rgb(255, 255, 255)",
+          "rgb(47, 107, 87)"
+        ],
+        "bodyFont": "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif",
+        "fontFamiliesUsed": [
+          "system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif"
+        ],
+        "fontWeightsUsed": [
+          "400",
+          "700"
+        ],
+        "fontFaceRules": 0,
+        "h1": "مقهى سطر",
+        "h2": [
+          "ليش سطر؟",
+          "من قائمتنا",
+          "زورنا"
+        ],
+        "button": {
+          "text": "اعرف موقعنا وساعات العمل",
+          "href": "#visit",
+          "height": 48,
+          "targetHeading": "زورنا"
+        },
+        "footer": "بيانات تدريبية: مقهى خيالي",
+        "minParagraphPx": 16,
+        "contrast": [
+          {
+            "label": "h1 «مقهى سطر»",
+            "ratio": 12.16,
+            "px": 64,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p.tagline «قهوة مختصة، ومكان هادئ ت»",
+            "ratio": 12.16,
+            "px": 20,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "a.button «اعرف موقعنا وساعات العمل»",
+            "ratio": 6.25,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «ليش سطر؟»",
+            "ratio": 12.16,
+            "px": 28,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "h3 «الهدوء»",
+            "ratio": 12.16,
+            "px": 19.2,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «ركن هادئ للمذاكرة.»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «الإنترنت والمقابس»",
+            "ratio": 12.16,
+            "px": 19.2,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «إنترنت سريع، ومقبس كهربا»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h3 «خصم الطلاب»",
+            "ratio": 12.16,
+            "px": 19.2,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "p «خصم 15% بالبطاقة الجامعي»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «من قائمتنا»",
+            "ratio": 12.16,
+            "px": 28,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "bdi «V60»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span.price «18 ريالًا»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «لاتيه»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span.price «16 ريالًا»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «كورتادو»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span.price «14 ريالًا»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span «كوكيز الشوفان»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "span.price «9 ريالات»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "h2 «زورنا»",
+            "ratio": 12.16,
+            "px": 28,
+            "weight": "700",
+            "wcagLarge": true
+          },
+          {
+            "label": "dt «المكان»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "700",
+            "wcagLarge": false
+          },
+          {
+            "label": "dd «حي الملقا، الرياض»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "dt «ساعات العمل»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "700",
+            "wcagLarge": false
+          },
+          {
+            "label": "dd «يوميًا من 7 صباحًا إلى 1»",
+            "ratio": 12.16,
+            "px": 17,
+            "weight": "400",
+            "wcagLarge": false
+          },
+          {
+            "label": "p «بيانات تدريبية: مقهى خيا»",
+            "ratio": 12.16,
+            "px": 16,
+            "weight": "400",
+            "wcagLarge": false
+          }
+        ],
+        "facts": [
+          {
+            "label": "اسم المقهى",
+            "value": "مقهى سطر",
+            "present": true
+          },
+          {
+            "label": "الرسالة الرئيسية",
+            "value": "قهوة مختصة، ومكان هادئ تذاكر فيه",
+            "present": true
+          },
+          {
+            "label": "المكان",
+            "value": "حي الملقا، الرياض",
+            "present": true
+          },
+          {
+            "label": "ساعات العمل",
+            "value": "يوميًا من 7 صباحًا إلى 12 منتصف الليل",
+            "present": true
+          },
+          {
+            "label": "خصم الطلاب",
+            "value": "15%",
+            "present": true
+          },
+          {
+            "label": "الإنترنت",
+            "value": "إنترنت سريع",
+            "present": true
+          },
+          {
+            "label": "المقابس",
+            "value": "مقبس كهرباء",
+            "present": true
+          },
+          {
+            "label": "ركن المذاكرة",
+            "value": "ركن هادئ",
+            "present": true
+          }
+        ],
+        "menu": [
+          {
+            "item": "V60",
+            "brief_price": "18",
+            "page_price": "18",
+            "ok": true
+          },
+          {
+            "item": "لاتيه",
+            "brief_price": "16",
+            "page_price": "16",
+            "ok": true
+          },
+          {
+            "item": "كورتادو",
+            "brief_price": "14",
+            "page_price": "14",
+            "ok": true
+          },
+          {
+            "item": "كوكيز الشوفان",
+            "brief_price": "9",
+            "page_price": "9",
+            "ok": true
+          }
+        ],
+        "scripts": 0,
+        "inlineStyleBlocks": 0,
+        "stylesheetLinks": [
+          "styles.css"
+        ],
+        "placeholders": [],
+        "prices": [
+          "18",
+          "16",
+          "14",
+          "9"
+        ],
+        "phoneLike": false,
+        "socialHandle": false,
+        "axe": [],
+        "externalRequests": [],
+        "sourceHits": []
+      },
+      "checklist": [
+        {
+          "id": "C1",
+          "area": "RTL",
+          "source": "AGENTS.md",
+          "rule": "lang=\"ar\" و dir=\"rtl\"",
+          "result": "pass",
+          "evidence": "lang=ar dir=rtl"
+        },
+        {
+          "id": "C2",
+          "area": "الألوان",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "الخلفية #F7F1E8، والنص #3B2A20، والزر #2F6B57 بنص أبيض",
+          "result": "pass",
+          "evidence": "background rgb(247, 241, 232), text rgb(59, 42, 32), button rgb(47, 107, 87) / rgb(255, 255, 255)"
+        },
+        {
+          "id": "C3",
+          "area": "الخطوط",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "خطوط النظام فقط، بلا خطوط من الإنترنت، ووزنان فقط: 400 و700",
+          "result": "pass",
+          "evidence": "body: system-ui, -apple-system, \"Segoe UI\", Tahoma, sans-serif; @font-face: 0; non-system families: none; weights: 400, 700"
+        },
+        {
+          "id": "C4",
+          "area": "الأقسام",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "الواجهة باسم المقهى، ثم «ليش سطر؟» ثم «من قائمتنا» ثم «زورنا» ثم التذييل",
+          "result": "pass",
+          "evidence": "h1: مقهى سطر | h2: ليش سطر؟ / من قائمتنا / زورنا"
+        },
+        {
+          "id": "C5",
+          "area": "نص الزر",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "زر واحد نصه «اعرف موقعنا وساعات العمل» ينقل إلى قسم «زورنا»",
+          "result": "pass",
+          "evidence": "«اعرف موقعنا وساعات العمل» → #visit (زورنا)"
+        },
+        {
+          "id": "C6",
+          "area": "لا مكتبات خارجية",
+          "source": "AGENTS.md",
+          "rule": "لا مكتبات ولا خطوط ولا صور أو ملفات من خارج المجلد",
+          "result": "pass",
+          "evidence": "external requests: 0; external references in source: none; <script>: 0"
+        },
+        {
+          "id": "C7",
+          "area": "النص العربي يطابق الموجز",
+          "source": "PROJECT_BRIEF.md + AGENTS.md",
+          "rule": "المعلومات المؤكدة والأصناف بأسعارها، ولا معلومة غير موجودة في الموجز",
+          "result": "pass",
+          "evidence": "facts 8/8 (اسم المقهى، الرسالة الرئيسية، المكان، ساعات العمل، خصم الطلاب، الإنترنت، المقابس، ركن المذاكرة); menu 4/4 (V60: 18، لاتيه: 16، كورتادو: 14، كوكيز الشوفان: 9); prices not in brief: 0; placeholders: none; phone-like: false; social handle: false"
+        },
+        {
+          "id": "C8",
+          "area": "تسمية البيانات التدريبية",
+          "source": "PROJECT_BRIEF.md",
+          "rule": "التذييل: «بيانات تدريبية: مقهى خيالي»",
+          "result": "pass",
+          "evidence": "footer: بيانات تدريبية: مقهى خيالي"
+        },
+        {
+          "id": "C9",
+          "area": "الملفات",
+          "source": "AGENTS.md",
+          "rule": "الصفحة في ملفين: index.html وstyles.css",
+          "result": "pass",
+          "evidence": "created: index.html, styles.css; <style> blocks: 0"
+        },
+        {
+          "id": "C10",
+          "area": "قواعد القياس",
+          "source": "DESIGN_SYSTEM.md",
+          "rule": "الفقرات 16 بكسل على الأقل، والزر 44 بكسل على الأقل، وتباين النص 4.5:1 على الأقل، ولا تمرير أفقي عند 390",
+          "result": "pass",
+          "evidence": "min <p> 16px; button 48px; text below 4.5:1: none; not measurable (gradient): 0; axe: 0 violations; overflow at 390: 0px"
+        }
+      ]
+    }
+  }
+}

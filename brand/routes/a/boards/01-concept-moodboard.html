@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>01 الفكرة والمزاج</title>
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  .grid { display: grid; grid-template-columns: 520px 1fr; gap: 40px; height: 100%; }
+  .idea { display: grid; align-content: start; gap: 16px; }
+  .idea h2 { margin: 0; font-family: var(--font-display); font-weight: 650; font-size: 60px; line-height: 1.15; }
+  .idea .lead { margin: 0; font-size: 22px; line-height: 1.7; }
+  .essence { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.35; color: var(--clay-deep); border-inline-start: 4px solid var(--clay); padding-inline-start: 14px; }
+  .objects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .o { background: var(--sheet); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; box-shadow: var(--shadow-rest); }
+  .o b { display: block; font-size: 18px; }
+  .o span { font-size: 15px; color: var(--graphite); line-height: 1.5; }
+  .o .vis { height: 44px; display: grid; place-items: center; position: relative; }
+  .v-bench { width: 50px; height: 22px; background: var(--bench); box-shadow: inset 0 -6px 0 var(--bench-edge); border-radius: 4px; }
+  .v-tag { background: var(--tape); font-size: 13px; font-weight: 600; padding: 2px 8px; transform: rotate(-3deg); border-radius: 2px; }
+  .v-ruler { width: 50px; height: 14px; border-top: 6px solid var(--olive); background: repeating-linear-gradient(to left, var(--line) 0 1.5px, transparent 1.5px 10px); background-size: 100% 8px; background-repeat: no-repeat; }
+  .v-pin { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #D4744A 0 30%, var(--clay) 31% 100%); box-shadow: 0 3px 4px rgba(34,30,26,.35); }
+  .scene { margin: 4px 0 0; } .scene .shot { height: 190px; } .scene .cap { margin-top: 6px; }
+  .mood { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .mood span { font-size: 16px; padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .wall { position: relative; border-radius: 16px; background: var(--sheet); overflow: hidden;
+    background-image: radial-gradient(rgba(133,122,108,.22) 1.2px, transparent 1.5px); background-size: 18px 18px; }
+  .wall .pinned { position: absolute; padding: 8px 8px 10px; }
+  .wall .pinned img { aspect-ratio: auto; height: 100%; width: 100%; object-fit: cover; }
+  .wall .pinned .frame { height: calc(100% - 0px); }
+  .p { overflow: visible; }
+  .p1 { top: 30px; inset-inline-end: 34px; width: 400px; height: 300px; transform: rotate(-1.5deg); }
+  .p2 { top: 44px; inset-inline-end: 462px; width: 270px; height: 200px; transform: rotate(1.8deg); }
+  .p3 { top: 290px; inset-inline-end: 490px; width: 300px; height: 230px; transform: rotate(-1deg); }
+  .p4 { top: 360px; inset-inline-end: 60px; width: 230px; height: 230px; transform: rotate(1.2deg); }
+  .p5 { top: 372px; inset-inline-end: 306px; width: 170px; height: 220px; transform: rotate(-2deg); }
+  .p6 { top: 30px; inset-inline-end: 750px; width: 140px; height: 180px; transform: rotate(-1deg); }
+  .wall .bench { position: absolute; inset-inline: 0; bottom: 0; height: 150px; border-radius: 0; padding: 22px 34px 30px; display: flex; gap: 14px; align-items: flex-end; }
+  .chip { width: 82px; height: 92px; border-radius: 8px; box-shadow: var(--shadow-rest); display: grid; align-content: end; padding: 8px; font-family: var(--font-mono); font-size: 11px; direction: ltr; }
+  .typeobj { background: var(--sheet); border-radius: 8px; box-shadow: var(--shadow-rest); padding: 8px 16px; display: grid; }
+  .typeobj b { font-family: var(--font-display); font-size: 44px; line-height: 1.1; font-weight: 650; }
+  .typeobj span { font-size: 13px; color: var(--graphite); }
+  .credit { position: absolute; bottom: 8px; inset-inline-start: 16px; font-size: 12px; color: var(--graphite); }
+</style></head>
+<body>
+<div class="board">
+  <header class="board__head">
+    <div class="board__title"><span class="board__no">A · 01</span><h1>الفكرة والمزاج</h1></div>
+    <div class="board__route">الورشة المفتوحة <img src="../src/logo/sanaa-wordmark-ar-light.svg" alt="صَنعة"></div>
+  </header>
+  <main class="board__body">
+    <div class="grid">
+      <section class="idea">
+        <h2>الورشة المفتوحة</h2>
+        <p class="lead">تدخل ورشة، لا قاعة درس. فكرتك على الطاولة، والأدوات قريبة منك، وتأخذ الأداة التي يحتاجها الشغل.</p>
+        <p class="essence">القدرة أولًا: تصنع الشيء، ثم تفهمه، ثم تتقنه.</p>
+        <div class="objects">
+          <div class="o"><span class="vis"><i class="v-bench"></i></span><div><b>الطاولة</b><span>عليها تنزل نتيجتك</span></div></div>
+          <div class="o"><span class="vis"><i class="v-tag">جرّب</i></span><div><b>الشريط</b><span>اسم الخطوة الحالية</span></div></div>
+          <div class="o"><span class="vis"><i class="v-ruler"></i></span><div><b>المسطرة</b><span>تقيس تقدّمك</span></div></div>
+          <div class="o"><span class="vis"><i class="v-pin"></i></span><div><b>الدبوس</b><span>يثبّت ما أنجزته</span></div></div>
+        </div>
+        <figure class="scene"><div class="shot"><img src="../previews/home-1280.png" alt=""></div><figcaption class="cap">الصفحة الرئيسية: خمس محطات على طاولة واحدة.</figcaption></figure>
+        <div class="mood"><span>متقن</span><span>دافئ</span><span>صادق</span><span>ملموس</span><span>ثابت</span><span>كريم</span></div>
+      </section>
+      <section class="wall" aria-label="لوحة المزاج">
+        <figure class="pinned p p1"><span class="pin"></span><img class="ph" src="../photos/a-01-bench.jpg" alt=""></figure>
+        <figure class="pinned p p2"><span class="tape tape--corner"></span><img class="ph" src="../photos/a-04-video.jpg" alt=""></figure>
+        <figure class="pinned p p3"><span class="pin"></span><img class="ph" src="../photos/a-05-team.jpg" alt=""></figure>
+        <figure class="pinned p p4"><span class="tape tape--corner"></span><img class="ph" src="../photos/a-08-pack.jpg" alt=""></figure>
+        <figure class="pinned p p5"><span class="pin"></span><img class="ph" src="../photos/a-07-coffee.jpg" alt=""></figure>
+        <figure class="pinned p p6"><span class="pin"></span><img class="ph" src="../photos/a-10-tools.jpg" alt=""></figure>
+        <div class="bench">
+          <span class="chip" style="background:#A8481F;color:#FFFCF7">#A8481F</span>
+          <span class="chip" style="background:#4F5E27;color:#FFFCF7">#4F5E27</span>
+          <span class="chip" style="background:#2A5674;color:#FFFCF7">#2A5674</span>
+          <span class="chip" style="background:#221E1A;color:#F4EEE3">#221E1A</span>
+          <span class="chip" style="background:#F4EEE3;color:#221E1A">#F4EEE3</span>
+          <span class="typeobj"><b>صَنعة</b><span>Markazi Text · IBM Plex Sans Arabic</span></span>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="board__foot"><span>المتعلم صانع أمام طاولة. الصور لأيدٍ تصنع، بلا وجوه ولا شعارات · Unsplash، والمصورون في ASSETS.md</span><span class="mono">Route A · The Open Workshop · Sanʿa</span></footer>
+</div>
+</body>
+</html>

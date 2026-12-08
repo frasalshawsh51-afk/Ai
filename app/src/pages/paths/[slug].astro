@@ -1,0 +1,27 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry } from 'astro:content';
+import PathLessonList from '@/features/progress/PathLessonList';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+
+export const getStaticPaths = (async () => {
+  const paths = await getCollection('paths');
+  return paths.map((path) => ({ params: { slug: path.id }, props: { path } }));
+}) satisfies GetStaticPaths;
+
+const { path } = Astro.props;
+
+const lessons = [];
+for (const ref of path.data.lessons) {
+  const lesson = await getEntry(ref);
+  if (!lesson) throw new Error(`Path "${path.id}" lists a missing lesson: "${ref.id}".`);
+  if (!lesson.data.draft) lessons.push({ id: lesson.id, title: lesson.data.title, href: routes.lesson(lesson.id) });
+}
+---
+
+<BaseLayout title={path.data.title}>
+  <h1>{path.data.title}</h1>
+  {lessons.length > 0 ? <PathLessonList client:load lessons={lessons} /> : <p>{ui.path.empty}</p>}
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+title: 'مختبر: مقارنة طلبين'
+summary: صفحة داخلية لتجربة مقارنة الطلبات، ولا تظهر في المسارات.
+level: 1
+minutes: 3
+draft: false
+---
+
+import PromptCompare from '@/exercises/prompt-compare/PromptCompare';
+import { vagueVsSpecific, withAndWithoutRules } from '@/exercises/prompt-compare/examples';
+
+## طلبان للأداة نفسها، ونتيجتان مختلفتان
+
+الأداة نفسها والنموذج نفسه، وبين الطلبين خمس ثوانٍ. الفرق كله في الطلب.
+
+<PromptCompare client:visible {...vagueVsSpecific} />
+
+## مع ملفات القواعد وبدونها
+
+نفس الطلب، والفرق في ملفات المجلد. جهة حقيقية، وجهة محاكاة مُعدّة.
+
+<PromptCompare client:visible {...withAndWithoutRules} />

@@ -1,0 +1,51 @@
+---
+title: 'مختبر: قبل وبعد'
+summary: صفحة داخلية لتجربة المقارنة بين قبل وبعد، ولا تظهر في المسارات.
+level: 1
+minutes: 2
+draft: false
+---
+
+import BeforeAfter from '@/exercises/before-after/BeforeAfter';
+import PageSketch from '@/exercises/before-after/PageSketch';
+
+## أي زر يقول للزائر ماذا يحدث؟
+
+نفس الصفحة مرتين، والفرق في الزر فقط. حرّك الشريط، أو اضغط «قبل» و«بعد».
+
+رسم أصلي من المدرسة، و«معرض الأفكار» بيانات تدريبية.
+
+<BeforeAfter
+  client:visible
+  beforeText="الزر يقول «اضغط هنا»، ولا يذكر ماذا يحدث بعد الضغط."
+  afterText="الزر يقول «اعرف تفاصيل الزيارة»، فيعرف الزائر إلى أين يذهب."
+  beforeNote="زر لا يسمّي النتيجة"
+  afterNote="زر يسمّي النتيجة"
+>
+<div slot="before"><PageSketch title="معرض الأفكار" text="30 مشروعًا صغيرًا صنعها مبتدئون، في معرض ليوم واحد." button="اضغط هنا" /></div>
+<div slot="after"><PageSketch title="معرض الأفكار" text="30 مشروعًا صغيرًا صنعها مبتدئون، في معرض ليوم واحد." button="اعرف تفاصيل الزيارة" /></div>
+</BeforeAfter>
+
+## من رغبة إلى قاعدة تنفحص
+
+المحتوى مختلف بين الجهتين، فنعرض جهة واحدة في كل مرة.
+
+<BeforeAfter
+  client:visible
+  mode="toggle"
+  beforeText="قاعدة غامضة: «اهتم بالجوال». لا يُجاب عنها بنعم أو لا."
+  afterText="قاعدة تنفحص: نص الفقرات 16 بكسل على الأقل، وارتفاع الزر 44 بكسل على الأقل."
+>
+<div slot="before">
+
+**اهتم بالجوال**
+
+</div>
+<div slot="after">
+
+**نص الفقرات 16 بكسل على الأقل، وارتفاع الزر 44 بكسل على الأقل.**
+
+مثال من تجربة حقيقية.
+
+</div>
+</BeforeAfter>

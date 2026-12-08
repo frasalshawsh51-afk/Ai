@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+
+const paths = (await getCollection('paths')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title={ui.home.question}>
+  <h1>{ui.home.question}</h1>
+  <nav aria-label={ui.home.destinationsLabel}>
+    <ul class="destinations">
+      {
+        paths.map((path) => (
+          <li>
+            <a href={routes.path(path.id)}>{path.data.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</BaseLayout>
+
+<style>
+  .destinations {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--measure);
+    padding: 0;
+    list-style: none;
+  }
+
+  .destinations a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap-target-min);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing);
+  }
+
+  .destinations a:hover {
+    background-color: var(--color-surface);
+  }
+</style>

@@ -1,0 +1,87 @@
+/* Route C — component foundations. Two layers:
+   1) the crisp layer (UI the learner reads and acts on): straight edges, hairlines, real type;
+   2) the marker layer (the mentor's pen): sketches, highlights, arrows, ticks — only at the edges, never under body text. */
+
+html{background:var(--c-paper)}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font:var(--t-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:var(--c-sky);text-underline-offset:.25em}
+.icon{width:24px;height:24px;flex:none}
+[dir="rtl"] .mirror{transform:scaleX(-1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Type helpers ---------- */
+.display{font:var(--t-display);margin:0;letter-spacing:0}
+.h1{font:var(--t-h1);margin:0}
+.h2{font:var(--t-h2);margin:0}
+.h3{font:var(--t-h3);margin:0}
+.lead{font:var(--t-lead);margin:0}
+.body{font:var(--t-body);margin:0}
+.small{font:var(--t-small);color:var(--c-ink-2);margin:0}
+.hand{font:var(--t-hand)}
+
+/* Highlighter behind one word: the learner's idea. Drawn swipe, not a CSS box. */
+.hl{background:url("art/mark-highlight.svg") center 62%/100% 62% no-repeat;padding:0 .12em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* ---------- Buttons (crisp layer) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border-radius:var(--r-btn);
+  font:600 18px/1 var(--f-ui);text-decoration:none;cursor:pointer;border:var(--b-ink);transition:transform var(--d-tap) var(--e-out),box-shadow var(--d-tap) var(--e-out)}
+.btn-primary{background:var(--c-sun);color:var(--c-ink);box-shadow:var(--sh-press)}
+.btn-primary:active{transform:translateY(3px);box-shadow:none}
+.btn-secondary{background:var(--c-surface);color:var(--c-ink);border-color:var(--c-ink)}
+.btn-done{background:var(--c-green);color:#fff;border-color:var(--c-green)}
+.btn-block{display:flex;width:100%}
+.btn-ghost{background:transparent;border-color:transparent;min-height:44px;padding:0 10px;color:var(--c-ink)}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:12px;border:var(--b-hair);background:var(--c-surface);color:var(--c-ink)}
+
+/* ---------- Labels ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;font:var(--t-label);border-radius:var(--r-pill);padding:6px 12px;white-space:nowrap}
+.tag-sim{background:var(--c-surface);color:var(--c-ink);border:1.5px dashed var(--c-ink)}        /* «محاكاة جاهزة» */
+.tag-step{background:var(--c-sun-tint);color:var(--c-ink)}
+.tag-done{background:var(--c-green-tint);color:var(--c-green)}
+.tag-fix{background:var(--c-tomato-tint);color:var(--c-tomato)}
+.tag-tbc{background:var(--c-sky-tint);color:var(--c-sky)}                                   /* «[يُؤكَّد]» */
+
+/* ---------- Cards ---------- */
+.card{background:var(--c-surface);border:var(--b-hair);border-radius:var(--r-card);box-shadow:var(--sh-card)}
+.sketch-band{background:var(--c-paper-2)}
+
+/* ---------- Fields ---------- */
+.field{display:block;width:100%;min-height:120px;padding:16px 18px;border:1.5px solid var(--c-line-strong);border-radius:16px;background:var(--c-sun-tint);
+  color:var(--c-ink);font:var(--t-body);resize:none}
+.field:focus-visible{border-color:var(--c-ink)}
+
+/* ---------- Progress: a stroke being drawn (done = clean ink, now = highlighter, ahead = pencil) ---------- */
+.progress{display:flex;gap:6px;align-items:center}
+.progress i{flex:1;height:8px;border-radius:8px;background:repeating-linear-gradient(90deg,var(--c-line-strong) 0 6px,transparent 6px 11px);opacity:.75}
+.progress i.done{background:var(--c-ink);opacity:1}
+.progress i.now{background:var(--c-sun);opacity:1;outline:2px solid var(--c-ink);outline-offset:-2px}
+
+/* ---------- Mentor's notes (marker layer) ---------- */
+.note{font:var(--t-hand);color:var(--c-ink);display:inline-flex;align-items:center;gap:6px}
+.note.fix{color:var(--c-tomato)}
+.note.done{color:var(--c-green)}
+.note.guide{color:var(--c-sky)}
+
+/* ---------- Before/after (sketch → product) ---------- */
+.ba{position:relative;overflow:hidden;border-radius:var(--r-card)}
+.ba .sketch{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,52%));background:var(--c-paper-2)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--split,52%);width:0;border-left:2px solid var(--c-ink)}
+.ba .knob{position:absolute;top:50%;left:-23px;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--c-surface);border:var(--b-ink);display:grid;place-items:center;box-shadow:var(--sh-card)}
+
+/* ---------- Stage: the sketch on paper behind, the finished page in front ---------- */
+.stage{position:relative;height:var(--stage-h,430px);max-width:var(--stage-w,420px);margin:44px auto 0}
+.stage .paper{position:absolute;top:2%;right:0;width:58%;aspect-ratio:360/520;background:#FBF6EA;border-radius:10px;box-shadow:0 1px 0 rgba(28,28,28,.06),0 14px 30px -18px rgba(28,28,28,.35);transform:rotate(4deg)}
+.stage .paper img{width:100%;height:100%}
+.stage .device{position:absolute;bottom:4%;left:0;width:52%;z-index:2;aspect-ratio:300/500;container-type:inline-size;background:#fff;border:1.5px solid var(--c-ink);border-radius:7cqw;overflow:hidden;box-shadow:var(--sh-lift)}
+.device .nav{position:absolute;top:3%;left:7%;right:7%;height:7%;display:flex;align-items:center;justify-content:space-between;font:700 5.4cqw/1 var(--f-ui)}
+.device .nav .icon{width:7cqw;height:7cqw}
+.device .photo{position:absolute;top:12%;left:7%;right:7%;height:36%;border-radius:4cqw;background:url("../photos/unsplash-Lmz2D7ZLhJM-tim-umphreys.jpg") center 40%/cover}
+.device h3{position:absolute;top:52%;left:7%;right:7%;margin:0;font:800 9cqw/1.25 var(--f-display)}
+.device p{position:absolute;top:65%;left:7%;right:7%;margin:0;font:400 5.6cqw/1.6 var(--f-ui);color:var(--c-ink-2)}
+.device .btn-c{position:absolute;bottom:5%;right:7%;left:7%;text-align:center;padding:4.2cqw 0;background:var(--c-ink);color:var(--c-paper);border-radius:4cqw;font:600 5.4cqw/1 var(--f-ui)}
+.stage .arrow{position:absolute;top:3%;left:38%;width:18%;z-index:3;transform:rotate(-6deg)}
+.stage .n-idea{position:absolute;top:-9%;right:30%;z-index:3;transform:rotate(-6deg)}
+.stage .tag-sim{position:absolute;bottom:-3%;left:26%;z-index:3;transform:translateX(-50%) rotate(-3deg);background:var(--c-surface)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

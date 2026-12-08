@@ -1,0 +1,257 @@
+/*
+ * PromptCompare: structure and states only, tokens only.
+ * Hooks for the design system:
+ *   [data-exercise='prompt-compare'][data-ready][data-complete]
+ *   .side[data-side='first'|'second'], [data-part='output']
+ *   .mark[data-state='idle'|'correct'|'rethink'|'revealed'], .feedback[data-kind]
+ */
+
+.root {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-6);
+}
+
+.training {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.tag {
+  padding-inline: var(--space-2);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Stacked by default; side by side once the frame is wide enough. */
+.sides {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@container (min-width: 40rem) {
+  .sides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.side {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.sideTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.part {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.partLabel {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files code {
+  overflow-wrap: anywhere;
+}
+
+.codeRun {
+  unicode-bidi: isolate;
+}
+
+.request,
+.output {
+  min-width: 0;
+  padding: var(--space-3);
+  background-color: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.line {
+  display: block;
+  min-height: calc(1em * var(--line-height-body));
+}
+
+/* Narrow frames: long requests show their first lines until expanded. */
+.more {
+  display: none;
+  justify-self: start;
+  min-height: var(--tap-target-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  cursor: pointer;
+}
+
+@container (max-width: 39.99rem) {
+  .request[data-collapsible='true'][data-expanded='false'] .extraLine {
+    display: none;
+  }
+
+  .request[data-collapsible='true'][data-expanded='false']::after {
+    content: '…';
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.howMade summary {
+  min-height: var(--tap-target-min);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.howMade p {
+  margin-block: var(--space-2) 0;
+}
+
+.marks {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.legend {
+  padding-inline: var(--space-1);
+  font-weight: var(--font-weight-bold);
+}
+
+.markList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.checkbox {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  margin-block-start: 0.2em;
+  cursor: pointer;
+}
+
+.checkbox:disabled {
+  cursor: not-allowed;
+}
+
+.markText {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.feedback {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  margin: var(--space-1) 0 0;
+  margin-inline-start: calc(1.5rem + var(--space-3));
+  font-size: var(--font-size-sm);
+}
+
+.feedback[data-kind='rethink'],
+.feedback[data-kind='revealed'] {
+  color: var(--color-text-muted);
+}
+
+.icon {
+  font-weight: var(--font-weight-bold);
+}
+
+.revealedTag {
+  flex: none;
+  padding-inline: var(--space-2);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.count,
+.hint {
+  margin: 0;
+}
+
+.count {
+  font-weight: var(--font-weight-bold);
+}
+
+.hint {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+}
+
+/* Without JavaScript the marking task is replaced by the list of differences. */
+.noScript {
+  display: none;
+}
+
+@media (scripting: none) {
+  .noScript {
+    display: block;
+  }
+
+  .marks,
+  .summary {
+    display: none;
+  }
+}

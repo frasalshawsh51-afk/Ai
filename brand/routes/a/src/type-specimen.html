@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صَنعة — عيّنة الخطوط</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { padding: 32px var(--gutter) 64px; }
+  .row { border-top: 1px solid var(--rule); padding: 20px 0; display: grid; gap: 6px; }
+  .meta { font-family: var(--font-mono); font-size: 13px; color: var(--graphite); direction: ltr; text-align: right; }
+  .cmp { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 900px) { .cmp { grid-template-columns: 1fr 1fr; } }
+  .alt { font-family: var(--font-body); font-weight: 700; font-size: calc(var(--fs-display) * .78); line-height: 1.3; margin: 0; }
+  .measure { max-width: var(--measure); }
+</style>
+</head>
+<body>
+  <div class="row"><span class="meta">display · Markazi Text 650 · var(--fs-display)</span>
+    <h1 class="t-display">ماذا تريد أن تصنع اليوم؟</h1></div>
+  <div class="row cmp">
+    <div><span class="meta">A/B — display in IBM Plex Sans Arabic 700 (rejected for headings: colder)</span>
+      <p class="alt">ماذا تريد أن تصنع اليوم؟</p></div>
+    <div><span class="meta">h1 · Markazi Text 650</span><h2 class="t-h1">ابنِ موقعك بلغتك</h2></div>
+  </div>
+  <div class="row"><span class="meta">h2 · Markazi Text 600</span><h3 class="t-h2">من الفكرة إلى المشهد</h3></div>
+  <div class="row"><span class="meta">h3 · IBM Plex Sans Arabic 600</span><h4 class="t-h3">Claude Code · ماذا يفعل؟</h4></div>
+  <div class="row measure"><span class="meta">body · IBM Plex Sans Arabic 400 · var(--fs-body)/1.8</span>
+    <p class="t-body" style="margin:0">ابدأ بفكرتك. تعلّم وأنت تصنعها. اكتب في سطر واحد: ماذا يبيع مشروعك، ولمن؟ مثال: «مقهى صغير في الرياض يقدّم قهوة مختصة للطلاب». افتح ملف <code>README.md</code> واطلب من Claude Code أن يقرأه أولًا.</p></div>
+  <div class="row"><span class="meta">small · 16/1.7 · graphite</span><p class="t-small" style="margin:0">هل يحتاج حسابًا؟ [يُؤكَّد]</p></div>
+  <div class="row"><span class="meta">label · 16/500 — button · 18/600</span><p class="t-label" style="margin:0">الخطوة 4 من 7 · جرّب · محاكاة جاهزة</p></div>
+  <div class="row"><span class="meta">mono · IBM Plex Mono 15</span><p class="t-mono" style="margin:0">CLAUDE.md · README.md · PROJECT_BRIEF.md</p></div>
+  <div class="row"><span class="meta">latin guest · Markazi (lockup) vs IBM Plex Sans (UI)</span>
+    <p style="margin:0;font-family:'Markazi Text';font-size:40px;line-height:1.2;direction:ltr;text-align:right">Sanʿa — make it, then master it</p>
+    <p class="latin" style="margin:0;font-size:24px;text-align:right">Sanʿa — make it, then master it</p></div>
+</body>
+</html>

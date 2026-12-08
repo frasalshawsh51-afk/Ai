@@ -1,0 +1,146 @@
+/*
+ * LessonStepper: structure and states only. Tokens only; the design system
+ * restyles through these class hooks and data attributes:
+ *   [data-exercise='lesson-stepper'][data-ready]   root, ready after hydration
+ *   .trackItem[data-state='current'|'done'|'upcoming'|'static']
+ *   .step[data-step='result'|'idea'|'tool'|'try'|'improve'|'apply'|'deeper']
+ */
+
+.root {
+  container-type: inline-size;
+  margin-block: var(--space-6);
+}
+
+/* Thin progress line with the step labels. */
+.track {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 7), minmax(0, 1fr));
+  gap: var(--space-1);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.trackItem {
+  min-width: 0;
+  padding-block-start: var(--space-2);
+  border-block-start: calc(var(--border-width) * 4) solid var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-heading);
+  text-align: center;
+}
+
+.trackItem[data-state='done'] {
+  border-block-start-color: var(--color-border-strong);
+}
+
+.trackItem[data-state='current'] {
+  border-block-start-color: var(--color-text);
+  color: var(--color-text);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Narrow frames: the line stays, the labels move to screen readers only. */
+@container (max-width: 34rem) {
+  .trackLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .trackItem {
+    padding-block-start: 0;
+  }
+}
+
+.resume {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  margin-block-end: var(--space-4);
+}
+
+.resumeText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.stepHeading {
+  display: grid;
+  gap: var(--space-1);
+  margin-block: 0 var(--space-4);
+}
+
+.stepCount {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.stepName {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: baseline;
+  font-size: var(--font-size-xl);
+}
+
+.optional {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.step + .step {
+  margin-block-start: var(--space-8);
+}
+
+.step[hidden] {
+  display: none;
+}
+
+.stepBody > :last-child {
+  margin-block-end: 0;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block-start: var(--space-6);
+  padding-block-start: var(--space-4);
+  border-block-start: var(--border-width) solid var(--color-border-subtle);
+}
+
+.next,
+.last {
+  margin-inline-start: auto;
+}
+
+.last {
+  margin-block: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* JavaScript on but not hydrated yet: show the first step only, no jump later. */
+@media (scripting: enabled) {
+  .root:not([data-ready='true']) .step:not(:first-of-type) {
+    display: none;
+  }
+}
+
+/* No JavaScript: every step is visible in order; the buttons would do nothing. */
+@media (scripting: none) {
+  .nav,
+  .resume {
+    display: none;
+  }
+}

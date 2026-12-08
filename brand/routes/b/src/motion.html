@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحركة في «يصير»</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="results.css">
+<style>
+  main { max-width: 1100px; margin-inline: auto; padding: 24px var(--gutter) 48px; display: grid; gap: 28px; }
+  @media (min-width: 900px) { main { grid-template-columns: 1fr 1.1fr; align-items: start; gap: 48px; } }
+  .rules { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .rules li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; font-size: 17px; line-height: 1.6; }
+  .rules b { font-family: var(--font-mono); font-size: 14px; color: var(--slate); direction: ltr; }
+  .rm { margin-top: 16px; padding: 12px 14px; border-radius: var(--r-m); background: var(--mist); font-size: 16px; line-height: 1.7; }
+  .part { white-space: nowrap; }
+  .demo .sentence { min-height: 2em; }
+  .lanes { height: 28px; }
+  .cafe-hero { grid-template-columns: 96px 1fr; }
+  .cafe-art { width: 96px; height: 96px; }
+  .cafe-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cafe-hero h4 { font-size: 19px; }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--c-soft); background: #fff; padding: 3px 8px; border-radius: 6px;
+             opacity: 0; transform: translateY(6px); transition: opacity var(--t-result) var(--ease-out), transform var(--t-settle) var(--ease-out); }
+  .eyebrow.on { opacity: 1; transform: none; }
+  .eyebrow::before { opacity: 0; transition: opacity var(--t-result) var(--ease-out); }
+  .eyebrow.on::before { opacity: 1; }
+  /* the tint sweeps across the word from its start (right) to its end (left) */
+  mark.sweep { background: linear-gradient(var(--part-who), var(--part-who)) right / 0% 100% no-repeat; box-shadow: none;
+               transition: background-size var(--t-mark) var(--ease-out), box-shadow var(--t-mark) var(--ease-out); }
+  mark.sweep.on { background-size: 100% 100%; box-shadow: inset 0 -2px 0 var(--line-who); }
+  .replay { justify-self: start; }
+  @media (prefers-reduced-motion: reduce) {
+    .eyebrow { transition: opacity var(--t-result) linear; transform: none; }
+    mark.sweep { transition: none; }
+  }
+</style>
+</head>
+<body>
+<!--ICONS--><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Route B «يصير» icon set. 24×24 grid, 1.75 stroke, round caps and joins, currentColor, no fills.
+       Text lines inside icons are right-aligned (Arabic reads from the right).
+       Direction: «next» and «back» are drawn RTL-native (next points left). In LTR contexts mirror them with .dir-mirror. -->
+  <symbol id="i-images" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="15.5" cy="9" r="1.75"/><path d="M3 17l5.5-4.5 4.5 3.5 3-2.5 5 4"/></symbol>
+  <symbol id="i-website" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M17.5 12.5h-9M17.5 16h-5"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10.5 9.2L15 12l-4.5 2.8z"/></symbol>
+  <symbol id="i-agents" viewBox="0 0 24 24"><circle cx="14.5" cy="8.5" r="2.75"/><path d="M9.5 19c0-2.8 2.2-5 5-5s5 2.2 5 5"/><circle cx="7.5" cy="9.5" r="2.25"/><path d="M9.2 14.3A4.5 4.5 0 0 0 3 18.5"/></symbol>
+  <symbol id="i-content" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5M16 12h-7M16 16h-4.5"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><path d="M21 7a2 2 0 0 0-2-2h-4l-2 2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2z"/></symbol>
+  <symbol id="i-notsure" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.6a2.5 2.5 0 1 0-3.5 2.3c.6.3 1 .9 1 1.6v.6"/><path d="M12 17.2h.01" stroke-width="2.4"/></symbol>
+  <symbol id="i-try" viewBox="0 0 24 24"><path d="M8 5v14M6.5 5h3M6.5 19h3M20 9.5h-8M20 14.5h-5"/></symbol>
+  <symbol id="i-improve" viewBox="0 0 24 24"><path d="M20 8h-9M7 8H4M20 16h-3M13 16H4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M10 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M10 3v5H5"/></symbol>
+  <symbol id="i-preview" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.75"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><rect x="12" y="4" width="9" height="5" rx="1"/><path d="M16.5 9v5a2 2 0 0 1-2 2H10"/><rect x="3" y="12.5" width="7" height="7.5" rx="1.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg><!--/ICONS-->
+<main>
+  <section>
+    <h1 class="t-h1">الحركة تشرح ما تغيّر</h1>
+    <ol class="rules">
+      <li><b>1</b><span>المؤشر يومض: هنا تكتب.</span></li>
+      <li><b>2</b><span>الصبغة تمرّ على الكلمة من أولها إلى آخرها: فهمنا هذا الجزء.</span></li>
+      <li><b>3</b><span>الخط يُرسم من الكلمة إلى النتيجة: هذا ما صنعته الكلمة.</span></li>
+      <li><b>4</b><span>الجزء المتغيّر وحده يتحرك ويستقر. باقي الشاشة ثابت.</span></li>
+    </ol>
+    <p class="rm"><b>مع تقليل الحركة:</b> لا كتابة متتابعة، ولا رسم للخط، ولا وميض. الصبغة والخط يظهران مباشرة، والنتيجة تتبدّل بتلاشٍ قصير.</p>
+  </section>
+  <section class="demo">
+    <div class="connect-scope" data-route="v" id="scope">
+      <div class="sheet">
+        <div class="sheet-label"><span>سطرك</span><span class="tags" style="margin:0"><span class="tag what">ماذا</span><span class="tag missing who" id="tagwho"><b>لمن؟</b></span></span></div>
+        <p class="sentence" id="line">مقهى صغير في الرياض يقدّم <mark class="part what" data-link="k1" data-drop="28">قهوة مختصة</mark> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="lanes"></div>
+      <div class="stage">
+        <div class="stage-head"><span>صفحة المقهى</span><span class="sim">محاكاة جاهزة</span></div>
+        <div class="cafe">
+          <div class="cafe-nav"><b>مقهى</b><span><span>القائمة</span></span></div>
+          <div class="cafe-hero">
+            <div class="cafe-art region what" data-target="k1" aria-label="صورة كوب القهوة"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="62" r="54" fill="#E7D6BD"/><ellipse cx="58" cy="93" rx="42" ry="9" fill="#fff"/><path d="M85 58h4a9 9 0 0 1 0 18h-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 50h60l-6 31a10 10 0 0 1-10 8H44a10 10 0 0 1-10-8z" fill="#fff"/><ellipse cx="58" cy="50" rx="30" ry="7" fill="#8A4B2A"/><path d="M58 45c-7 2-9 6-2 8.5 6-1.2 9-5.2 2-8.5z" fill="#F3EBDD"/></svg></div>
+            <div class="cafe-copy"><span class="eyebrow region who" id="eyebrow" data-target="k2" data-anchor="right">مكان هادئ للمذاكرة</span><h4>قهوة مختصة في الرياض</h4><span class="cafe-btn">اطلب الآن</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn quiet replay" id="replay" style="margin-top:16px">أعد العرض</button>
+  </section>
+</main>
+<script src="connect.js"></script>
+<script>
+(function () {
+  const word = 'للطلاب';
+  const typed = document.getElementById('typed'), eyebrow = document.getElementById('eyebrow');
+  const scope = document.getElementById('scope'), tag = document.getElementById('tagwho');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function run() {
+    scope.classList.remove('animate'); eyebrow.classList.remove('on'); tag.className = 'tag missing who'; tag.innerHTML = '<b>لمن؟</b>';
+    typed.innerHTML = '';
+    if (reduce) {               // end state at once; the result cross-fades (120 ms, tokens.css)
+      typed.innerHTML = `<mark class="part who" data-link="k2" data-drop="14">${word}</mark>`;
+      tag.className = 'tag who'; tag.textContent = 'لمن'; window.yseerConnect(); eyebrow.classList.add('on'); return;
+    }
+    window.yseerConnect();
+    for (let i = 1; i <= word.length; i++) { typed.textContent = word.slice(0, i); await wait(90); }   // 1 typing
+    await wait(250);
+    typed.innerHTML = `<mark class="part who sweep" data-link="k2" data-drop="14">${word}</mark>`;      // 2 mark
+    requestAnimationFrame(() => typed.firstChild.classList.add('on'));
+    tag.className = 'tag who'; tag.textContent = 'لمن';
+    await wait(260);
+    scope.classList.add('animate'); window.yseerConnect();                                           // 3 connect
+    await wait(200 + 380 + 320);
+    eyebrow.classList.add('on');                                                                     // 4 the result changes
+  }
+  document.getElementById('replay').addEventListener('click', run);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(run, 50));
+})();
+</script>
+</body>
+</html>
