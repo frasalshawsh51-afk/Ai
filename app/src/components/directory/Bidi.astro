@@ -1,0 +1,12 @@
+---
+/** Arabic text with its Latin runs isolated (CONTENT_GUIDELINES.md §9). */
+import { bidiParts } from './format';
+
+interface Props {
+  text: string;
+}
+
+const parts = bidiParts(Astro.props.text);
+---
+
+{parts.map((part) => (part.ltr ? <bdi dir="ltr">{part.text}</bdi> : part.text))}

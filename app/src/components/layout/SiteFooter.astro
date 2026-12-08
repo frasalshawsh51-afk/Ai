@@ -1,0 +1,96 @@
+---
+/*
+ * Site footer: name, the local-data promise, the founder, and links to pages that exist.
+ * Zero JavaScript. DESIGN_SYSTEM.md §5.15.
+ */
+import { ui } from '@/i18n/ar';
+import { routes } from '@/lib/urls';
+import { brand } from './brand';
+
+const links = [
+  { href: routes.tools(), label: ui.nav.tools },
+  { href: routes.studio(), label: ui.nav.studio },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__name">
+      <span class="wordmark"><span class="wordmark__strong">{brand.wordmarkStrong}</span> {brand.wordmarkLight}</span>
+      <span class="site-footer__latin" lang="en" dir="ltr">{brand.nameLatin}</span>
+    </p>
+    <p>{brand.footer.privacy}</p>
+    <p>{brand.footer.founder}</p>
+    <nav aria-label={brand.footer.label}>
+      <ul class="site-footer__links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: var(--space-16);
+    padding-block: var(--space-8) var(--space-12);
+    border-block-start: var(--border-width) solid var(--color-hairline);
+    color: var(--color-text-muted);
+    font-size: var(--text-label);
+    line-height: var(--leading-label);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .site-footer__name {
+    display: grid;
+    gap: var(--space-1);
+    margin-block-end: var(--space-2) !important;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-wordmark);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    color: var(--color-text-muted);
+  }
+
+  .wordmark__strong {
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+  }
+
+  .site-footer__latin {
+    justify-self: start;
+    font-family: var(--font-ui);
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target-floor);
+    color: var(--color-text);
+  }
+</style>

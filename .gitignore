@@ -11,3 +11,10 @@ tmp/
 # local-only environments
 .venv/
 __pycache__/
+
+# Licensed fonts: never in the public repo (Thmanyah Font License forbids redistribution/hosting)
+brand/assets/fonts/thmanyah/*.woff2
+brand/assets/fonts/thmanyah/LICENSE.txt
+app/src/assets/fonts/thmanyah/*.woff2
+app/src/assets/fonts/thmanyah/LICENSE.txt
+app/public/fonts/thmanyah/

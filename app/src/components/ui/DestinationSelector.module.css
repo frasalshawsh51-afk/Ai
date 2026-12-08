@@ -1,0 +1,203 @@
+/* Destination selector (homepage) — DESIGN_SYSTEM.md §5.2 */
+.root {
+  display: grid;
+  grid-template-areas: 'choose' 'go' 'example';
+  gap: var(--space-4);
+}
+
+.choose {
+  grid-area: choose;
+  min-width: 0;
+}
+
+.go {
+  grid-area: go;
+}
+
+.examples {
+  grid-area: example;
+  min-width: 0;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4.25rem;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--color-raised);
+  box-shadow: var(--elevation-1);
+  cursor: pointer;
+  transition:
+    box-shadow var(--motion-duration-fast) var(--motion-easing),
+    border-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.tile:hover {
+  border-color: var(--color-progress-todo);
+  box-shadow: var(--elevation-2);
+}
+
+.input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tile:has(.input:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.tile:has(.input:checked) {
+  border: var(--border-width-selected) solid var(--color-selected);
+  padding-block: calc(var(--space-2) - var(--border-width));
+  padding-inline: calc(var(--space-2) - var(--border-width)) calc(var(--space-3) - var(--border-width));
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-quiet);
+  color: var(--color-text);
+}
+
+.thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.title {
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline-start: -9px;
+  display: none;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background-color: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.tile:has(.input:checked) .badge {
+  display: grid;
+}
+
+.notSure {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 1.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  margin-block-start: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border: var(--border-width) dashed var(--color-progress-todo);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.notSure:hover {
+  border-style: solid;
+  background-color: var(--color-raised);
+}
+
+.notSureSub {
+  display: none;
+  color: var(--color-text-muted);
+  font-weight: var(--weight-regular);
+}
+
+.chevron {
+  color: var(--color-text-muted);
+}
+
+/* Only the chosen destination's button and example are shown (CSS only, no JavaScript). */
+.goButton,
+.example {
+  display: none !important;
+}
+
+.root:has(.tile:nth-child(1) .input:checked) .goButton:nth-child(1),
+.root:has(.tile:nth-child(2) .input:checked) .goButton:nth-child(2),
+.root:has(.tile:nth-child(3) .input:checked) .goButton:nth-child(3),
+.root:has(.tile:nth-child(4) .input:checked) .goButton:nth-child(4),
+.root:has(.tile:nth-child(5) .input:checked) .goButton:nth-child(5),
+.root:has(.tile:nth-child(6) .input:checked) .goButton:nth-child(6),
+.root:has(.tile:nth-child(7) .input:checked) .goButton:nth-child(7),
+.root:has(.tile:nth-child(8) .input:checked) .goButton:nth-child(8) {
+  display: inline-flex !important;
+}
+
+.root:has(.tile:nth-child(1) .input:checked) .example:nth-child(1),
+.root:has(.tile:nth-child(2) .input:checked) .example:nth-child(2),
+.root:has(.tile:nth-child(3) .input:checked) .example:nth-child(3),
+.root:has(.tile:nth-child(4) .input:checked) .example:nth-child(4),
+.root:has(.tile:nth-child(5) .input:checked) .example:nth-child(5),
+.root:has(.tile:nth-child(6) .input:checked) .example:nth-child(6),
+.root:has(.tile:nth-child(7) .input:checked) .example:nth-child(7),
+.root:has(.tile:nth-child(8) .input:checked) .example:nth-child(8) {
+  display: block !important;
+}
+
+@media (min-width: 900px) {
+  .root {
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'choose example' 'go example';
+    column-gap: var(--space-16);
+    row-gap: var(--space-6);
+    align-items: start;
+  }
+
+  .goButton {
+    inline-size: auto;
+    min-inline-size: 17rem;
+  }
+
+  .notSure {
+    min-height: 4rem;
+  }
+
+  .notSureSub {
+    display: block;
+  }
+}

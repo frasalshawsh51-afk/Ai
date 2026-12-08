@@ -1,6 +1,12 @@
 ---
-import { site, ui } from '@/i18n/ar';
+/*
+ * Site header: the text wordmark (until brand/selected/logo/creativia-*.svg lands) and the main links.
+ * Zero JavaScript. Phones: wordmark row, then a row of links (both rows stay within the first screen budget).
+ * Desktop (≥ 900 px): one row. DESIGN_SYSTEM.md §5.15.
+ */
+import { ui } from '@/i18n/ar';
 import { routes } from '@/lib/urls';
+import { brand } from './brand';
 
 const current = Astro.url.pathname;
 const links = [
@@ -11,10 +17,10 @@ const links = [
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__name" href={routes.home()} aria-current={current === routes.home() ? 'page' : undefined}>
-      {site.name}
+    <a class="site-header__brand" href={routes.home()} aria-current={current === routes.home() ? 'page' : undefined}>
+      <span class="wordmark"><span class="wordmark__strong">{brand.wordmarkStrong}</span> {brand.wordmarkLight}</span>
     </a>
-    <nav aria-label={ui.nav.label}>
+    <nav class="site-header__nav" aria-label={ui.nav.label}>
       <ul class="site-header__links">
         {
           links.map((link) => (
@@ -32,8 +38,8 @@ const links = [
 
 <style>
   .site-header {
-    border-block-end: var(--border-width) solid var(--color-border-subtle);
-    margin-block-end: var(--space-8);
+    border-block-end: var(--border-width) solid var(--color-hairline);
+    margin-block-end: var(--space-6);
   }
 
   .site-header__inner {
@@ -41,31 +47,79 @@ const links = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2) var(--space-6);
-    padding-block: var(--space-3);
+    column-gap: var(--space-6);
   }
 
-  .site-header__name {
-    font-weight: var(--font-weight-bold);
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--header-height);
+    color: var(--color-text);
     text-decoration: none;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-wordmark);
+    font-weight: var(--weight-regular);
+    line-height: 1.1;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .wordmark__strong {
+    font-weight: var(--weight-bold);
+    color: var(--color-text);
+  }
+
+  .site-header__nav {
+    flex: 1 0 100%;
   }
 
   .site-header__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-2) var(--space-4);
+    gap: 0 var(--space-2);
     margin: 0;
+    margin-inline-start: calc(-1 * var(--space-3));
     padding: 0;
     list-style: none;
   }
 
-  .site-header a {
+  .site-header__links a {
     display: inline-flex;
     align-items: center;
-    min-height: var(--tap-target-min);
+    min-height: var(--tap-target-floor);
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: var(--text-label);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    transition: background-color var(--motion-duration-fast) var(--motion-easing);
   }
 
-  .site-header a[aria-current='page'] {
-    font-weight: var(--font-weight-bold);
+  .site-header__links a:hover {
+    background-color: var(--color-quiet);
+  }
+
+  .site-header__links a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.5em;
+  }
+
+  @media (min-width: 900px) {
+    .site-header {
+      margin-block-end: var(--space-10);
+    }
+
+    .site-header__nav {
+      flex: 0 1 auto;
+    }
+
+    .site-header__links {
+      margin-inline-start: 0;
+    }
   }
 </style>

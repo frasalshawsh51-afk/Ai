@@ -1,0 +1,32 @@
+/* Chip — DESIGN_SYSTEM.md §5.3 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-raised);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-tight);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.chip:hover {
+  background-color: var(--color-quiet);
+}
+
+.chip[aria-pressed='true'] {
+  border: var(--border-width-selected) solid var(--color-selected);
+  padding-inline: calc(var(--space-4) - var(--border-width));
+  font-weight: var(--weight-semibold);
+}
+
+.check {
+  flex: none;
+}

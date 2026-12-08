@@ -1,0 +1,33 @@
+---
+/** «المصدر: …» under a fact. Every shown fact has at least one source. */
+import type { SourceRef } from './tool-model';
+import { toolPageCopy as t } from './copy';
+
+interface Props {
+  sources: SourceRef[];
+}
+
+const { sources } = Astro.props;
+---
+
+{
+  sources.length > 0 && (
+    <p class="pf-source">
+      {t.source}:{' '}
+      {sources.map((source, index) => (
+        <>
+          {index > 0 && '، '}
+          {source.url ? (
+            <a href={source.url} rel="noopener noreferrer">
+              <bdi>{source.label}</bdi>
+            </a>
+          ) : (
+            <bdi lang="en" dir="ltr">
+              {source.label}
+            </bdi>
+          )}
+        </>
+      ))}
+    </p>
+  )
+}

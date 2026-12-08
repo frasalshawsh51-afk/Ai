@@ -71,7 +71,8 @@
       const lane = parseFloat(getComputedStyle(linked).getPropertyValue('--connector-lane')) || 56;
       const laneX = (rtl ? s.left + lane / 2 : s.right - lane / 2) - box.left;
       const reaches = rtl ? t.left - s.left <= lane : s.right - t.right <= lane;
-      const yLane = y1 + drop;
+      // run across in the free gap just above the stage, not through the text under the word
+      const yLane = Math.max(y1 + 8, s.top - box.top - 12 - laneIndex * 10);
       if (reaches) {
         // the region already reaches the lane: down → across → down onto its end corner
         const x2 = (rtl ? t.left + 16 : t.right - 16) - box.left;

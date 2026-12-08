@@ -145,7 +145,7 @@ test('real results carry their label; simulations never carry a model name', asy
       })),
     );
     for (const label of labels) {
-      if (label.kind === 'real') expect(label.text, id).toMatch(/نتيجة حقيقية[\s\S]*claude-sonnet-5-5[\s\S]*2026/);
+      if (label.kind === 'real') expect(label.text, id).toMatch(/(نتيجة حقيقية|جرّبناه)[\s\S]*claude-sonnet-5-5[\s\S]*2026/);
       if (label.kind === 'simulation') expect(label.text, id).not.toMatch(/claude-|gpt-/i);
     }
   }

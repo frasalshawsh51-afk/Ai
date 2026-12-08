@@ -1,0 +1,273 @@
+---
+/*
+ * Homepage hero: the central question, the destination selector (first phone screen), the start button,
+ * and the brand signature: the learner's sentence, whose tinted part is linked by a drawn line to the part
+ * of a result it made. The selected destination changes the example with CSS alone (:has), so it works
+ * without JavaScript; ./home.ts adds the motion (mark sweep, line drawing, result settle) and the chooser.
+ * Copy: learning/HOMEPAGE_IA.md §3. Labels: CONTENT_GUIDELINES.md §6.
+ */
+import Icon from './Icon.astro';
+import { destinations, DEFAULT_DESTINATION, notSure } from './destinations';
+import { routes } from '@/lib/urls';
+
+interface Props {
+  /** Lesson ids that exist in the build (for the resume strip). */
+  lessons: Record<string, { title: string; href: string }>;
+}
+
+const { lessons } = Astro.props;
+const media = (file: string) => `${import.meta.env.BASE_URL.replace(/\/+$/, '')}/media/home/${file}`;
+---
+
+<section class="hero" aria-labelledby="home-question" data-hero>
+  <div class="hero__choose">
+    <h1 id="home-question" class="hero__q">ماذا تريد أن تصنع اليوم؟</h1>
+    <p class="hero__sub">ابدأ بفكرتك. تعلّم وأنت تصنعها.</p>
+
+    <div class="resume" data-resume data-lessons={JSON.stringify(lessons)} hidden>
+      <p class="resume__text"><span class="resume__kicker">كمّل من حيث وقفت:</span> <span data-resume-title></span><span data-resume-step></span></p>
+      <a class="c-btn resume__go" href="#" data-resume-link>كمّل<Icon name="next" /></a>
+    </div>
+
+    <fieldset class="dest" id="destinations">
+      <legend class="visually-hidden">اختر ما تريد صنعه، ويتغيّر المثال</legend>
+      <div class="dest__grid">
+        {
+          destinations.map((d) => (
+            <label class="dest__tile" for={`d-${d.id}`}>
+              <input class="dest__input" type="radio" name="dest" id={`d-${d.id}`} value={d.id} checked={d.id === DEFAULT_DESTINATION} />
+              <span class="dest__thumb" style={`view-transition-name: dest-${d.slug}`}>
+                {d.thumb ? <img src={media(d.thumb.split('/').pop() ?? '')} alt="" width="56" height="56" decoding="async" /> : <Icon name={d.icon} />}
+              </span>
+              <span class="dest__title">{d.title}</span>
+              <span class="dest__check" aria-hidden="true">
+                <Icon name="check" size={15} />
+              </span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <a class="notsure" href={routes.path(notSure.slug)} data-chooser-open aria-haspopup="dialog">
+      <Icon name="notsure" />
+      <span class="notsure__text">
+        <span class="notsure__title">{notSure.title}</span>
+        <span class="notsure__sub" data-notsure-sub>{notSure.promise}</span>
+      </span>
+      <Icon name="chevron" size={20} class="notsure__chev" />
+    </a>
+  </div>
+
+  <div class="hero__go">
+    {
+      destinations.map((d) => (
+        <div class="go" data-dest={d.id}>
+          <p class="go__promise">
+            <span class="go__promise-text">{d.promise}</span>
+            <span class="go__meta">{d.meta} (تقدير)</span>
+          </p>
+          <a class="c-btn c-btn--block go__btn" href={routes.path(d.slug)} data-go={d.id}>
+            {d.cta}
+            <Icon name="next" />
+          </a>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="hero__example" aria-live="polite">
+    <!-- Websites: genuine Claude Code run (runs/context-demo, «with project files»). -->
+    <section class="ex" data-dest="websites" data-connect data-animate aria-label="مثال: صفحة مقهى">
+      <div class="c-sheet">
+        <p class="c-sheet__label">
+          <span>الطلب كما كُتب</span>
+          <span class="c-filechip"><Icon name="file" />مع ملفات المشروع</span>
+        </p>
+        <p class="c-sentence">
+          سوّ لي <mark class="c-part" data-part="what" data-link="web-what" data-active>صفحة تعريفية</mark>
+          <span class="c-tail">لمقهاي<span class="c-caret" aria-hidden="true"></span></span>
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source">
+            <span class="c-source__kind">نتيجة حقيقية</span> — <bdi dir="ltr">Claude Code 2.1.337</bdi>، <bdi dir="ltr">claude-sonnet-5-5</bdi>، 8
+            ديسمبر 2026
+          </p>
+        </div>
+        <figure class="c-shot ex__shot ex__shot--web">
+          <picture>
+            <source media="(min-width: 900px)" srcset={media('cafe-with-1280.webp')} width="1200" height="844" />
+            <img
+              src={media('cafe-with-hero-390.webp')}
+              width="780"
+              height="600"
+              alt="صفحة «مقهى سطر» كما بناها Claude Code: العنوان، وتحته «قهوة مختصة، ومكان هادئ تذاكر فيه»، وزر «اعرف موقعنا وساعات العمل»."
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <span class="c-region ex__region" data-part="what" data-target="web-what" data-anchor="end"></span>
+        </figure>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «صفحة تعريفية» صنعت واجهة صفحة «مقهى سطر» بعنوانها وسطرها التعريفي وزرّها.</p>
+    </section>
+
+    <!-- Images: a prepared pairing around a poster the school drew in SVG code. -->
+    <section class="ex" data-dest="images" data-connect data-animate aria-label="مثال: إعلان">
+      <div class="c-sheet">
+        <p class="c-sheet__label"><span>مثال</span></p>
+        <p class="c-sentence">
+          <mark class="c-part" data-part="what" data-link="img-what" data-phone-quiet>إعلان</mark> لمعرض الأفكار
+          <span class="c-tail"
+            ><mark class="c-part" data-part="style" data-link="img-style" data-active>بألوان ليلية هادئة</mark><span class="c-caret" aria-hidden="true"
+            ></span></span
+          >
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source c-source--sim">محاكاة مُعدّة</p>
+          <span>الصورة: رسم بالكود من المدرسة</span>
+        </div>
+        <figure class="c-shot ex__shot ex__shot--poster">
+          <img
+            src={media('ideas-poster.webp')}
+            width="720"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            alt="إعلان «معرض الأفكار» بخلفية نيلية ليلية، وعنوان أبيض وأخضر فاتح."
+          />
+          <span class="c-region ex__region ex__region--all" data-part="style" data-target="img-style" data-anchor="end"></span>
+          <span class="c-region ex__region ex__region--title" data-part="what" data-target-desktop="img-what" data-anchor="start"></span>
+        </figure>
+        <p class="c-origin">الجملة مثال لطلب يصف هذا الإعلان، والإعلان رسمناه بالكود.</p>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «بألوان ليلية هادئة» صنعت خلفية الإعلان النيلية، وكلمة «إعلان» صنعت العنوان الكبير.</p>
+    </section>
+
+    <!-- Video: a prepared pairing around a frame of the school's code-drawn video. -->
+    <section class="ex" data-dest="video" data-connect data-animate aria-label="مثال: مشهد">
+      <div class="c-sheet">
+        <p class="c-sheet__label"><span>مثال</span></p>
+        <p class="c-sentence">
+          مشهد افتتاحي: <mark class="c-part" data-part="what" data-link="vid-what" data-active>الرقم 30 بخط كبير</mark>
+          <span class="c-tail">وسط الإطار<span class="c-caret" aria-hidden="true"></span></span>
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source c-source--sim">محاكاة مُعدّة</p>
+          <span>الإطار: من فيديو رسمناه بالكود</span>
+        </div>
+        <figure class="c-shot ex__shot ex__shot--video">
+          <img
+            src={media('ideas-video-frame.webp')}
+            width="720"
+            height="1280"
+            loading="lazy"
+            decoding="async"
+            alt="إطار من فيديو «معرض الأفكار»: بطاقة في الوسط فيها «30 مشروعًا صغيرًا صنعها مبتدئون»."
+          />
+          <span class="c-region ex__region ex__region--card" data-part="what" data-target="vid-what" data-anchor="end"></span>
+        </figure>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «الرقم 30 بخط كبير» صنعت البطاقة في وسط الإطار.</p>
+    </section>
+
+    <!-- Content: a genuine run (previous course, demo-runs/l04-change). -->
+    <section class="ex" data-dest="content" data-connect data-animate aria-label="مثال: نص لأعلى صفحة">
+      <div class="c-sheet">
+        <p class="c-sheet__label"><span>من الطلب كما كُتب</span></p>
+        <p class="c-sentence">
+          غيّر العنوان فقط ليصبح <span class="c-tail"
+            ><mark class="c-part" data-part="style" data-link="txt-style" data-active>سؤالًا يخاطب الزائر</mark><span class="c-caret" aria-hidden="true"
+            ></span></span
+          >
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source">
+            <span class="c-source__kind">نتيجة حقيقية</span> — <bdi dir="ltr">Claude Code</bdi>، <bdi dir="ltr">claude-sonnet-5-5</bdi>، 8 ديسمبر 2026
+          </p>
+        </div>
+        <div class="ex__text">
+          <p class="ex__text-title"><span class="c-region ex__region ex__region--line" data-part="style" data-target="txt-style" data-anchor="end"></span>العنوان: هل تبحث عن فكرة لمشروعك القادم؟</p>
+          <p>الوصف: اكتشف 30 مشروعًا صغيرًا صنعها مبتدئون، في معرض ليوم واحد… <span class="ex__cut">(مقتطف)</span></p>
+        </div>
+        <p class="c-origin">تشغيل Claude Code في وضع الطباعة، بلا أدوات، بديلًا عن محادثة Claude. بيانات تدريبية.</p>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «سؤالًا يخاطب الزائر» غيّرت العنوان وحده، وبقي الوصف كما هو.</p>
+    </section>
+
+    <!-- Agents: a rules file from the school's template (not an AI output). -->
+    <section class="ex" data-dest="agents" data-connect data-animate aria-label="مثال: ملف قواعد لوكيل">
+      <div class="c-sheet">
+        <p class="c-sheet__label"><span>مثال</span></p>
+        <p class="c-sentence">
+          اكتب لوكيلك <span class="c-tail"
+            ><mark class="c-part" data-part="what" data-link="ag-what" data-active>أين يعمل وماذا لا يغيّر</mark><span class="c-caret" aria-hidden="true"
+            ></span></span
+          >
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source c-source--template">من قالب داخل المدرسة</p>
+          <bdi dir="ltr" class="ex__file">AGENTS.md</bdi>
+        </div>
+        <div class="ex__file-body">
+          <span class="c-region ex__region ex__region--file" data-part="what" data-target="ag-what" data-anchor="end"></span>
+          <p class="ex__file-h"># تعليمات المشروع لوكيل البرمجة</p>
+          <ul>
+            <li>اعمل داخل هذا المجلد فقط، ولا تعدّل أي ملف خارجه.</li>
+            <li>اقرأ <bdi dir="ltr">brief.md</bdi> قبل أي تعديل. لا تضف معلومة غير موجودة فيه.</li>
+          </ul>
+        </div>
+        <p class="c-origin">تجميع من قالب المدرسة، بدون ذكاء اصطناعي.</p>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «أين يعمل وماذا لا يغيّر» صارت أول قاعدتين في ملف التعليمات.</p>
+    </section>
+
+    <!-- Complete project: page, poster and rules of one training project. -->
+    <section class="ex" data-dest="project" data-connect data-animate aria-label="مثال: مشروع واحد">
+      <div class="c-sheet">
+        <p class="c-sheet__label"><span>مثال</span></p>
+        <p class="c-sentence">
+          مشروع واحد: <span class="c-tail"
+            ><mark class="c-part" data-part="what" data-link="pr-what" data-active>صفحة وإعلان وملف قواعد</mark><span class="c-caret" aria-hidden="true"
+            ></span></span
+          >
+        </p>
+      </div>
+      <div class="c-stage ex__stage" data-surface="stage" data-stage-linked>
+        <div class="c-stage__head">
+          <p class="c-source c-source--sim">بيانات تدريبية: معرض الأفكار</p>
+        </div>
+        <div class="ex__strip">
+          <span class="c-region ex__region ex__region--strip" data-part="what" data-target="pr-what" data-anchor="end"></span>
+          <figure>
+            <img src={media('exhibition-v2-390.webp')} width="480" height="800" loading="lazy" decoding="async" alt="صفحة «معرض الأفكار» على الجوال، بناها Claude Code." />
+          </figure>
+          <figure>
+            <img src={media('ideas-poster.webp')} width="720" height="1280" loading="lazy" decoding="async" alt="إعلان «معرض الأفكار»، رسم بالكود من المدرسة." />
+          </figure>
+          <figure class="ex__strip-file">
+            <Icon name="file" />
+            <bdi dir="ltr">AGENTS.md</bdi>
+          </figure>
+        </div>
+        <p class="c-origin">الصفحة: نتيجة حقيقية من Claude Code. الإعلان: رسم بالكود من المدرسة.</p>
+      </div>
+      <p class="connect-desc visually-hidden">عبارة «صفحة وإعلان وملف قواعد» صارت ثلاثة أجزاء لمشروع واحد.</p>
+    </section>
+  </div>
+
+  <a class="hero__cue" href="#how">
+    <span>كيف تتعلم هنا؟</span>
+    <Icon name="down" size={20} />
+  </a>
+</section>

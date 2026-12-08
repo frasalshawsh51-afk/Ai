@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرّب: اكتب سطرك | كريتيفيا أكاديمي</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../src/components.css">
+<style>
+  /* Lesson step «جرّب». One step per phone screen; on desktop the step sits beside its preview.
+     States (for the renders): try (default), weak, success — set by #weak / #success. */
+  .lesson { max-width: 70rem; margin-inline: auto; }
+  .lesson-top { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--layout-gutter) 0; }
+  .lesson-top .progress { flex: 1; }
+  .back { display: inline-grid; place-items: center; width: var(--tap-target-min); height: var(--tap-target-min); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--color-text); cursor: pointer; }
+  .back:hover { background: var(--color-quiet); }
+  .lesson-body { display: grid; gap: var(--space-5); padding: var(--space-4) var(--layout-gutter) var(--space-6); }
+  .step-label { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-label); font-weight: var(--weight-semibold); color: var(--color-accent); }
+  .step-label .icon { width: 20px; height: 20px; }
+  .lesson-intro { display: grid; gap: var(--space-2); }
+  .field-box { background: var(--color-raised); border: var(--border-width-field) solid var(--color-field-border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4) var(--space-3); }
+  .field-box .sentence { min-height: 1.85em; }
+  .field-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); margin-block-end: var(--space-2); }
+  .field-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-block-start: var(--space-2); padding-block-start: var(--space-2); border-block-start: var(--border-width) solid var(--color-hairline); font-size: var(--text-label); color: var(--color-text-muted); }
+  .field-foot a { display: inline-flex; align-items: center; min-height: var(--tap-target-floor); }
+  .tail { white-space: nowrap; }
+  /* The template preview: what our code assembles from the learner's line (no AI involved). */
+  .preview { position: relative; background: var(--color-raised); color: var(--color-text); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4) var(--space-4); display: grid; gap: var(--space-1); justify-items: start; }
+  .preview__bar { display: none; width: 100%; justify-content: space-between; align-items: center; font-size: var(--text-label); color: var(--color-text-muted); padding-block-end: var(--space-2); border-block-end: var(--border-width) solid var(--color-hairline); }
+  .preview__title { position: relative; margin: 0; font-family: var(--font-display); font-size: 1.875rem; line-height: 1.2; font-weight: var(--weight-bold); }
+  .preview__aud { position: relative; margin: 0; font-size: var(--text-body); color: var(--color-text-muted); min-height: 1.8em; min-width: 9em; }
+  .preview__btn { margin-block-start: var(--space-1); display: inline-flex; align-items: center; min-height: 36px; padding-inline: var(--space-4); border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-raised); font-size: var(--text-label); font-weight: var(--weight-semibold); }
+  .lesson-actions { position: sticky; bottom: 0; padding: var(--space-3) var(--layout-gutter) var(--space-5); background: linear-gradient(to top, var(--color-page) 78%, transparent); }
+  /* states */
+  [data-state='try'] :is(.s-weak, .s-success):not(.s-try),
+  [data-state='weak'] :is(.s-try, .s-success):not(.s-weak),
+  [data-state='success'] :is(.s-try, .s-weak):not(.s-success) { display: none; }
+  @media (min-width: 900px) {
+    .lesson-top { padding-block-start: var(--space-6); }
+    .lesson-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-16); align-items: start; padding-block: var(--space-10); }
+    .lesson-body > .col-a { display: grid; gap: var(--space-5); }
+    .lesson-actions { position: static; background: none; padding-block: 0 var(--space-10); }
+    .lesson-actions .btn { width: auto; min-width: 16rem; }
+    .preview__bar { display: flex; justify-content: space-between; align-items: center; font-size: var(--text-label); color: var(--color-text-muted); padding-block-end: var(--space-2); margin-block-end: var(--space-2); border-block-end: var(--border-width) solid var(--color-hairline); }
+    .preview { padding: var(--space-4) var(--space-5) var(--space-5); gap: var(--space-2); }
+  }
+</style>
+</head>
+<body>
+<script src="../src/icons.js"></script>
+<main class="lesson" data-state="try" id="lesson">
+  <div class="lesson-top">
+    <button class="back" type="button" aria-label="رجوع"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <div class="progress">
+      <p class="progress__text">الخطوة 4 من 7</p>
+      <ol class="progress__bar" aria-hidden="true"><li class="is-done"></li><li class="is-done"></li><li class="is-done"></li><li class="is-now"></li><li></li><li></li><li></li></ol>
+    </div>
+  </div>
+
+  <div class="lesson-body connect-scope" data-measure="body">
+    <div class="col-a">
+      <div class="lesson-intro">
+        <p class="step-label"><svg class="icon" aria-hidden="true"><use href="#i-try"/></svg>جرّب</p>
+        <h1 class="t-instruction">اكتب في سطر واحد: ماذا يبيع مشروعك، ولمن؟</h1>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label class="field__label" for="line">سطرك</label>
+          <ul class="tags" aria-label="أجزاء سطرك">
+            <li class="tag s-try s-weak"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ماذا</li>
+            <li class="tag tag--missing s-try">لمن؟</li>
+            <li class="tag tag--missing tag--who s-weak">لمن؟</li>
+            <li class="tag s-success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>ماذا</li>
+            <li class="tag tag--who s-success"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>لمن</li>
+          </ul>
+        </div>
+        <div class="field-box">
+          <p class="sentence s-try" id="line">مقهى صغير في الرياض يقدّم <span class="tail"><mark class="part part--what" data-link="t-what" data-active>قهوة مختصة</mark><span class="caret" aria-hidden="true"></span></span></p>
+          <p class="sentence s-weak">مقهى صغير في الرياض يقدّم <span class="part part--quiet">قهوة مختصة</span> <span class="slot slot--who" data-link="w-who" data-active><span>لمن؟</span></span></p>
+          <p class="sentence s-success">مقهى صغير في الرياض يقدّم <span class="part part--quiet" data-phone-quiet>قهوة مختصة</span> <span class="tail"><mark class="part part--who" data-link="s-who" data-active>للطلاب</mark><span class="caret" aria-hidden="true"></span></span></p>
+          <div class="field-foot"><span>سطر واحد يكفي</span><a href="#">اعرض مثالًا</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-b">
+      <div class="stage stage--linked" data-measure="stage">
+        <div class="stage__head"><span class="source source--template">من قالب داخل المدرسة</span></div>
+        <div class="preview">
+          <div class="preview__bar"><span>مقهى صغير</span><span>القائمة</span></div>
+          <p class="preview__title"><span class="region region--what s-try" data-target="t-what" style="inset: -2px -6px"></span>قهوة مختصة في الرياض</p>
+          <p class="preview__aud s-try">&nbsp;</p>
+          <p class="preview__aud s-weak"><span class="region region--who region--empty" data-target="w-who" style="inset: -4px -6px"></span>&nbsp;</p>
+          <p class="preview__aud s-success"><span class="region region--who" data-target="s-who" style="inset: -4px -6px"></span>مكان هادئ للطلاب</p>
+          <span class="preview__btn">اطلب الآن</span>
+        </div>
+        <p class="origin">تجميع آلي من سطرك، بدون ذكاء اصطناعي.</p>
+      </div>
+      <p class="connect-desc visually-hidden s-try">«قهوة مختصة» صنعت: عنوان الصفحة.</p>
+      <p class="connect-desc visually-hidden s-weak">ينقص سطرك: لمن؟ لذلك بقي سطر الجمهور فارغًا.</p>
+      <p class="connect-desc visually-hidden s-success">«للطلاب» صنعت: سطر «مكان هادئ للطلاب».</p>
+    </div>
+
+    <div class="s-weak" role="status">
+      <div class="note note--weak-who"><svg class="icon" aria-hidden="true"><use href="#i-notsure"/></svg><p>فكرتك واضحة، وينقصها شيء واحد: لمن هذا الموقع؟ أضفه وجرّب.</p></div>
+    </div>
+    <div class="s-success" role="status">
+      <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-done"/></svg><p>تمام، ذكرت الجمهور. الخطوة الجاية: نحسّن الزر.</p></div>
+    </div>
+  </div>
+
+  <div class="lesson-actions">
+    <a class="btn btn--block s-try" href="#">اعرض النتيجة<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+    <a class="btn btn--block s-weak" href="#">عدّل سطرك</a>
+    <a class="btn btn--block s-success" href="#">التالي: حسّن<svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></a>
+  </div>
+</main>
+<script>
+  const state = location.hash.slice(1);
+  if (['try', 'weak', 'success'].includes(state)) document.getElementById('lesson').dataset.state = state;
+</script>
+<script src="../src/connect.js"></script>
+</body>
+</html>

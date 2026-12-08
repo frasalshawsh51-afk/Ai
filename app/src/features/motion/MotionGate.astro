@@ -1,0 +1,17 @@
+---
+/*
+ * Put once at the top of <body> content on pages that use the motion system.
+ * Adds `m-js` to <html> before first paint, so below-the-fold reveals start hidden without a flash.
+ * Safety net: if the motion script has not started after 3 s (blocked or failed), the class is
+ * removed and everything shows. Without JavaScript the class is never added.
+ */
+---
+
+<script is:inline>
+  (function (d, w) {
+    d.documentElement.classList.add('m-js');
+    w.setTimeout(function () {
+      if (!w.__mReady) d.documentElement.classList.remove('m-js');
+    }, 3000);
+  })(document, window);
+</script>

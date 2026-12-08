@@ -8,7 +8,15 @@
  * research/tools/INSTRUCTION_FILES.md (verified 2026-12-08).
  */
 import type { Source } from '@/exercises/shared/SourceLabel';
+import type { PromptCompareProps } from '@/exercises/prompt-compare/PromptCompare';
 import type { Reader, TreeFolder } from '@/exercises/file-tree/projects';
+import finalIndex from '../../../../public/media/website-01/page-final/index.html?raw';
+import finalStyles from '../../../../public/media/website-01/page-final/styles.css?raw';
+import finalReport from '../../../../public/media/website-04/ideas-exhibition/REPORT.md?raw';
+import finalBrief from '../../../../public/media/website-04/ideas-exhibition/brief.md?raw';
+import finalCopy from '../../../../public/media/website-04/ideas-exhibition/copy.txt?raw';
+import finalAgents from '../../../../public/media/website-04/ideas-exhibition/AGENTS.md?raw';
+import finalClaude from '../../../../public/media/website-04/ideas-exhibition/CLAUDE.md?raw';
 
 export const WEBSITE_RUN: Source = {
   kind: 'real',
@@ -242,3 +250,87 @@ export const briefTemplate = `# موجز صفحة [اسم مشروعك]
 - ينقل زر «[نص الزر]» الزائر إلى [قسم الزيارة].
 - تعمل الصفحة عند عرض 390 و1280 بكسل، وبلوحة المفاتيح وحدها.
 `;
+
+/** website-04 screen 1.1: the genuine final folder (files copied unchanged into public/media/). */
+
+const SITE_FILE: Reader[] = [
+  { tool: 'Claude Code', status: 'open', text: 'ليس ملف تعليمات؛ يفتحه حين يعمل عليه.' },
+  { tool: 'Codex', status: 'open', text: 'ليس ملف تعليمات؛ يفتحه حين يعمل عليه.' },
+];
+
+export const finalFolder: TreeFolder = {
+  kind: 'folder',
+  name: 'ideas-exhibition',
+  explanation: 'مجلد الصفحة الحقيقية بعد الإصلاحات، كما سُلّم.',
+  expanded: true,
+  children: [
+    { kind: 'file', name: 'index.html', explanation: 'الصفحة، كتبها الوكيل في التشغيل الأول.', format: 'code', readers: SITE_FILE, content: finalIndex },
+    { kind: 'file', name: 'styles.css', explanation: 'التنسيق، بعد ثلاثة إصلاحات صغيرة.', format: 'code', readers: SITE_FILE, content: finalStyles },
+    { kind: 'file', name: 'REPORT.md', explanation: 'تقرير الوكيل من التشغيل الأول. لم يحدّثه بعدها.', format: 'markdown', readers: ORDINARY, content: finalReport },
+    { kind: 'file', name: 'brief.md', explanation: 'الموجز: ما هو، ولمن، والموعد والمكان والزر.', format: 'markdown', readers: ORDINARY, content: finalBrief },
+    { kind: 'file', name: 'copy.txt', explanation: 'نصوص الصفحة كما يجب أن تظهر.', format: 'markdown', readers: ORDINARY, content: finalCopy },
+    { kind: 'file', name: 'AGENTS.md', explanation: 'قواعد الوكيل.', format: 'markdown', readers: AGENTS_FILE, content: finalAgents },
+    { kind: 'file', name: 'CLAUDE.md', explanation: 'ملف Claude Code في هذه التجربة: جملة تطلب قراءة AGENTS.md.', format: 'markdown', readers: CLAUDE_FILE, content: finalClaude },
+  ],
+};
+
+/** website-04 screen 4.1: review prompt (structure of P18; never executed, label «لم نجرّبه بعد»). */
+export const reviewPrompt = `اعمل داخل مجلد \`my-page\` فقط، ولا تعدّل أي ملف في هذه المهمة.
+أريد مراجعة قبل التسليم.
+1. اعرض الملفات التي تغيّرت منذ آخر حفظ في Git، ولخّص التغيير في كل ملف بسطر.
+2. نبّهني إلى أي ملف تغيّر ولا أتوقعه، أو ملف خارج المجلد.
+3. نفّذ هذه الفحوص:
+- يعرف الزائر ما هو المشروع في أول شاشة.
+- ينقل الزر الزائر إلى قسمه.
+- تعمل الصفحة عند عرض 390 و1280 بكسل، وبلوحة المفاتيح وحدها.
+4. قارن كل تاريخ ووقت ورقم في الصفحة مع \`copy.txt\`.
+شكل المخرج: جدول أعمدته: الفحص، وكيف نفّذته، والنتيجة (نجح، أو فشل، أو تعذّر).
+اختم بقائمة ما يجب أن أفحصه بنفسي لأنك لم تستطع فحصه.`;
+
+/** website-04 screen 4.2: the delivery note, filled for the training page; the learner edits it. */
+export const deliveryNote = `# ملف التسليم: [اسم مشروعك]
+
+## ما في المجلد
+- \`index.html\` و\`styles.css\`: الصفحة
+- \`brief.md\` و\`copy.txt\`: الموجز والنصوص
+- \`AGENTS.md\` و\`CLAUDE.md\`: قواعد وكيل البرمجة
+
+## كيف تفتحها
+انقر \`index.html\` نقرًا مزدوجًا، فتفتح الصفحة في المتصفح. لا تحتاج إلى إنترنت ولا حساب.
+
+## الفحوص التي نجحت
+- [الفحوص التي نفذتها بنفسك، مثل: الزر ينقل إلى قسمه بالفأرة وبمفتاح Enter]
+
+## ما لم يُفحص
+- [اكتبه بصراحة، مثل: لم أجرّب الصفحة بقارئ شاشة حقيقي]
+
+## المصادر والحقوق
+- [مصدر كل صورة ونص]
+- ساعدت أداة ذكاء اصطناعي في كتابة الكود، وراجعتُ النتيجة بنفسي.
+`;
+
+/** website-04 screen 5.1: two delivery messages we wrote as examples (prepared simulation). */
+export const deliveryCompare: PromptCompareProps = {
+  trainingData: '«معرض الأفكار» مشروع خيالي للتدريب.',
+  headingLevel: 4,
+  sides: [
+    {
+      title: 'رسالة التسليم الأولى',
+      source: { kind: 'simulation', note: 'رسالتان كتبناهما مثالًا، وليستا من أداة.' },
+      output: 'خلصت الصفحة، وكل شيء تمام.',
+    },
+    {
+      title: 'رسالة التسليم الثانية',
+      source: { kind: 'simulation', note: 'رسالتان كتبناهما مثالًا، وليستا من أداة.' },
+      output: 'الصفحة في المجلد. افتح index.html. نجحت 5 فحوص، ولم أفحص قارئ الشاشة.',
+    },
+  ],
+  question: 'ماذا يعرف المستلم من الرسالة الثانية، ولا يعرفه من الأولى؟',
+  marks: [
+    { id: 'open', text: 'كيف يفتح الصفحة', correct: true, feedback: 'صح. يعرف أي ملف يفتح.' },
+    { id: 'checked', text: 'ما الذي فُحص', correct: true, feedback: 'صح. خمسة فحوص نجحت، ويعرف عددها.' },
+    { id: 'not-checked', text: 'ما الذي لم يُفحص', correct: true, feedback: 'صح. قارئ الشاشة لم يُفحص، فيعرف ما بقي.' },
+    { id: 'polite', text: 'أن العمل ممتاز', correct: false, feedback: '«تمام» لا يقول للمستلم ما فُحص وما لم يُفحص.' },
+  ],
+  done: 'من يستلم يعرف ما يفتح، وما فُحص، وما بقي.',
+};

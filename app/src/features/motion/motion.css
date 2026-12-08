@@ -1,0 +1,255 @@
+/*
+ * Motion and scroll system (features/motion). Tokens only; transform and opacity only.
+ * Rules (DESIGN_SYSTEM.md §4 «Motion»): motion explains a change, then stops; only the changed thing moves;
+ * reduced motion shows every end state at once. Documentation: ./README.md.
+ *
+ * API (attributes on plain HTML, enhanced by ./index.ts):
+ *   [data-reveal]              fades and rises into place once, when it enters the viewport.
+ *   [data-reveal='start']      arrives from the inline-start side (right in Arabic, left in English).
+ *   [data-reveal='scale']      settles from 96 % scale (result frames).
+ *   [data-reveal-group]        children with [data-reveal] get a stagger index (--m-i) from the script.
+ *   [data-scroll-progress]     a scroll-linked track; its .m-fill child scales with the scroll position.
+ *   [data-draw]                an SVG path with pathLength="1" that draws when it enters (or with scroll).
+ *   [data-count-to]            a number that counts up once when it enters (final value is in the HTML).
+ *   [data-sequence]            a scroll-driven sequence: the item crossing the middle of the screen is «current».
+ *
+ * Gating: the page adds `m-js` to <html> with a tiny inline script; without JavaScript nothing is hidden.
+ */
+
+/* ── Reveal on scroll (IntersectionObserver, time-based: deterministic end states) ────────── */
+:root {
+  --m-inline: -1; /* right-to-left: «from the start side» is a positive x offset */
+  --m-rise: 18px;
+  --m-reveal-duration: 640ms;
+  --m-stagger: 70ms;
+}
+
+:root:dir(ltr) {
+  --m-inline: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-js [data-reveal] {
+    transition:
+      opacity var(--m-reveal-duration) var(--motion-easing),
+      transform var(--m-reveal-duration) var(--motion-easing);
+    transition-delay: calc(var(--m-i, 0) * var(--m-stagger));
+  }
+
+  .m-js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translate3d(0, var(--m-rise), 0);
+  }
+
+  .m-js [data-reveal='start']:not(.is-in) {
+    transform: translate3d(calc(var(--m-inline) * -28px), 0, 0);
+  }
+
+  .m-js [data-reveal='scale']:not(.is-in) {
+    transform: scale(0.96);
+  }
+
+  .m-js [data-reveal='fade']:not(.is-in) {
+    transform: none;
+  }
+
+  /* Elements already on screen when the script starts appear without a transition. */
+  .m-js [data-reveal].m-instant {
+    transition: none;
+  }
+}
+
+/* ── Scroll-linked progress (CSS scroll-driven where supported, script fallback sets --m-p) ── */
+[data-scroll-progress] {
+  position: relative;
+}
+
+[data-scroll-progress] .m-fill {
+  transform-origin: top center;
+  transform: scaleY(var(--m-p, 1));
+  will-change: transform;
+}
+
+[data-scroll-progress='x'] .m-fill {
+  transform-origin: right center;
+  transform: scaleX(var(--m-p, 1));
+}
+
+:root:dir(ltr) [data-scroll-progress='x'] .m-fill {
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-js [data-scroll-progress] .m-fill {
+    transform: scaleY(var(--m-p, 0));
+  }
+
+  .m-js [data-scroll-progress='x'] .m-fill {
+    transform: scaleX(var(--m-p, 0));
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-scroll-progress] {
+      view-timeline: --m-track block;
+    }
+
+    /* The fill follows the middle of the screen: 0 when it reaches the track's top, 1 at its bottom. */
+    .m-js [data-scroll-progress] .m-fill {
+      animation: m-fill-y linear both;
+      animation-timeline: --m-track;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .m-js [data-scroll-progress='x'] .m-fill {
+      animation-name: m-fill-x;
+      animation-range: entry 40% contain 60%;
+    }
+  }
+}
+
+@keyframes m-fill-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes m-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Drawn lines (connector paths with pathLength="1") ──────────────────────────────────── */
+[data-draw] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .m-js [data-draw]:not(.is-in) {
+    stroke-dashoffset: 1;
+  }
+
+  .m-js [data-draw] {
+    transition: stroke-dashoffset 900ms var(--motion-easing);
+    transition-delay: calc(var(--m-i, 0) * var(--motion-stagger));
+  }
+
+  /* Scroll-driven drawing where the browser supports it: the line follows the reader. */
+  @supports (animation-timeline: view()) {
+    .m-js [data-draw='scroll'] {
+      transition: none;
+      animation: m-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+  }
+}
+
+@keyframes m-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Connector layer (drawn by ./connector.ts) ──────────────────────────────────────────── */
+.m-connect-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.m-connect-layer path {
+  fill: none;
+  stroke-width: var(--connector-width);
+  stroke-linecap: round;
+}
+
+.m-connect-layer circle {
+  stroke-width: var(--connector-width);
+}
+
+.m-connect-layer .what {
+  stroke: var(--color-line-what);
+}
+
+.m-connect-layer .who {
+  stroke: var(--color-line-who);
+}
+
+.m-connect-layer .style {
+  stroke: var(--color-line-style);
+}
+
+.m-connect-layer circle.what {
+  fill: var(--color-part-what);
+}
+
+.m-connect-layer circle.who {
+  fill: var(--color-part-who);
+}
+
+.m-connect-layer circle.style {
+  fill: var(--color-part-style);
+}
+
+.m-connect-layer path.is-drawing {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--motion-connect) var(--motion-easing);
+  transition-delay: calc(var(--m-connect-delay, 0ms) + var(--m-i, 0) * var(--motion-stagger));
+}
+
+.m-connect-layer path.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+/* ── Sequence: the item crossing the middle of the screen is current ───────────────────── */
+[data-sequence] [data-step] {
+  transition: opacity var(--motion-duration-base) var(--motion-easing-standard);
+}
+
+/* ── Cross-document page transitions (Chromium 126+, Safari 18.2+; others navigate normally) ── */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--motion-duration-base);
+    animation-timing-function: var(--motion-easing-standard);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--motion-easing);
+  }
+}
+
+/* ── Reduced motion: end states, at once ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-draw] {
+    stroke-dashoffset: 0 !important;
+  }
+
+  [data-scroll-progress] .m-fill {
+    transform: none !important;
+  }
+}

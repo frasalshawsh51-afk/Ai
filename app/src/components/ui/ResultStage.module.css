@@ -1,0 +1,109 @@
+/* Result stage, light frame and region brackets — DESIGN_SYSTEM.md §5.7 */
+.stage {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-stage);
+  color: var(--color-on-stage);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+  color: var(--color-on-stage-muted);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.linked .head {
+  padding-inline-end: var(--connector-lane, 56px);
+}
+
+.result {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.origin {
+  margin: var(--space-2) 0 0;
+  color: var(--color-on-stage-muted);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.frame {
+  position: relative;
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-quiet);
+}
+
+.frameHead {
+  margin-block-end: var(--space-2);
+}
+
+.frameOrigin {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+@media (min-width: 900px) {
+  .stage {
+    padding: var(--space-4);
+  }
+}
+
+/* Region brackets: crop-mark corners in the part's line colour. */
+.region {
+  --c: var(--color-line-what);
+
+  position: absolute;
+  pointer-events: none;
+}
+
+.inline {
+  position: relative;
+  pointer-events: auto;
+}
+
+.region::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--c) 0 0) top right / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) top left / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / 1.5px 12px no-repeat;
+}
+
+.what {
+  --c: var(--color-line-what);
+}
+
+.who {
+  --c: var(--color-line-who);
+}
+
+.style {
+  --c: var(--color-line-style);
+}
+
+.empty::before {
+  border: var(--border-width-field) dashed var(--c);
+  background: none;
+}

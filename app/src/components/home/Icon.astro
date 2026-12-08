@@ -1,0 +1,35 @@
+---
+import { ICON_PATHS, type IconName } from './icons';
+/*
+ * Icon set of the design system (brand/selected/src/icons.js): 24 px grid, 1.75 stroke, round caps,
+ * currentColor, no fills. Drawn right-to-left: «next» points left. Icons that point a direction get
+ * data-icon-dir so base.css mirrors them in left-to-right pages. Always decorative (aria-hidden);
+ * the text next to an icon carries the meaning.
+ */
+
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const directional = name === 'next' || name === 'back' || name === 'chevron';
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  data-icon-dir={directional ? '' : undefined}
+  set:html={ICON_PATHS[name]}
+/>

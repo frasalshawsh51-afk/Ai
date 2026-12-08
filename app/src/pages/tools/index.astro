@@ -1,83 +1,59 @@
 ---
-import { getCollection } from 'astro:content';
+/*
+ * Tool directory (directive §19): organised by what the learner wants to make.
+ * Facts come only from research/tools/tools.json (via the tools collection).
+ * Static HTML lists every tool; filters and search work after hydration.
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { ui } from '@/i18n/ar';
-import { isSafeExternalUrl, routes } from '@/lib/urls';
+import BackToLesson from '@/components/directory/BackToLesson';
+import ToolDirectory from '@/components/directory/ToolDirectory';
+import { toCardData } from '@/components/directory/card-data';
+import { directoryCopy as t } from '@/components/directory/copy';
+import { arabicDate } from '@/components/directory/format';
+import { lessonLinks, toolHref, toolViews } from '@/components/directory/site-data';
+import '@/components/directory/platform.css';
 
-const tools = await getCollection('tools');
-const source = tools[0]?.data.source ?? 'fixture';
-const pathTitles = new Map((await getCollection('paths')).map((path) => [path.id, path.data.title]));
+const { source, tools } = await toolViews();
+const cards = tools.map((tool) => toCardData(tool, toolHref(tool.id)));
+const latest = tools.map((tool) => tool.verifiedOn ?? '').sort().at(-1) ?? '';
+const lessons = await lessonLinks();
 ---
 
-<BaseLayout title={ui.tools.title}>
-  <h1>{ui.tools.title}</h1>
-  {source === 'fixture' && <p class="notice" role="note">{ui.tools.fixtureNotice}</p>}
-  <ul class="tools" data-tools-source={source}>
-    {
-      tools.map(({ data: tool }) => {
-        const official = tool.access?.official_url ?? tool.official_docs_url;
-        const related = (tool.related_paths ?? []).filter((id) => pathTitles.has(id));
-        return (
-          <li class="tool" data-tool-id={tool.id}>
-            <h2>
-              <bdi>{tool.name}</bdi>
-            </h2>
-            {tool.what_ar && <p>{tool.what_ar}</p>}
-            {tool.verified_on && (
-              <p class="meta">
-                {ui.tools.checkedOn}: <time datetime={tool.verified_on}>{tool.verified_on}</time>
-              </p>
-            )}
-            {isSafeExternalUrl(official) && (
-              <p>
-                <a href={official} rel="noopener noreferrer">
-                  {ui.tools.official}
-                  <span class="visually-hidden">
-                    {' '}
-                    <bdi>{tool.name}</bdi> ({ui.tools.external})
-                  </span>
-                </a>
-              </p>
-            )}
-            {related.length > 0 && (
-              <p class="meta">
-                {ui.tools.relatedPaths}:{' '}
-                {related.map((id, index) => (
-                  <>
-                    {index > 0 && '، '}
-                    <a href={routes.path(id)}>{pathTitles.get(id)}</a>
-                  </>
-                ))}
-              </p>
-            )}
-          </li>
-        );
-      })
-    }
-  </ul>
+<BaseLayout title={t.title} description={t.description}>
+  <div class="pf">
+    <header class="pf-head">
+      <h1>{t.title}</h1>
+      <p class="pf-lead">{t.lead}</p>
+      {latest && (
+        <p class="pf-meta">
+          {t.checkedAll}: <time datetime={latest}>{arabicDate(latest)}</time>
+        </p>
+      )}
+    </header>
+
+    <ToolDirectory client:load tools={cards} source={source} />
+
+    <aside class="pf-quiet pf-how" aria-labelledby="how-we-check">
+      <h2 id="how-we-check">{t.howWeCheck}</h2>
+      <p>{t.howWeCheckBody}</p>
+    </aside>
+
+    <BackToLesson client:load lessons={lessons} />
+  </div>
 </BaseLayout>
 
 <style>
-  .tools {
-    display: grid;
-    gap: var(--space-6);
-    max-width: var(--measure);
-    padding: 0;
-    list-style: none;
+  .pf-how {
+    max-width: 46rem;
   }
 
-  .tool {
-    padding-block-end: var(--space-6);
-    border-block-end: var(--border-width) solid var(--color-border-subtle);
+  .pf-how h2 {
+    margin-block: 0 var(--space-2);
+    font-size: var(--text-h3, var(--font-size-lg));
+    font-family: var(--font-ui, var(--font-family-base));
   }
 
-  .tool h2 {
-    margin-block-start: 0;
-  }
-
-  .meta,
-  .notice {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
+  .pf-how p {
+    margin: 0;
   }
 </style>

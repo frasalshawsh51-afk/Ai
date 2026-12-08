@@ -1,0 +1,51 @@
+/* Progress «الخطوة 4 من 7» — DESIGN_SYSTEM.md §5.10 */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.text {
+  flex: none;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.bar {
+  display: flex;
+  flex: 1;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li {
+  flex: 1;
+  block-size: 6px;
+  border-radius: 3px;
+  background-color: var(--color-progress-todo);
+}
+
+.bar li.done {
+  background-color: var(--color-progress-done);
+}
+
+.bar li.now {
+  block-size: 8px;
+  margin-block: -1px;
+  background-color: var(--color-progress-now);
+}
+
+@media (forced-colors: active) {
+  .bar li {
+    border: 1px solid CanvasText;
+  }
+
+  .bar li.done,
+  .bar li.now {
+    background-color: CanvasText;
+  }
+}

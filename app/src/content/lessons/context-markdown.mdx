@@ -1,0 +1,250 @@
+---
+title: ملف يعرّف الوكيل بمشروعك
+summary: ليش كل مرة تشرح مشروعك من البداية؟ تكتب ملفات Markdown مرة، ويقرؤها الوكيل في كل جلسة. مع تجربة حقيقية بالملفات وبدونها.
+level: 2
+minutes: 8
+templates:
+  - agents
+  - claude
+  - project-brief
+  - design-system
+  - readme
+---
+
+import LessonStepper from '@/exercises/lesson-stepper/LessonStepper';
+import Deeper from '@/exercises/lesson-stepper/Deeper';
+import MarkdownLive from '@/exercises/markdown-live/MarkdownLive';
+import PromptCompare from '@/exercises/prompt-compare/PromptCompare';
+import BeforeAfter from '@/exercises/before-after/BeforeAfter';
+import FileTree from '@/exercises/file-tree/FileTree';
+import PromptBox from '@/exercises/prompt-box/PromptBox';
+import DevicePreview from '@/exercises/device-preview/DevicePreview';
+import { SourceLabel } from '@/exercises/shared/SourceLabel';
+import { WEBSITE_RUN } from './_shared/website';
+import { CONTEXT_RUN, withAndWithoutFiles, agentsStarter, draftFilesPrompt, useFilesPrompt } from './_shared/context';
+import { toolFacts, toolHref, lessonHref, media, templateHref } from './_shared/tools';
+
+export const facts = await toolFacts({
+  ccFiles: 'claude-code.instruction_files',
+  codexFiles: 'openai-codex.instruction_files',
+  claudeFiles: 'claude.instruction_files',
+  chatgptFiles: 'chatgpt.instruction_files',
+  checked: 'claude-code.verified_on',
+});
+
+<LessonStepper client:load lessonId="context-markdown" allowSkip>
+<div slot="result">
+
+### نفس الطلب، ومجلدان مختلفان
+
+أرسلنا «سوّ لي صفحة تعريفية لمقهاي» إلى الوكيل نفسه مرتين: في مجلد فارغ، وفي مجلد فيه أربعة ملفات تعرّف المشروع.
+
+<SourceLabel source={CONTEXT_RUN} trainingData />
+
+<img src={media('context-markdown/compare-860.webp')} alt="لقطتان لأعلى الصفحتين بعرض 390 بكسل. بدون ملفات المشروع: صفحة داكنة لمقهى اسمه «اسم المقهى» وزر «شوف المنيو». مع ملفات المشروع: صفحة «مقهى سطر» برسالته، وزر «اعرف موقعنا وساعات العمل»، وقسم «ليش سطر؟»." width="1720" height="2090" loading="lazy" />
+
+بدون الملفات جاءت صفحة عامة لمقهى بلا اسم. ومع الملفات جاءت صفحة المقهى كما وصفناه.
+
+<Deeper summary="كيف عرف الوكيل مشروعنا؟">
+
+في المجلد الثاني ملف `CLAUDE.md` فيه سطر `@AGENTS.md`. أمر `/context all` أظهر أن Claude Code حمّل هذين الملفين في بداية الجلسة. ثم فتح الوكيل `PROJECT_BRIEF.md` و`DESIGN_SYSTEM.md` بنفسه، لأن `AGENTS.md` يطلب قراءتهما قبل أي تعديل.
+
+</Deeper>
+
+</div>
+<div slot="idea">
+
+### ليش كل مرة أرجع أشرح للذكاء الاصطناعي مشروعي من البداية؟
+
+الأداة تعمل بما يصلها في الجلسة. فإذا لم يصلها مشروعك، شرحته من جديد. الحل أن تكتب مشروعك مرة في ملفات داخل مجلده، وبعض الأدوات تقرأ ملفًا معيّنًا تلقائيًا في بداية كل جلسة.
+
+- **CLAUDE.md:** يقرؤه Claude Code في بداية كل جلسة.
+- **AGENTS.md:** يقرؤه Codex قبل أي عمل.
+- **README.md:** للناس، وتقرؤه الأداة حين تحتاجه.
+
+افتح كل ملف في هذا المجلد التدريبي، وانظر من يقرؤه تلقائيًا:
+
+<FileTree client:load headingLevel={4} />
+
+<Deeper summary="ليش Markdown؟">
+
+لأنه نص عادي بعلامات قليلة: سطر يبدأ بعلامة # عنوان، وسطر يبدأ بشرطة بند في قائمة. يقرؤه الناس مرتبًا، وتقرؤه الأدوات بسهولة.
+
+</Deeper>
+
+</div>
+<div slot="tool">
+
+### الأداة: محرر داخل المدرسة
+
+هذا الدرس لا يحتاج حسابًا. تكتب الملف هنا وترى شكله فورًا، ثم تحمّله إلى مجلد مشروعك.
+
+ما تقرؤه كل أداة تلقائيًا، من بطاقتها في دليل الأدوات (تحققنا منه في {facts.checked.text}):
+
+- <a href={toolHref('claude-code')}><bdi>Claude Code</bdi></a>: {facts.ccFiles.text}
+- <a href={toolHref('openai-codex')}><bdi>Codex</bdi></a>: {facts.codexFiles.text}
+
+</div>
+<div slot="try">
+
+### اكتب أول ملف Markdown
+
+هذا ملف القواعد لمشروع تدريبي. أضف عنوانًا يبدأ بعلامة #، ثم قاعدة واحدة تبدأ بشرطة، وانظر إلى الشكل.
+
+ما تكتبه يبقى في متصفحك فقط.
+
+<MarkdownLive client:load fileName="AGENTS.md" initial={agentsStarter} coach headingOffset={3} />
+
+### توقّع: وش يصير بدون الملفات؟
+
+نفس الطلب ونفس الوكيل، والفرق في المجلد. توقّع أولًا، ثم اقرأ الردّين واختر ما تراه.
+
+<PromptCompare client:load {...withAndWithoutFiles} />
+
+<Deeper summary="افتح الصفحتين كما كتبهما الوكيل">
+
+<DevicePreview client:load title="صفحة المجلد الفارغ، بيانات تدريبية" src={media('context-markdown/without/index.html')} source={{ ...CONTEXT_RUN, runId: 'run-without' }} />
+
+<DevicePreview client:load title="صفحة مجلد الملفات، بيانات تدريبية" src={media('context-markdown/with/index.html')} source={{ ...CONTEXT_RUN, runId: 'run-with' }} />
+
+</Deeper>
+
+<Deeper summary="النتيجة بندًا بندًا">
+
+قائمة واحدة من 11 بندًا، مأخوذة من ملفات المجلد الثاني، طبّقناها على الصفحتين:
+
+- **مع الملفات:** نعم في البنود الـ11 كلها.
+- **بدون الملفات:** نعم في بندين (الاتجاه العربي، وبلا مكتبات خارجية)، وجزئي في 5، ولا في 4: الأقسام، ونص الزر، والتذييل، وتقسيم الصفحة إلى ملفين.
+
+الفرق كبير في سؤال: هل هذه صفحة مشروعي؟ وصغير في سؤال: هل الصفحة سليمة تقنيًا؟ والوكيل بدون الملفات كان صادقًا: قال إن بياناته مؤقتة، وسأل عن مشروعك. هذه تجربة واحدة لكل مجلد، ولو أعدناها فقد تختلف التفاصيل.
+
+</Deeper>
+
+</div>
+<div slot="improve">
+
+### حوّل الرغبة إلى قاعدة تنفحص
+
+القاعدة الجيدة لها جواب نعم أو لا. قارن قاعدة غامضة بقاعدة يقدر الوكيل يفحصها.
+
+<BeforeAfter
+  client:load
+  mode="toggle"
+  beforeText="قاعدة غامضة: «اهتم بالجوال». لا يُجاب عنها بنعم أو لا."
+  afterText="قاعدة تنفحص: نص الفقرات 16 بكسل على الأقل، وارتفاع الزر 44 بكسل على الأقل."
+>
+<div slot="before">
+
+**اهتم بالجوال**
+
+</div>
+<div slot="after">
+
+**نص الفقرات 16 بكسل على الأقل، وارتفاع الزر 44 بكسل على الأقل.**
+
+مثال من تجربة حقيقية: فحص الوكيل هذه القاعدة، فوجد التذييل 15.2 بكسل ورفعه إلى 16.
+
+</div>
+</BeforeAfter>
+
+الآن أعد كتابة قاعدة غامضة من هذه برقم أو شرط: «اجعل الموقع جميلًا ومريحًا»، أو «لا تطوّل».
+
+<PromptBox client:load label="قاعدتك بعد التعديل" rows={2} initial="- [قاعدة لها رقم أو شرط، مثل: الوصف جملتان على الأكثر]" />
+
+### كل معلومة في ملفها
+
+ضع كل معلومة في ملف من ثلاثة: `PROJECT_BRIEF.md` أو `DESIGN_SYSTEM.md` أو `AGENTS.md`.
+
+اسم المشروع، الهدف، الجمهور، ألوان الهوية، الخطوط، قواعد التصميم، القيود التقنية، معايير الجودة.
+
+<Deeper summary="اعرض الحل">
+
+- **PROJECT_BRIEF.md:** اسم المشروع، والهدف، والجمهور. الموجز يقول ماذا ولمن ولماذا.
+- **DESIGN_SYSTEM.md:** ألوان الهوية، والخطوط، وقواعد التصميم. نظام التصميم يقول كيف يبدو المشروع.
+- **AGENTS.md:** القيود التقنية، ومعايير الجودة. ملف الوكيل يقول كيف يعمل وكيف يسلّم.
+
+</Deeper>
+
+</div>
+<div slot="apply">
+
+### دورك: اكتب ملفات مشروعك
+
+حمّل القوالب، واملأها لمشروعك، ثم ضعها في مجلده. ابدأ بخمس قواعد في AGENTS.md.
+
+<SourceLabel source={{ kind: 'template', note: 'خمسة قوالب من المدرسة، بأمثلة من «معرض الأفكار» التدريبي.' }} />
+
+- <a href={templateHref('AGENTS.md')} download="AGENTS.md"><bdi>AGENTS.md</bdi></a>: قواعد الوكيل
+- <a href={templateHref('CLAUDE.md')} download="CLAUDE.md"><bdi>CLAUDE.md</bdi></a>: سطر يضيف AGENTS.md إلى كل جلسة في Claude Code
+- <a href={templateHref('PROJECT_BRIEF.md')} download="PROJECT_BRIEF.md"><bdi>PROJECT_BRIEF.md</bdi></a>: موجز المشروع
+- <a href={templateHref('DESIGN_SYSTEM.md')} download="DESIGN_SYSTEM.md"><bdi>DESIGN_SYSTEM.md</bdi></a>: نظام التصميم
+- <a href={templateHref('README.md')} download="README.md"><bdi>README.md</bdi></a>: تعريف المشروع للناس
+
+**قائمة المراجعة**
+
+- <label><input type="checkbox" /> خمس قواعد، كل قاعدة في سطر يبدأ بشرطة</label>
+- <label><input type="checkbox" /> كل قاعدة لها جواب نعم أو لا</label>
+- <label><input type="checkbox" /> قاعدة تقول أين يعمل الوكيل وأين لا يعمل</label>
+- <label><input type="checkbox" /> قاعدة تقول كيف يسلّم: الملفات والمعاينة والفحوص</label>
+- <label><input type="checkbox" /> لا كلمة مرور ولا مفتاح ولا بيانات شخصية في الملفات</label>
+
+تحتاج مساعدة في المسودة الأولى؟ هذا طلب لمساعد محادثة، وطلب ثانٍ لوكيل البرمجة بعد أن تضع الملفات.
+
+<SourceLabel source={{ kind: 'template', note: 'لم نجرّب هذين الطلبين بعد.' }} kindText="لم نجرّبه بعد" />
+
+<PromptBox client:load label="طلب المسودة لمساعد المحادثة" rows={9} initial={draftFilesPrompt} />
+
+<PromptBox client:load label="طلب لوكيل البرمجة" rows={3} initial={useFilesPrompt} />
+
+صار لمشروعك ملف يعرّفه: اكتبه مرة، وحدّثه حين يتغير شيء في مشروعك. الخطوة الجاية: <a href={lessonHref('prompt-studio')}>استوديو البرومبت</a>، تحوّل فكرتك إلى طلب جاهز لأي أداة.
+
+</div>
+<div slot="deeper">
+
+<Deeper summary="ملف عادي أم ملف تعليمات؟">
+
+ملف Markdown العادي، مثل README.md، يقرؤه الناس، وتقرؤه الأداة حين تحتاجه. ملف التعليمات تقرؤه أداة معيّنة تلقائيًا: Claude Code يقرأ CLAUDE.md في بداية كل جلسة، وCodex يقرأ AGENTS.md قبل أي عمل، وOpenClaw يضيف AGENTS.md إلى بداية الجلسة.
+
+وفي مساعدات المحادثة تكتب التعليمات داخل الأداة نفسها:
+
+- <bdi>Claude</bdi>: {facts.claudeFiles.text}
+- <bdi>ChatGPT</bdi>: {facts.chatgptFiles.text}
+
+</Deeper>
+
+<Deeper summary="القواعد توجيه، لا أقفال">
+
+الوكيل يقرأ القواعد ويحاول اتباعها، لكنها لا تمنعه تقنيًا من شيء. الحدود الحقيقية هي وضع الأذونات الذي تختاره، ومراجعتك لكل أمر قبل أن توافق عليه.
+
+</Deeper>
+
+<Deeper summary="أداة تكتب لك أول نسخة">
+
+في Claude Code ينشئ الأمر `/init` ملف CLAUDE.md، ويؤكد الأمر `/context all` أنه تحمّل. وفي Codex ينشئ `/init` هيكل AGENTS.md. اقرأ ما كتبته الأداة، واحذف ما لا يخص مشروعك.
+
+</Deeper>
+
+<Deeper summary="ملفات داخل ملفات">
+
+في Codex، الملف الأقرب إلى المجلد الذي تعمل فيه يتقدم على الملفات الأبعد. وبعد تعديل AGENTS.md أعد تشغيل Codex ليقرأ النسخة الجديدة.
+
+</Deeper>
+
+<Deeper summary="سطر واحد يضمن أن يقرأ Claude Code قواعدك">
+
+في تجربة سابقة كتبنا في CLAUDE.md جملة تطلب قراءة AGENTS.md، ففتحه الوكيل أول شيء. لكن وثائق Claude Code تقول إن الجملة وحدها لا تضمن ذلك. الطريقة الموثقة أن تكتب في CLAUDE.md سطرًا فيه `@AGENTS.md` وحده، فيُضاف الملف إلى بداية كل جلسة. اكتبه خارج علامات الكود، فالأداة تتجاهله داخلها.
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} trainingData />
+
+ترتيب ما فعله الوكيل في تلك التجربة: بحث في المجلد، ثم فتح `AGENTS.md` قبل أي ملف آخر، ثم كتب الصفحة. وفي آخر ردّه: «لا مكتبات ولا خطوط ولا روابط خارجية»، وهي قاعدة من `AGENTS.md`.
+
+</Deeper>
+
+<Deeper summary="اجعلها قصيرة ومحدّثة">
+
+الملف الطويل يضيع فيه المهم. اكتب القاعدة في سطر، واحذف ما لم يعد صحيحًا، وسجّل القرارات المهمة في ملف حالة مثل PROJECT_STATUS.md. وإذا استخدمت Git، فاحفظ كل تعديل على القواعد، لتعرف متى تغيّرت ولماذا.
+
+</Deeper>
+
+</div>
+</LessonStepper>

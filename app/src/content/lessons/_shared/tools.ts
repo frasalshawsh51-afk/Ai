@@ -75,6 +75,8 @@ export async function toolFact(path: string, short = false): Promise<ToolFact> {
   }
   let text = pick(value, short);
   if (text && fields.at(-1) === 'verified_on') text = arabicDate(text);
+  // Markdown code marks in notes are not rendered inside JSX text.
+  if (text) text = text.replace(/`/g, '');
   return text ? { text, found: true, href: official } : { text: FALLBACK, found: false, href: official };
 }
 
@@ -101,4 +103,9 @@ export function media(path: string): string {
 /** Another lesson. */
 export function lessonHref(id: string): string {
   return url(`/learn/${id}/`);
+}
+
+/** A downloadable template (src/content/templates/files/). */
+export function templateHref(file: string): string {
+  return url(`/templates/${file}`);
 }

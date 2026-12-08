@@ -37,18 +37,22 @@ for (const route of ROUTES) {
   });
 }
 
-test('the Arabic test font from tokens.css loads and renders Arabic text', async ({ page }) => {
+test('the Arabic UI font from tokens.css (--font-ui) loads and renders Arabic text', async ({ page }) => {
   await page.goto('/');
   const font = await page.evaluate(async () => {
     await document.fonts.ready;
-    const faces = [...document.fonts].filter((face) => face.family.replace(/["']/g, '') === 'Placeholder Arabic');
+    const stack = getComputedStyle(document.documentElement).getPropertyValue('--font-ui');
+    const family = (stack.split(',')[0] ?? '').trim().replace(/["']/g, '');
+    const faces = [...document.fonts].filter((face) => face.family.replace(/["']/g, '') === family);
     return {
+      family,
       statuses: faces.map((face) => face.status),
-      usable: document.fonts.check('18px "Placeholder Arabic"', 'ماذا تريد'),
+      usable: document.fonts.check(`18px "${family}"`, 'ماذا تريد'),
       bodyFamily: getComputedStyle(document.body).fontFamily,
     };
   });
+  expect(font.family.length).toBeGreaterThan(0);
   expect(font.statuses).toContain('loaded');
   expect(font.usable).toBe(true);
-  expect(font.bodyFamily).toContain('Placeholder Arabic');
+  expect(font.bodyFamily).toContain(font.family);
 });

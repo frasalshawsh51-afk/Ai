@@ -1,0 +1,88 @@
+/* Tool card shell — DESIGN_SYSTEM.md §5.11 */
+.card {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  padding-inline: var(--space-5);
+  border: var(--border-width) solid var(--color-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--color-raised);
+  box-shadow: var(--elevation-1);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-quiet);
+  color: var(--color-text);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.context {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width) solid var(--color-hairline);
+}
+
+.fact dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.unverified {
+  display: inline-block;
+  padding-inline: var(--space-2);
+  border: var(--border-width-field) dashed var(--color-control-border);
+  border-radius: var(--radius-mark);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+}
+
+.checked {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

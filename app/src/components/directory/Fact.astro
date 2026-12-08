@@ -1,0 +1,59 @@
+---
+/**
+ * One fact from tools.json with its status and sources.
+ * verified → shown; partial → shown with «يُؤكَّد»; needs-verification or no
+ * source → hidden, with «يُؤكَّد» and the official page instead.
+ */
+import FactSources from './FactSources.astro';
+import { statusCopy } from './copy';
+import type { Fact } from './tool-model';
+
+interface Props {
+  fact: Fact;
+  officialUrl: string | null;
+  /** Text to show instead when the fact is hidden. */
+  hiddenText?: string;
+}
+
+const { fact, officialUrl, hiddenText = statusCopy.hidden } = Astro.props;
+const shown = fact.text !== null;
+---
+
+<div class="pf-fact" data-status={fact.status} data-shown={shown ? 'true' : 'false'}>
+  {
+    shown ? (
+      <p class="pf-fact__text">
+        {fact.text}
+        {fact.status !== 'verified' && (
+          <span class="pf-pending" data-pending="partial">
+            {statusCopy.pending}
+            <span class="visually-hidden">: {statusCopy.partialNote}</span>
+          </span>
+        )}
+      </p>
+    ) : (
+      <p class="pf-fact__text">
+        <span class="pf-pending" data-pending="hidden">
+          {statusCopy.pending}
+        </span>{' '}
+        {hiddenText}{' '}
+        {officialUrl && (
+          <a href={officialUrl} rel="noopener noreferrer">
+            {statusCopy.seeOfficial}
+          </a>
+        )}
+      </p>
+    )
+  }
+  <FactSources sources={fact.sources} />
+</div>
+
+<style>
+  .pf-fact__text {
+    margin: 0;
+  }
+
+  .pf-fact__text .pf-pending:first-child {
+    margin-inline-start: 0;
+  }
+</style>

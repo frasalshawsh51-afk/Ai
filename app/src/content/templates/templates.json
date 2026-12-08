@@ -1,8 +1,38 @@
 [
   {
     "id": "project-brief",
-    "title": "ملف وصف المشروع",
-    "description": "قالب فارغ تملؤه بوصف مشروعك، ثم تضعه في مجلد المشروع.",
+    "title": "موجز المشروع",
+    "description": "اسم المشروع وهدفه وجمهوره ورسالته ومعلوماته المؤكدة. تملؤه مرة وتضعه في مجلد المشروع.",
     "file": "PROJECT_BRIEF.md"
+  },
+  {
+    "id": "agents",
+    "title": "قواعد وكيل البرمجة",
+    "description": "أين يعمل الوكيل، وقيوده التقنية، ومعايير الجودة، وكيف يسلّم. يقرؤه Codex تلقائيًا.",
+    "file": "AGENTS.md"
+  },
+  {
+    "id": "claude",
+    "title": "ملف Claude Code",
+    "description": "سطر @AGENTS.md يضيف قواعدك إلى بداية كل جلسة في Claude Code.",
+    "file": "CLAUDE.md"
+  },
+  {
+    "id": "design-system",
+    "title": "نظام التصميم",
+    "description": "الألوان والخطوط وقواعد التصميم والصور، كل قاعدة في سطر.",
+    "file": "DESIGN_SYSTEM.md"
+  },
+  {
+    "id": "readme",
+    "title": "ملف التعريف للناس",
+    "description": "ما المشروع، وكيف يُفتح، وما ملفاته، وما لم يُفحص بعد.",
+    "file": "README.md"
+  },
+  {
+    "id": "eight-elements",
+    "title": "ورقة العناصر الثمانية لبرومبت الصورة",
+    "description": "الموضوع والبيئة والتكوين والإضاءة والألوان والمزاج والأسلوب والاستخدام.",
+    "file": "eight-elements.txt"
   }
 ]

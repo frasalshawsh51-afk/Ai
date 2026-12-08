@@ -1,0 +1,397 @@
+/*
+ * Shared presentation pieces of the homepage and the path pages (tokens only, logical properties only).
+ * The anatomy follows the design-system foundations (brand/selected/src/components.css, DESIGN_SYSTEM.md §5);
+ * names are prefixed `c-` so they never collide with components/ui once those land.
+ */
+
+/* ── Buttons as links ─────────────────────────────────────────────────────────────────── */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-width-field) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-ui);
+  font-size: var(--text-button);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.c-btn:hover {
+  background: var(--color-accent-press);
+  text-decoration: none;
+}
+
+.c-btn .icon {
+  inline-size: 22px;
+  block-size: 22px;
+  transition: transform var(--motion-duration-base) var(--motion-easing);
+}
+
+/* The arrow nudges toward the reading direction on hover (left in Arabic). Not under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .c-btn:hover .icon[data-icon-dir] {
+    transform: translateX(calc(var(--m-inline, -1) * 3px));
+  }
+}
+
+.c-btn--quiet {
+  background: var(--color-raised);
+  color: var(--color-text);
+  border-color: var(--color-text);
+}
+
+.c-btn--quiet:hover {
+  background: var(--color-quiet);
+}
+
+.c-btn--block {
+  inline-size: 100%;
+}
+
+/* ── Overline (section kicker) ─────────────────────────────────────────────────────────── */
+.c-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-overline);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-label);
+  color: var(--color-text-muted);
+}
+
+.c-overline::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+
+/* ── The learner's sentence (signature) ────────────────────────────────────────────────── */
+.c-sheet {
+  position: relative;
+  padding-block: var(--space-1) var(--space-2);
+  border-block-end: var(--border-width-field) solid var(--color-text);
+}
+
+.c-sheet__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+  color: var(--color-text-muted);
+}
+
+.c-sentence {
+  margin: 0;
+  font-family: var(--font-learner);
+  font-style: var(--font-learner-style);
+  font-size: var(--text-sentence);
+  line-height: var(--leading-sentence);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.c-part {
+  position: relative;
+  isolation: isolate;
+  padding: 0.02em 0.14em;
+  border-radius: var(--radius-mark);
+  background: transparent;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* The tint is a layer behind the word, so it can sweep (transform) from the word's start. */
+.c-part::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-mark);
+  background: var(--c-tint);
+  box-shadow: inset 0 calc(-1 * var(--part-underline)) 0 var(--c-line);
+  transform-origin: right center;
+}
+
+:root:dir(ltr) .c-part::before {
+  transform-origin: left center;
+}
+
+.c-part[data-part='what'] {
+  --c-tint: var(--color-part-what);
+  --c-line: var(--color-line-what);
+}
+
+.c-part[data-part='who'] {
+  --c-tint: var(--color-part-who);
+  --c-line: var(--color-line-who);
+}
+
+.c-part[data-part='style'] {
+  --c-tint: var(--color-part-style);
+  --c-line: var(--color-line-style);
+}
+
+/* Phone colour budget: a second part is plain text below 900 px. */
+@media (max-width: 899.98px) {
+  .c-part[data-phone-quiet]::before {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.c-tail {
+  white-space: nowrap;
+}
+
+.c-caret {
+  display: inline-block;
+  inline-size: 2.5px;
+  block-size: 1.05em;
+  margin-inline: 0.06em;
+  vertical-align: -0.16em;
+  border-radius: 1px;
+  background: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-caret {
+    animation: c-caret-blink var(--motion-caret) steps(1) 2.4s infinite;
+  }
+}
+
+@keyframes c-caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.c-filechip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-quiet);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  line-height: 1.3;
+}
+
+.c-filechip .icon {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+/* ── Source labels (CONTENT_GUIDELINES.md §6; DESIGN_SYSTEM.md) ─────────────────────────── */
+.c-source {
+  display: inline-block;
+  max-inline-size: 100%;
+  margin: 0;
+  font-size: var(--text-label);
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+.c-source__kind {
+  font-weight: var(--weight-semibold);
+}
+
+.c-source__kind::before {
+  content: '';
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  margin-inline-end: 8px;
+  border-radius: 2px;
+  background: currentColor;
+  vertical-align: 0.02em;
+}
+
+.c-source bdi {
+  white-space: nowrap;
+}
+
+.c-source--sim,
+.c-source--template {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  border: var(--border-width-field) dashed var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-raised);
+  font-weight: var(--weight-semibold);
+}
+
+.c-source--template {
+  border-style: dotted;
+}
+
+.c-origin {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-label);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ── The result stage (only behind a fresh result) ─────────────────────────────────────── */
+.c-stage {
+  position: relative;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-stage);
+  color: var(--color-on-stage);
+}
+
+.c-stage__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+  font-size: var(--text-label);
+  line-height: 1.4;
+  color: var(--color-on-stage-muted);
+}
+
+.c-stage[data-stage-linked] .c-stage__head {
+  padding-inline-end: var(--connector-lane, 56px);
+}
+
+.c-stage .c-source {
+  color: var(--color-on-stage);
+}
+
+.c-stage .c-source--sim,
+.c-stage .c-source--template {
+  background: transparent;
+  border-color: var(--color-on-stage-muted);
+}
+
+.c-stage .c-origin {
+  color: var(--color-on-stage-muted);
+}
+
+.c-shot {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-raised);
+}
+
+.c-shot img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Light frame for results shown as cards (not fresh): Mist, never the dark stage. */
+.c-frame {
+  position: relative;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-quiet);
+}
+
+/* ── Region brackets: the part of a result a word made ─────────────────────────────────── */
+.c-region {
+  position: absolute;
+  pointer-events: none;
+  --c: var(--color-line-what);
+}
+
+.c-region::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--c) 0 0) top right / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) top right / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) top left / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) top left / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom right / 1.5px 12px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / 12px 1.5px no-repeat,
+    linear-gradient(var(--c) 0 0) bottom left / 1.5px 12px no-repeat;
+}
+
+.c-region[data-part='who'] {
+  --c: var(--color-line-who);
+}
+
+.c-region[data-part='style'] {
+  --c: var(--color-line-style);
+}
+
+/* ── Tags ──────────────────────────────────────────────────────────────────────────────── */
+.c-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: var(--border-width) solid var(--color-progress-todo);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+}
+
+.c-tag .icon {
+  inline-size: 16px;
+  block-size: 16px;
+  stroke-width: 2.2;
+}
+
+/* ── Progress segments ─────────────────────────────────────────────────────────────────── */
+.c-progress {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-progress > li {
+  flex: 1;
+  block-size: 6px;
+  border-radius: 3px;
+  background: var(--color-progress-todo);
+}
+
+.c-progress > li.is-done {
+  background: var(--color-progress-done);
+}
+
+.c-progress > li.is-now {
+  background: var(--color-progress-now);
+}
+
+/* Full-bleed band without horizontal overflow (shadow spread, clipped to the band's height). */
+.c-band {
+  background: var(--color-raised);
+  box-shadow: 0 0 0 100vmax var(--color-raised);
+  clip-path: inset(0 -100vmax);
+}

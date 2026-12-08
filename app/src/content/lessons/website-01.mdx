@@ -120,14 +120,14 @@ export const facts = await toolFacts({
 
 حمّل الملفات الأربعة، وضعها في مجلد واحد اسمه `my-page`:
 
-- <a href={media('website-01/my-page/brief.md')} download="brief.md">brief.md</a>: املأه، أو ضع بدله الملف الذي حمّلته من الخطوة السابقة.
-- <a href={media('website-01/my-page/copy.txt')} download="copy.txt">copy.txt</a>: نصوص صفحتك.
-- <a href={media('website-01/my-page/AGENTS.md')} download="AGENTS.md">AGENTS.md</a>: قواعد الوكيل.
-- <a href={media('website-01/my-page/CLAUDE.md')} download="CLAUDE.md">CLAUDE.md</a>: سطر يضيف القواعد إلى كل جلسة في Claude Code.
+- <a href={media('website-01/my-page/brief.md')} download="brief.md"><bdi>brief.md</bdi></a>: املأه، أو ضع بدله الملف الذي حمّلته من الخطوة السابقة.
+- <a href={media('website-01/my-page/copy.txt')} download="copy.txt"><bdi>copy.txt</bdi></a>: نصوص صفحتك.
+- <a href={media('website-01/my-page/AGENTS.md')} download="AGENTS.md"><bdi>AGENTS.md</bdi></a>: قواعد الوكيل.
+- <a href={media('website-01/my-page/CLAUDE.md')} download="CLAUDE.md"><bdi>CLAUDE.md</bdi></a>: سطر يضيف القواعد إلى كل جلسة في Claude Code.
 
 وهذا طلب البناء للوكيل. غيّر ما بين القوسين، ثم انسخه.
 
-<SourceLabel source={{ kind: 'template', note: 'القالب نفسه جرّبناه على معرض الأفكار: Claude Code 2.1.337، claude-sonnet-5-5، 8 ديسمبر 2026.' }} />
+<SourceLabel source={{ kind: 'template', note: 'القالب نفسه جرّبناه على معرض الأفكار في 8 ديسمبر 2026، بأداة Claude Code 2.1.337 والنموذج claude-sonnet-5-5.' }} />
 
 <PromptBox client:load label="طلب البناء" rows={9} initial={buildPromptTemplate} />
 

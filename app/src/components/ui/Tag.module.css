@@ -1,0 +1,103 @@
+/* Tags and source labels — DESIGN_SYSTEM.md §5.5 and §5.8 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2rem;
+  padding-block: var(--space-1);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-progress-todo);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-raised);
+  color: var(--color-text);
+  font-size: var(--text-label);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.what {
+  border-color: transparent;
+  background-color: var(--color-part-what);
+}
+
+.who {
+  border-color: transparent;
+  background-color: var(--color-part-who);
+}
+
+.style {
+  border-color: transparent;
+  background-color: var(--color-part-style);
+}
+
+.missing {
+  border: var(--border-width-field) dashed var(--color-control-border);
+  background-color: transparent;
+}
+
+.missing.what {
+  border-color: var(--color-line-what);
+  background-color: transparent;
+}
+
+.missing.who {
+  border-color: var(--color-line-who);
+  background-color: transparent;
+}
+
+.missing.style {
+  border-color: var(--color-line-style);
+  background-color: transparent;
+}
+
+/* Source labels */
+.source {
+  display: inline-block;
+  max-width: 100%;
+  color: var(--color-text);
+  font-size: var(--text-label);
+  line-height: var(--leading-label);
+}
+
+.kind {
+  font-weight: var(--weight-semibold);
+}
+
+.real .kind::before {
+  content: '';
+  display: inline-block;
+  inline-size: 10px;
+  block-size: 10px;
+  margin-inline-end: var(--space-2);
+  border-radius: 2px;
+  background-color: currentcolor;
+}
+
+.simulation,
+.template {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 2px;
+  padding-inline: var(--space-3);
+  border: var(--border-width-field) dashed var(--color-control-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-raised);
+}
+
+.template {
+  border-style: dotted;
+}
+
+.onStage {
+  color: var(--color-on-stage);
+}
+
+.onStage.simulation,
+.onStage.template {
+  border-color: var(--color-on-stage-muted);
+  background-color: transparent;
+}
+
+.nowrap {
+  white-space: nowrap;
+}

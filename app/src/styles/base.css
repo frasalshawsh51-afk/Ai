@@ -1,8 +1,9 @@
 /*
- * Foundations: reset, RTL-safe defaults, focus, reduced motion.
- * Uses tokens only (see tokens.css). A brand changes tokens.css, not this file.
- * Use logical properties (margin-inline, padding-block, inset-inline-start...)
- * so the same CSS works in RTL and LTR.
+ * Foundations: reset, RTL-safe defaults, type roles, focus, reduced motion, and the
+ * design-system hooks for the interactive exercises. Tokens only (tokens.css).
+ * Documentation: DESIGN_SYSTEM.md (project root).
+ * Use logical properties (margin-inline, padding-block, inset-inline-start...) so the
+ * same CSS works right-to-left (Arabic, default) and left-to-right (English, later).
  */
 
 *,
@@ -14,40 +15,56 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-block: var(--space-8);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-bg);
+  background-color: var(--color-page);
   color: var(--color-text);
-  font-family: var(--font-family-base);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-body);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
   overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
+/* Headings: H1 and H2 speak in the display face (Markazi Text, never under 28 px);
+   H3 and H4 in the UI face. Interactive exercises keep every heading in the UI face. */
 h1,
-h2,
-h3 {
-  font-family: var(--font-family-heading);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-heading);
+h2 {
+  font-family: var(--font-display);
+  line-height: var(--leading-heading);
   margin-block: 0 var(--space-4);
 }
 
 h1 {
-  font-size: var(--font-size-2xl);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-bold);
 }
 
 h2 {
-  font-size: var(--font-size-xl);
-  margin-block-start: var(--space-8);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-semibold);
+  margin-block-start: var(--space-10);
 }
 
-h3 {
-  font-size: var(--font-size-lg);
+h3,
+h4 {
+  font-family: var(--font-ui);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-ui-heading);
+  margin-block: 0 var(--space-3);
+}
+
+[data-exercise] :is(h1, h2, h3, h4) {
+  font-family: var(--font-ui);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-ui-heading);
 }
 
 p,
@@ -77,6 +94,10 @@ a {
   text-underline-offset: 0.35em;
 }
 
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
 button,
 input,
 select,
@@ -85,12 +106,25 @@ textarea {
   color: inherit;
 }
 
+/* Native choices: the selected state is Ink (like a selected tile); sliders use the action colour. */
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-selected);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+input[type='range'] {
+  accent-color: var(--color-accent);
+  min-block-size: var(--tap-target-floor);
+}
+
 /* Code is left-to-right even inside Arabic text. */
 code,
 kbd,
 pre,
 samp {
-  font-family: var(--font-family-mono);
+  font-family: var(--font-code);
   font-size: 0.9em;
   direction: ltr;
   unicode-bidi: isolate;
@@ -101,10 +135,32 @@ pre {
   text-align: start;
 }
 
-/* Visible keyboard focus on every interactive element. */
+/* Never letter-space, justify or italicise Arabic. */
+:lang(ar) {
+  letter-spacing: 0;
+}
+
+em,
+i {
+  font-style: normal;
+  font-weight: var(--weight-semibold);
+}
+
+:lang(en) em,
+:lang(en) i {
+  font-style: italic;
+  font-weight: inherit;
+}
+
+/* Visible keyboard focus on every interactive element: an OUTLINE, so no component shadow can remove it. */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--color-focus);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* On the dark result stage the ring switches to the light cobalt. */
+[data-surface='stage'] :focus-visible {
+  outline-color: var(--color-focus-on-stage);
 }
 
 /* Skip-link target: focus moves here, no ring around the whole page. */
@@ -121,6 +177,13 @@ main:focus {
 
 .prose {
   max-width: var(--measure);
+}
+
+.prose--reading {
+  max-width: var(--measure-reading);
+  font-family: var(--font-reading);
+  font-size: var(--text-reading);
+  line-height: var(--leading-reading);
 }
 
 .visually-hidden {
@@ -142,10 +205,11 @@ main:focus {
   z-index: 100;
   padding-block: var(--space-2);
   padding-inline: var(--space-4);
-  background-color: var(--color-bg);
+  background-color: var(--color-raised);
   color: var(--color-text);
-  border: var(--border-width) solid var(--color-border-strong);
+  border: var(--border-width-field) solid var(--color-text);
   border-radius: var(--radius-sm);
+  font-weight: var(--weight-semibold);
 }
 
 .skip-link:not(:focus) {
@@ -156,6 +220,112 @@ main:focus {
   clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
+}
+
+/* Icons that point a direction («التالي», «رجوع») are drawn for right-to-left and mirror in left-to-right. */
+[dir='ltr'] [data-icon-dir] {
+  transform: scaleX(-1);
+}
+
+/* (kept separate: a browser without :dir() must not drop the rule above) */
+:dir(ltr) [data-icon-dir] {
+  transform: scaleX(-1);
+}
+
+/* ── Design-system hooks for the interactive exercises (app/src/exercises/) ────────────
+   The exercises style structure with tokens; these rules give their state hooks the
+   system's visual language. Edges: solid = real or done, dashed = prepared or «not yet»,
+   dotted = template; the «لمن» line colour marks «a gap to fill», never red. */
+
+/* Lesson stepper: 7 segments, done = Ink, current = Cobalt, upcoming = Pewter (≥ 3:1). */
+[data-exercise='lesson-stepper'] li[data-state='upcoming'],
+[data-exercise='lesson-stepper'] li[data-state='static'] {
+  border-block-start-color: var(--color-progress-todo);
+}
+
+[data-exercise='lesson-stepper'] li[data-state='done'] {
+  border-block-start-color: var(--color-progress-done);
+}
+
+[data-exercise='lesson-stepper'] li[data-state='current'] {
+  border-block-start-color: var(--color-progress-now);
+}
+
+/* Source labels (SourceLabel): a start edge in the label's line style. */
+[data-source] {
+  padding-inline-start: var(--space-3);
+  border-inline-start: 3px solid var(--color-text);
+}
+
+[data-source='simulation'] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--color-control-border);
+}
+
+[data-source='template'] {
+  border-inline-start-style: dotted;
+  border-inline-start-color: var(--color-control-border);
+}
+
+/* Prompt compare: the learner's marks. */
+[data-exercise='prompt-compare'] p[data-kind='correct'] {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+[data-exercise='prompt-compare'] p[data-kind='rethink'],
+[data-exercise='prompt-compare'] p[data-kind='revealed'] {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--color-line-who);
+}
+
+[data-exercise='prompt-compare'] p[data-kind='revealed'] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--color-control-border);
+}
+
+/* Prompt studio: the simple automatic check. */
+[data-exercise='prompt-studio'] [role='status'][data-kind='ok'],
+[data-exercise='prompt-studio'] [role='status'][data-kind='nudge'],
+[data-exercise='prompt-studio'] [role='status'][data-kind='skipped'] {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--color-text);
+}
+
+[data-exercise='prompt-studio'] [role='status'][data-kind='nudge'] {
+  border-inline-start-color: var(--color-line-who);
+}
+
+[data-exercise='prompt-studio'] [role='status'][data-kind='skipped'] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--color-control-border);
+}
+
+/* File tree: which tool reads the file. auto = solid Ink, import = solid Slate, open = dashed, no = dotted. */
+[data-exercise='file-tree'] [data-status] {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--color-text);
+}
+
+[data-exercise='file-tree'] [data-status='import'] {
+  border-inline-start-color: var(--color-control-border);
+}
+
+[data-exercise='file-tree'] [data-status='open'] {
+  border-inline-start-style: dashed;
+  border-inline-start-color: var(--color-control-border);
+}
+
+[data-exercise='file-tree'] [data-status='no'] {
+  border-inline-start-style: dotted;
+  border-inline-start-color: var(--color-progress-todo);
+}
+
+/* Windows high contrast and other forced colours: keep edges and focus visible. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
 
 /* Motion: smooth scrolling only when the user has not asked for less motion. */

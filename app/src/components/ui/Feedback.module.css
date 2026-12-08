@@ -1,0 +1,74 @@
+/* Feedback notes — DESIGN_SYSTEM.md §5.9 */
+.note {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--color-hairline);
+  border-inline-start: 3px solid var(--color-text);
+  border-radius: var(--radius-md);
+  background-color: var(--color-raised);
+  color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+.icon {
+  margin-block-start: 0.15em;
+}
+
+.body > :last-child {
+  margin-block-end: 0;
+}
+
+.kindLabel {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-label);
+}
+
+.weak.what {
+  border-inline-start-color: var(--color-line-what);
+}
+
+.weak.what .icon {
+  color: var(--color-line-what);
+}
+
+.weak.who {
+  border-inline-start-color: var(--color-line-who);
+}
+
+.weak.who .icon {
+  color: var(--color-line-who);
+}
+
+.weak.style {
+  border-inline-start-color: var(--color-line-style);
+}
+
+.weak.style .icon {
+  color: var(--color-line-style);
+}
+
+.success {
+  border-inline-start-color: var(--color-text);
+}
+
+.info {
+  border-inline-start-color: var(--color-control-border);
+}
+
+.info .icon {
+  color: var(--color-text-muted);
+}
+
+.alert {
+  border-inline-start-color: var(--color-alert-text);
+}
+
+.alert .icon {
+  color: var(--color-alert-text);
+}

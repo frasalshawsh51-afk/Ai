@@ -1,6 +1,6 @@
 # PROJECT_STATUS — authoritative state
 
-Last updated: 2026-12-08 21:43 (Asia/Riyadh) by the lead agent (main OpenClaw session).
+Last updated: 2026-12-08 21:55 (Asia/Riyadh) by the lead agent (main OpenClaw session).
 
 ## Current phase
 **Phase One — Brand and Creative Direction:** routes done and evaluated; **Route B «يصير» selected 21:12**; design system and logo refinement running. In parallel (independent of the brand): Phase Two learning design, tool research, and the technical architecture spike. No website building before a visual identity is selected.
@@ -26,6 +26,7 @@ Last updated: 2026-12-08 21:43 (Asia/Riyadh) by the lead agent (main OpenClaw se
 | D19 | **Global-ready brand (owner 21:40).** Arabic first, English (LTR) as a planned second locale: the Latin «Creativia Academy» wordmark and an icon that works without Arabic are first-class; the design system uses logical properties and a matching Latin type pairing; the app's i18n keeps an `en` locale possible. Global trademark search (WIPO Global Brand Database) needed before launch. | Owner | — |
 | D20 | **Owner delegated creative and build decisions (21:42): «ابدأ البناء… المهم البناء والموقع والرؤية والتحركات والتمريرات وكل شي»; he will review afterwards.** Defaults taken: typography option أ (Markazi Text + IBM Plex Sans Arabic); free OFL fonts only (no paid licence); no accounts/certificates in v1 (local progress); premium motion and scroll interactions are a first-class requirement. | Owner | Yes |
 | D21 | Labels: prepared simulations are labelled «محاكاة مُعدّة» everywhere (CONTENT_GUIDELINES is authoritative; the brand boards' «محاكاة جاهزة» was a test string). Real outputs: «نتيجة حقيقية — الأداة، النموذج، التاريخ». | Consistency | Yes |
+| D22 | **Typography (owner 21:52, supersedes D17's face choice): Thmanyah Sans** — the face used in the owner's Arsefah project — for headings, UI and reading; IBM Plex Sans Arabic fallback. Owner's licensed files are kept local only (`brand/assets/fonts/thmanyah/`, gitignored); unmodified; web use as part of the bundled site; confirm with ask@thmanyah.com before public launch. Logo letters cannot be modified Thmanyah glyphs (derivative works); the drawn logo «الجرّة الأولى» uses OFL Markazi outlines. Proposal board for the owner: `brand/proposals/proposal-1600.png` (vision, type, 3 logo options, colours, site preview). | Owner | Yes |
 | D15 | The project is a Git repository pushed to https://github.com/frasalshawsh51-afk/Ai (**public**), at the owner's request (21:40). First commit 07bdf12. The lead commits and pushes; agents never do. Nested run repos stored as bundles in `runs/context-demo/`. | Owner request | — |
 | D14 | **Selected identity: Route B «كلامك يصير شيئًا», name «يصير».** Both the lead and the independent panel chose B (lead 8.15 vs C 7.7 vs A 7.2; panel weighted 7.58 vs 6.93 vs 6.33). Fixes and borrowings in `brand/selected/SELECTION.md`. | `brand/review/` | Yes (one token file) |
 | D6 | Agents run on the Claude subscription (its 5-hour window reset at 19:20). If it hits the limit, respawn on the API-key profile. | Cost | Yes |
@@ -45,7 +46,7 @@ Last updated: 2026-12-08 21:43 (Asia/Riyadh) by the lead agent (main OpenClaw se
 | Phase 3 homepage, paths, motion & scroll | `site-experience` | `app/src/pages/index.astro`, `app/src/pages/paths/`, `app/src/components/home|paths/`, `app/src/features/motion/`, `app/public/media/home/`, home/paths specs | premium homepage (signature sentence→result hero, destinations on first phone screen, scroll storytelling), path pages, motion system | run 82af333c started 21:43 |
 | Phase 3 platform pages | `platform-pages` | `app/src/pages/tools|studio|my/`, `404.astro`, `app/src/components/directory|studio|my/`, `app/src/features/tool-sheet/`, tools/studio/my specs | tool directory + detail pages, tool side sheet, prompt studio page, «تقدّمي» | run b6874a36 started 21:43 |
 | Design system (from route B) | `design-system` | `DESIGN_SYSTEM.md`, `brand/selected/` (not `logo/`), `app/src/styles/`, `app/src/assets/fonts/`, `app/src/components/ui|layout/`, `BaseLayout.astro` | tokens, components foundations, guidelines, example interfaces, app integration | run 41a56df5 started 21:13 |
-| Logo refinement | `logo-design` | `brand/selected/logo/` | custom «يصير» lettering, app icon, favicon, size tests, LOGO.md | run 32d82387 started 21:13 |
+| Logo refinement | `logo-design` | `brand/selected/logo/` | custom «يصير» lettering, app icon, favicon, size tests, LOGO.md | run 32d82387 · **done** 21:53 — «الجرّة الأولى»: kaf stroke and C terminal in Cobalt; Arabic/Latin/bilingual lockups, icon, favicon, size tests, LOGO.md |
 | Phase Three build | feature agents (to be planned) | `app/` per feature | homepage, path selection, AI intro, website journey, visual journey, Markdown lesson, prompt studio, tool directory, progress | after design system |
 
 ## Findings that changed files

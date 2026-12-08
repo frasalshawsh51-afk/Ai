@@ -1,0 +1,837 @@
+/*
+ * Platform pages (tool directory, tool pages, prompt studio page, «تقدّمي», 404).
+ * Tokens only (scripts/check-tokens.mjs). Role tokens from DESIGN_SYSTEM.md with
+ * the skeleton's legacy names as fallbacks, so the pages work before and after
+ * the brand tokens are synced into src/styles/tokens.css.
+ * Logical properties only (RTL now, LTR later).
+ */
+.pf {
+  --pf-raised: var(--color-raised, var(--color-bg));
+  --pf-quiet: var(--color-quiet, var(--color-surface));
+  --pf-line: var(--color-hairline, var(--color-border-subtle));
+  --pf-control: var(--color-control-border, var(--color-border-strong));
+  --pf-field: var(--color-field-border, var(--color-text));
+  --pf-accent: var(--color-accent, var(--color-action));
+  --pf-on-accent: var(--color-on-accent, var(--color-on-action));
+  --pf-selected: var(--color-selected, var(--color-text));
+  --pf-on-selected: var(--color-on-selected, var(--color-bg));
+  --pf-alert: var(--color-alert-text, var(--color-text));
+  --pf-label: var(--text-label, var(--font-size-sm));
+  --pf-body: var(--text-body, var(--font-size-base));
+  --pf-lead: var(--text-lead, var(--font-size-lg));
+  --pf-h3: var(--text-h3, var(--font-size-lg));
+  --pf-radius: var(--radius-md);
+  --pf-radius-sm: var(--radius-sm);
+  --pf-shadow: var(--elevation-1, none);
+  --pf-shadow-hover: var(--elevation-2, none);
+  --pf-gap: var(--space-6);
+  --pf-tap: var(--tap-target-min);
+  padding-block-end: var(--space-12);
+}
+
+.pf :where(h2) {
+  margin-block: 0 var(--space-3);
+}
+
+.pf :where(h3) {
+  font-family: var(--font-ui, var(--font-family-base));
+  font-size: var(--pf-h3);
+  margin-block: 0 var(--space-2);
+}
+
+/* ── Page head ─────────────────────────────────────────────────────── */
+.pf-head {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 46rem;
+  margin-block-end: var(--space-8);
+}
+
+.pf-head h1 {
+  margin: 0;
+}
+
+.pf-lead {
+  margin: 0;
+  font-size: var(--pf-lead);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.pf-meta {
+  margin: 0;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-crumbs {
+  margin: 0 0 var(--space-4);
+  font-size: var(--pf-label);
+}
+
+.pf-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-floor, 44px);
+}
+
+/* ── Panels and sections ───────────────────────────────────────────── */
+.pf-section {
+  margin-block: 0 var(--space-12);
+}
+
+.pf-section > h2 {
+  font-size: var(--text-h2, var(--font-size-xl));
+}
+
+.pf-section-line {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-muted);
+  max-width: var(--measure);
+}
+
+.pf-panel {
+  background: var(--pf-raised);
+  border: var(--border-width) solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow);
+  padding: var(--space-5, var(--space-4)) var(--space-6);
+}
+
+.pf-quiet {
+  background: var(--pf-quiet);
+  border-radius: var(--pf-radius);
+  padding: var(--space-4) var(--space-5, var(--space-4));
+}
+
+.pf-reading {
+  font-family: var(--font-reading, var(--font-family-base));
+  font-size: var(--text-reading, var(--font-size-base));
+  line-height: var(--leading-reading, var(--line-height-body));
+  max-width: var(--measure-reading, var(--measure));
+}
+
+/* ── Buttons (links and buttons that look like the ui/Button) ──────── */
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--pf-tap);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5, var(--space-4));
+  border: var(--border-width-field, var(--border-width)) solid var(--pf-field);
+  border-radius: var(--pf-radius);
+  background: var(--pf-raised);
+  color: var(--color-text);
+  font-size: var(--text-button, var(--font-size-sm));
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.pf-btn:hover:not(:disabled) {
+  background: var(--pf-quiet);
+}
+
+.pf-btn--primary {
+  background: var(--pf-accent);
+  border-color: var(--pf-accent);
+  color: var(--pf-on-accent);
+}
+
+.pf-btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-press, var(--color-action-hover));
+}
+
+.pf-btn--small {
+  min-height: var(--tap-target-floor, 44px);
+  padding-inline: var(--space-3);
+  font-size: var(--pf-label);
+}
+
+.pf-btn:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* ── Chips (toggle buttons with aria-pressed) ──────────────────────── */
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-floor, 44px);
+  padding-inline: var(--space-4);
+  border: var(--border-width) solid var(--pf-control);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-raised);
+  color: var(--color-text);
+  font-size: var(--pf-label);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.pf-chip:hover {
+  background: var(--pf-quiet);
+}
+
+.pf-chip[aria-pressed='true'] {
+  border-color: var(--pf-selected);
+  box-shadow: inset 0 0 0 1px var(--pf-selected);
+  background: var(--pf-raised);
+}
+
+.pf-chip[aria-pressed='true']::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--pf-selected);
+}
+
+/* ── Tags (not interactive) ────────────────────────────────────────── */
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--pf-control);
+  border-radius: var(--pf-radius-sm);
+  font-size: var(--pf-label);
+  line-height: 1.4;
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-tag--quiet {
+  border-color: transparent;
+  background: var(--pf-quiet);
+}
+
+/* «يُؤكَّد»: dashed, like a slot that is still to be filled (DESIGN_SYSTEM §1.6). */
+.pf-pending {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: var(--space-2);
+  padding-inline: var(--space-2);
+  border: var(--border-width-field, var(--border-width)) dashed var(--pf-control);
+  border-radius: var(--radius-mark, var(--radius-sm));
+  font-size: var(--pf-label);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ── Fields ────────────────────────────────────────────────────────── */
+.pf-field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pf-field label {
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-input {
+  inline-size: 100%;
+  min-height: var(--pf-tap);
+  padding-inline: var(--space-4);
+  border: var(--border-width-field, var(--border-width)) solid var(--pf-field);
+  border-radius: var(--pf-radius);
+  background: var(--pf-raised);
+}
+
+.pf-hint {
+  margin: 0;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-alert {
+  color: var(--pf-alert);
+}
+
+/* ── Code (commands, file names): always LTR, isolated ─────────────── */
+.pf-code {
+  display: block;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  overflow-x: auto;
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-quiet);
+  font-family: var(--font-code, var(--font-family-mono));
+  font-size: var(--text-code, var(--font-size-sm));
+  line-height: 1.6;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pf-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* ── Lists of facts ────────────────────────────────────────────────── */
+.pf-facts {
+  display: grid;
+  gap: var(--space-5, var(--space-4));
+  margin: 0;
+}
+
+.pf-facts > div {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-end: var(--space-4);
+  border-block-end: var(--border-width) solid var(--pf-line);
+}
+
+.pf-facts > div:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+
+.pf-facts dt {
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-facts dd {
+  margin: 0;
+}
+
+.pf-source {
+  margin: var(--space-1) 0 0;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-source a {
+  overflow-wrap: anywhere;
+}
+
+/* ── Empty states ─────────────────────────────────────────────────── */
+.pf-empty {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-6);
+  border: var(--border-width-field, var(--border-width)) dashed var(--pf-control);
+  border-radius: var(--pf-radius);
+}
+
+.pf-empty p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .pf-head {
+    margin-block-end: var(--space-10, var(--space-8));
+  }
+}
+
+/* ── Directory ────────────────────────────────────────────────────── */
+.pf-filters {
+  display: grid;
+  gap: var(--space-5, var(--space-4));
+  margin-block-end: var(--space-4);
+}
+
+.pf-filters__label {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-filters__group .pf-hint {
+  margin-block-start: var(--space-2);
+}
+
+.pf-dir__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--pf-tap);
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.pf-dir__count {
+  margin: 0;
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-dir__section {
+  margin-block-end: var(--space-12);
+}
+
+.pf-dir__section > h2 {
+  font-size: var(--text-h2, var(--font-size-xl));
+}
+
+.pf-dir__also {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+
+.pf-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5, var(--space-4));
+  background: var(--pf-raised);
+  border: var(--border-width) solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow);
+  transition: box-shadow var(--motion-duration-fast) var(--motion-easing), border-color var(--motion-duration-fast) var(--motion-easing);
+}
+
+.pf-card:hover {
+  box-shadow: var(--pf-shadow-hover);
+  border-color: var(--pf-control);
+}
+
+.pf-card__head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pf-card__kind,
+.pf-card__vendor {
+  margin: 0;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-card__name {
+  margin: 0;
+  font-size: var(--text-h3, var(--font-size-lg));
+  line-height: 1.3;
+}
+
+.pf-card__link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* The whole card opens the tool page; the sources link stays above it. */
+.pf-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--pf-radius);
+}
+
+.pf-card__link:hover {
+  text-decoration: underline;
+}
+
+.pf-card:has(.pf-card__link:focus-visible) {
+  border-color: var(--pf-selected);
+}
+
+.pf-card__what {
+  margin: 0;
+}
+
+.pf-card__facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--pf-label);
+  line-height: 1.6;
+}
+
+.pf-card__facts > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.pf-card__facts dt {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-card__facts dd {
+  margin: 0;
+}
+
+.pf-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: auto;
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-width) solid var(--pf-line);
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-card__foot p {
+  margin: 0;
+}
+
+.pf-card__sources {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target-floor, 44px);
+}
+
+@media (min-width: 700px) {
+  .pf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pf-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .pf-filters__search {
+    grid-column: 1 / -1;
+    max-width: 32rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .pf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pf-filters {
+    grid-template-columns: minmax(16rem, 22rem) minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .pf-filters__search {
+    grid-column: auto;
+  }
+}
+
+/* ── «ارجع للدرس» (fixed at the bottom while browsing from a lesson) ── */
+.pf-back {
+  position: fixed;
+  inset-inline: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 36rem;
+  margin-inline: auto;
+  padding: var(--space-1);
+  background: var(--pf-raised);
+  border: var(--border-width-field, var(--border-width)) solid var(--pf-field);
+  border-radius: var(--pf-radius);
+  box-shadow: var(--pf-shadow-hover);
+}
+
+.pf-back__link {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--pf-tap);
+  padding-inline: var(--space-3);
+  border-radius: var(--pf-radius-sm);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+}
+
+.pf-back__arrow {
+  flex: none;
+}
+
+.pf-back__hide {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--pf-tap);
+  block-size: var(--pf-tap);
+  border: 0;
+  border-radius: var(--pf-radius-sm);
+  background: transparent;
+  font-size: var(--pf-lead);
+  cursor: pointer;
+}
+
+.pf-back__hide:hover {
+  background: var(--pf-quiet);
+}
+
+.pf-back__spacer {
+  block-size: calc(var(--pf-tap) + var(--space-8));
+}
+
+/* ── Install steps ────────────────────────────────────────────────── */
+.pf-install {
+  display: grid;
+  gap: var(--space-5, var(--space-4));
+}
+
+.pf-install__os {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pf-install__os[hidden] {
+  display: none;
+}
+
+.pf-install__os-name {
+  margin: 0;
+  font-size: var(--pf-body);
+}
+
+.pf-install__entry {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pf-install__label {
+  margin: 0;
+  font-size: var(--pf-label);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  color: var(--color-text-muted);
+}
+
+.pf-install__steps {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.pf-cmd {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.pf-cmd__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.pf-cmd__row .pf-code {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf-cmd__row .pf-copy {
+  flex: none;
+}
+
+.pf-cmd__alt {
+  align-items: center;
+}
+
+.pf-cmd__or {
+  flex: none;
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+.pf-cmd__note,
+.pf-cmd__text {
+  margin: 0;
+  font-size: var(--pf-label);
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.pf-cmd__text[dir='ltr'],
+.pf-cmd__note[dir='ltr'] {
+  text-align: start;
+}
+
+.pf-cmd__text a {
+  overflow-wrap: anywhere;
+}
+
+/* ── Tool page ────────────────────────────────────────────────────── */
+.pf-tool {
+  display: grid;
+  gap: var(--space-10, var(--space-8));
+}
+
+.pf-tool__intro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.pf-tool__name {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.pf-tool__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pf-tool__summary {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.pf-tool__summary > div {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pf-tool__summary dt {
+  font-size: var(--pf-label);
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  color: var(--color-text-muted);
+}
+
+.pf-tool__summary dd {
+  margin: 0;
+  font-size: var(--pf-body);
+}
+
+.pf-tool__what {
+  margin: 0;
+  font-size: var(--pf-lead);
+  line-height: 1.6;
+}
+
+.pf-tool section > h2 {
+  font-size: var(--text-h2, var(--font-size-xl));
+}
+
+.pf-list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-list > li {
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-width-selected, 2px) solid var(--pf-line);
+}
+
+.pf-list p {
+  margin: 0;
+}
+
+.pf-table-wrap {
+  overflow-x: auto;
+  margin-block-start: var(--space-3);
+}
+
+.pf-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--pf-label);
+}
+
+.pf-table caption {
+  text-align: start;
+  padding-block-end: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.pf-table th,
+.pf-table td {
+  padding: var(--space-2) var(--space-3);
+  border-block-end: var(--border-width) solid var(--pf-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.pf-details > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--pf-tap);
+  cursor: pointer;
+  font-weight: var(--weight-semibold, var(--font-weight-bold));
+  color: var(--pf-accent);
+}
+
+.pf-sources {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-sources li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.pf-sources a {
+  overflow-wrap: anywhere;
+}
+
+.pf-sources small {
+  font-size: var(--pf-label);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .pf-tool__intro {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-12);
+  }
+
+  .pf-tool__cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}

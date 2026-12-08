@@ -1,0 +1,298 @@
+---
+title: أول صفحة حقيقية بوكيل برمجة
+summary: تبني صفحتك بـ Claude Code داخل مجلدك، أو تفتح ملفات تجربة حقيقية بلا حساب وتراجع ما كتبه الوكيل.
+level: 1
+minutes: 12
+---
+
+import LessonStepper from '@/exercises/lesson-stepper/LessonStepper';
+import Deeper from '@/exercises/lesson-stepper/Deeper';
+import DevicePreview from '@/exercises/device-preview/DevicePreview';
+import FileTree from '@/exercises/file-tree/FileTree';
+import PromptBox from '@/exercises/prompt-box/PromptBox';
+import { SourceLabel } from '@/exercises/shared/SourceLabel';
+import { WEBSITE_RUN, P15, trainingFolder, buildPromptTemplate } from './_shared/website';
+import { toolFacts, toolHref, lessonHref, media } from './_shared/tools';
+
+export const facts = await toolFacts({
+  ccAccount: 'claude-code.account_required',
+  ccAge: 'claude-code.min_age',
+  ccMac: 'claude-code.install.macos',
+  ccWin: 'claude-code.install.windows_powershell',
+  ccDocs: 'claude-code.official_docs_url',
+  ccStart: 'claude-code.ui.manual_mode.start_command',
+  ccAlias: 'claude-code.ui.manual_mode.alias',
+  ccStatus: 'claude-code.ui.manual_mode.value',
+  ccModeNote: 'claude-code.ui.manual_mode.note_ar',
+  codexAccount: 'openai-codex.account_required',
+  codexAge: 'openai-codex.min_age!short',
+  codexMac: 'openai-codex.install.macos',
+  codexWin: 'openai-codex.install.windows_powershell',
+  codexDocs: 'openai-codex.official_docs_url',
+  checked: 'claude-code.verified_on',
+});
+
+<LessonStepper client:load lessonId="website-02" allowSkip>
+<div slot="result">
+
+### أول نسخة طلعت في 52 ثانية
+
+هذه الصفحة كما كتبها الوكيل أول مرة، قبل أي تعديل. في الدرس القادم نكتشف فيها مشكلتين.
+
+<DevicePreview client:load title="أول نسخة من صفحة معرض الأفكار، بيانات تدريبية" src={media('website-02/page-v1/index.html')} source={WEBSITE_RUN} />
+
+<Deeper summary="كيف انصنعت؟">
+
+أرسلنا البرومبت P15 إلى Claude Code داخل مجلد التدريب. قرأ الملفات، ثم كتب الصفحة وملف التنسيق وتقريرًا. لم يكن معه متصفح، فقال صراحة إنه لم يفحص الصفحة بنفسه.
+
+كانت معه أدوات قراءة الملفات وكتابتها فقط، بلا طرفية ولا متصفح ولا إنترنت. أنت ستعمل في الوضع اليدوي، وتوافق على كل تعديل بنفسك.
+
+</Deeper>
+
+</div>
+<div slot="idea">
+
+### الوكيل يشتغل داخل مجلد واحد
+
+تفتح الوكيل داخل مجلد مشروعك فقط. يقرأ الموجز والقواعد، ثم يطلب إذنك قبل أن ينشئ ملفًا أو يغيّره. بعدها تفتح الصفحة في متصفحك.
+
+1. **يقرأ قبل أن يكتب.**
+2. **يكتب بعد موافقتك.**
+3. **تفتحها أنت وتراجع.**
+
+ترتيب ما فعله الوكيل في تجربتنا الحقيقية:
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} trainingData />
+
+1. بحث في المجلد عن الملفات.
+2. قرأ `AGENTS.md`، ثم `brief.md` و`copy.txt` و`images/alt.txt` والصورة.
+3. كتب `index.html` و`styles.css`.
+4. بحث في ملفاته عن روابط خارجية.
+5. كتب تقريره `REPORT.md`.
+
+</div>
+<div slot="tool">
+
+### كيف تبني صفحتك اليوم؟
+
+اختر طريقًا في الخطوة الجاية. كل طريق يوصلك إلى صفحة حقيقية تفتحها في متصفحك.
+
+- **عندي Claude Code:** أبني صفحتي من ملفاتي على الكمبيوتر. الحساب: {facts.ccAccount.text} العمر: {facts.ccAge.text}
+- **أستخدم Codex:** البديل من OpenAI، بالملفات والبرومبت نفسها. الحساب: {facts.codexAccount.text} العمر: {facts.codexAge.text}.
+- **ما عندي حساب:** أفتح ملفات تجربة حقيقية وأراجعها، على الجوال أو الكمبيوتر.
+
+تحققنا من هذه الشروط في {facts.checked.text}. البطاقة كاملة: <a href={toolHref('claude-code')}><bdi>Claude Code</bdi></a>، و<a href={toolHref('openai-codex')}><bdi>Codex</bdi></a>.
+
+<Deeper summary="ثبّت Claude Code مرة وحدة">
+
+اختر نظام جهازك، وانسخ أمر التثبيت الرسمي كما هو في الطرفية.
+
+<PromptBox client:load label="أمر التثبيت في macOS" rows={2} initial={facts.ccMac.text} />
+
+<PromptBox client:load label="أمر التثبيت في Windows (PowerShell)" rows={2} initial={facts.ccWin.text} />
+
+بعد التثبيت افتح طرفية جديدة، واكتب `claude --version`. إذا ظهر رقم إصدار وبعده (Claude Code)، فالتثبيت ناجح. ما ظهر؟ أغلق الطرفية وافتحها من جديد، ثم أعد الأمر.
+
+نسخنا الأوامر من <a href={facts.ccDocs.text}>التوثيق الرسمي</a> في {facts.checked.text}، وهي تتغيّر أحيانًا.
+
+</Deeper>
+
+</div>
+<div slot="try">
+
+### ابنِ صفحتك، أو افتح ملفات تجربتنا
+
+افتح طريقك. طريق Claude Code وطريق Codex يحتاجان كمبيوتر؛ طريق الملفات الجاهزة يعمل على الجوال أيضًا.
+
+<Deeper summary="طريق Claude Code: أبني صفحتي من ملفاتي">
+
+#### 1. افتح الوكيل داخل مجلدك فقط
+
+انقل مجلد `my-page` إلى سطح المكتب، ثم اكتب الأمرين بالترتيب. الأول يدخلك المجلد، والثاني يشغّل الوكيل في الوضع اليدوي.
+
+<pre><code>cd Desktop/my-page{'\n'}{facts.ccStart.text}</code></pre>
+
+- أول مرة يفتح لك المتصفح لتسجيل الدخول.
+- إذا سألك هل تثق بالمجلد، فتأكد أنه `my-page`، ثم وافق.
+- لا تشغّله من المجلد الرئيسي أو سطح المكتب كله.
+- في الوضع اليدوي يظهر في شريط الحالة: <bdi lang="en">{facts.ccStatus.text}</bdi>. {facts.ccModeNote.text}
+- الأمر نفسه يعمل بالقيمة القديمة للوضع: <bdi lang="en">{facts.ccAlias.text}</bdi>.
+
+#### 2. الصق طلبك واضغط Enter
+
+هذا طلب البناء من الدرس الأول. الوكيل يقرأ ملفاتك أولًا، ثم يبدأ.
+
+<SourceLabel source={{ kind: 'template', note: 'القالب نفسه جرّبناه على معرض الأفكار في 8 ديسمبر 2026، بأداة Claude Code 2.1.337 والنموذج claude-sonnet-5-5.' }} />
+
+<PromptBox client:load label="طلب البناء" rows={8} initial={buildPromptTemplate} />
+
+#### 3. اقرأ الطلب قبل ما توافق
+
+الوكيل في الوضع اليدوي يسألك قبل كل تعديل. تدرّب على ثلاثة طلبات: أتوافق أم ترفض؟
+
+<SourceLabel source={{ kind: 'simulation', note: 'طلبات تدريبية كتبناها نحن، وشكل الطلب الحقيقي قد يختلف.' }} />
+
+<Deeper summary="يريد إنشاء الملف my-page/index.html">
+
+وافق. ملف متوقع، وداخل مجلدك.
+
+</Deeper>
+
+<Deeper summary="يريد إنشاء الملف my-page/styles.css">
+
+وافق. ملف متوقع، وداخل مجلدك.
+
+</Deeper>
+
+<Deeper summary="يريد تشغيل أمر: npm install bootstrap">
+
+ارفض واسأله لماذا يحتاجه. هذا أمر يثبّت مكتبة من الإنترنت، وقواعد مشروعك تمنع المكتبات الخارجية. والأمر الذي توافق عليه قد يكتب خارج المجلد، فاقرأه كاملًا.
+
+</Deeper>
+
+#### 4. افتح صفحتك في المتصفح
+
+انقر `index.html` نقرًا مزدوجًا، أو اكتب الأمر الذي ذكره الوكيل في تقريره. ما انفتحت؟ تأكد أن الملف داخل `my-page`، واسأل الوكيل: كيف أفتح المعاينة؟
+
+</Deeper>
+
+<Deeper summary="طريق Codex: نفس المجلد ونفس الطلب">
+
+Codex يقرأ `AGENTS.md` قبل أي عمل، فقواعد مشروعك تصل إليه كما هي.
+
+<PromptBox client:load label="أمر تثبيت Codex في macOS" rows={2} initial={facts.codexMac.text} />
+
+<PromptBox client:load label="أمر تثبيت Codex في Windows (PowerShell)" rows={2} initial={facts.codexWin.text} />
+
+1. افتح الطرفية داخل `my-page`، واكتب `codex`، ثم سجّل الدخول بحساب ChatGPT.
+2. الصق برومبتك نفسه، ووافق على ما يطلبه بعد أن تقرأه.
+
+ما جرّبنا هذا الطلب في Codex بعد، فقد تختلف النتيجة. الخطوات من <a href={facts.codexDocs.text}>توثيق Codex الرسمي</a>، تحققنا منه في {facts.checked.text}.
+
+</Deeper>
+
+#### ما عندي حساب: هذا ما أعطيناه للوكيل
+
+مجلد تدريب فيه موجز ونصوص وقواعد وصورة، وطلب من 8 أسطر. افتح كل ملف.
+
+<FileTree client:load project={trainingFolder} headingLevel={4} />
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} kindText="جرّبناه" />
+
+<blockquote style={{ whiteSpace: 'pre-line' }}>{P15}</blockquote>
+
+#### اقرأ ردّه: أي ملفات أنشأ؟
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} trainingData />
+
+> أنشأت الصفحة العربية RTL، **لكني لم أشغّلها**، فلا يتوفر لي هنا متصفح ولا أداة تشغيل أوامر. لذلك لم يتم فحص العرضين 390 و1280، ولا تجربة الزر ولوحة المفاتيح.
+>
+> …
+>
+> **الملفات الجديدة** (كلها داخل `ideas-exhibition`)
+> - `index.html`
+> - `styles.css`
+> - `REPORT.md`: سجل المهمة والفحوص
+>
+> **المعاينة:** انقر `index.html` نقرًا مزدوجًا، أو نفّذ `open index.html` من داخل المجلد.
+
+<Deeper summary="هل كان brief.md أو copy.txt من الملفات الجديدة؟">
+
+لا. كانا في المجلد قبل التجربة، والوكيل قرأهما فقط. الملفات الجديدة ثلاثة: `index.html` و`styles.css` و`REPORT.md`، وقائمته تطابق ما في المجلد.
+
+</Deeper>
+
+#### افتح الصفحة التي كتبها
+
+هذه ملفات الوكيل كما هي، بلا أي تعديل منّا. رأيتها في أول خطوة، وتقدر تفتحها كاملة في صفحة مستقلة:
+
+- <a href={media('website-02/page-v1/index.html')}>افتح أول نسخة من الصفحة</a>
+- حمّل ملفاتها: <a href={media('website-02/page-v1/index.html')} download="index.html"><bdi>index.html</bdi></a>، و<a href={media('website-02/page-v1/styles.css')} download="styles.css"><bdi>styles.css</bdi></a>، و<a href={media('website-02/page-v1/images/hero.jpg')} download="hero.jpg"><bdi>hero.jpg</bdi></a> داخل مجلد اسمه `images`.
+
+</div>
+<div slot="improve">
+
+### اقرأ التقرير: وش اللي ما فحصه؟
+
+الوكيل الجيد يقول ما لم يفحصه. اقرأ الجمل، وافتح كل واحدة: هل تذكر شيئًا لم يُفحص؟
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} />
+
+<Deeper summary="«لكني لم أشغّلها»">
+
+صح، شيء لم يُفحص. لم يشغّل الصفحة، فلم يرها بعينه.
+
+</Deeper>
+
+<Deeper summary="«لذلك لم يتم فحص العرضين 390 و1280، ولا تجربة الزر ولوحة المفاتيح»">
+
+صح، لم يُفحص. العرضان والزر ولوحة المفاتيح بانتظارك.
+
+</Deeper>
+
+<Deeper summary="«لا مكتبات ولا خطوط ولا روابط خارجية»">
+
+هذه جملة عن شيء فحصه بقراءة الكود.
+
+</Deeper>
+
+<Deeper summary="«قارئ الشاشة أيضًا لم يُختبر»">
+
+صح. قارئ الشاشة لم يُختبر أيضًا.
+
+</Deeper>
+
+هذا عملك في الدرس القادم: تفحص بعينك ما لم يفحصه. وإذا بنيت صفحتك بوكيلك، فابحث في تقريره عن أربعة أشياء: الملفات المتغيرة، وطريقة المعاينة، والفحوص، وما تعذّر فحصه.
+
+</div>
+<div slot="apply">
+
+### افحص صفحتك بخمسة أسئلة
+
+افتح صفحتك، أو صفحة التجربة، وأجب بنعم أو لا. هذه معايير النجاح من بطاقة البرومبت.
+
+- <label><input type="checkbox" /> تفتح بنقرتين، بلا خادم ولا حساب</label>
+- <label><input type="checkbox" /> أول شاشة تقول ما هو المشروع</label>
+- <label><input type="checkbox" /> الزر ينقلك إلى قسمه بالفأرة وبمفتاح Enter</label>
+- <label><input type="checkbox" /> مفتاح Tab يصل إلى الزر وحوله إطار واضح</label>
+- <label><input type="checkbox" /> كل الملفات المتغيرة داخل مجلدك</label>
+
+قرارك على الصفحة: أقبلها، أعدّلها، أم أرفضها؟ أي جواب «لا» سجّله، ونصلحه خطوة خطوة في الدرس القادم.
+
+عندك صفحة حقيقية بناها وكيل. الخطوة الجاية: <a href={lessonHref('website-03')}>حسّنها للجوال</a>، مشكلة حقيقية واحدة وإصلاح واحد في كل مرة.
+
+</div>
+<div slot="deeper">
+
+<Deeper summary="أوضاع الأذونات في Claude Code">
+
+للأداة أوضاع تحدد متى تسألك. الوضع اليدوي يطلب موافقتك قبل التعديلات والأوامر، ولذلك نبدأ به. وضع قبول التعديلات يوافق على تعديل الملفات تلقائيًا. وضع التخطيط يكتب خطة دون أن يعدّل. غيّر الوضع حين تفهم ما يعنيه. القائمة الكاملة في <a href={toolHref('claude-code')}>بطاقة الأداة</a>.
+
+</Deeper>
+
+<Deeper summary="احفظ نسخة قبل كل مهمة">
+
+الأداة تحفظ نقاط رجوع لكل طلب، لكنها لا تسترجع ما غيّرته أوامر الطرفية، ولا تغني عن Git. احفظ نسخة قبل المهمة وبعدها، فتعرف ما تغيّر وترجع إليه.
+
+```text
+git init
+git add -A
+git commit -m "start"
+```
+
+</Deeper>
+
+<Deeper summary="Codex: الحدود والموافقات">
+
+في Codex طبقتان: حدود تحدد ما يستطيع لمسه، وموافقات تحدد متى يسألك. في الوضع التلقائي يعمل داخل المجلد، ويسألك قبل التعديل خارجه أو استخدام الإنترنت.
+
+</Deeper>
+
+<Deeper summary="أماكن أخرى لتشغيل الوكيل">
+
+الطرفية ليست الطريق الوحيد. يعمل Claude Code أيضًا داخل محررات الكود، وفي تطبيق سطح المكتب، وفي المتصفح. الخطوات في الدرس تبقى نفسها: مجلد واحد، وطلب واضح، وموافقة بعد قراءة.
+
+</Deeper>
+
+</div>
+</LessonStepper>

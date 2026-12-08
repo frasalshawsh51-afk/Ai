@@ -1,0 +1,141 @@
+---
+title: جهّزها للتسليم
+summary: مجلد يفتحه غيرك ويفهمه بدونك. مراجعة أخيرة بلا تعديل، وملف تسليم يقول ما فُحص وما لم يُفحص.
+level: 1
+minutes: 8
+---
+
+import LessonStepper from '@/exercises/lesson-stepper/LessonStepper';
+import Deeper from '@/exercises/lesson-stepper/Deeper';
+import FileTree from '@/exercises/file-tree/FileTree';
+import MarkdownLive from '@/exercises/markdown-live/MarkdownLive';
+import PromptCompare from '@/exercises/prompt-compare/PromptCompare';
+import PromptBox from '@/exercises/prompt-box/PromptBox';
+import { SourceLabel } from '@/exercises/shared/SourceLabel';
+import { WEBSITE_RUN, finalFolder, reviewPrompt, deliveryNote, deliveryCompare } from './_shared/website';
+import { toolHref, lessonHref, media } from './_shared/tools';
+
+<LessonStepper client:load lessonId="website-04" allowSkip>
+<div slot="result">
+
+### مجلد يفتحه غيرك ويفهمه بدونك
+
+هذا مجلد الصفحة الحقيقية بعد الإصلاحات: الصفحة وملفاتها، والموجز، وقواعد الوكيل، وتقريره. افتح كل ملف.
+
+<SourceLabel source={WEBSITE_RUN} trainingData />
+
+<FileTree client:load project={finalFolder} headingLevel={4} />
+
+<a href={media('website-01/page-final/index.html')}>افتح الصفحة نفسها</a>. الصورة في مجلد `images` رسم بالكود من المدرسة.
+
+</div>
+<div slot="idea">
+
+### «خلصت» ليست تسليمًا
+
+التسليم أن يفتح غيرك المجلد ويعرف ما فيه، وكيف يفتحه، وما فُحص، وما لم يُفحص. تقرير الوكيل بداية جيدة، لكنه يقول ما كان صحيحًا لحظة كتابته فقط.
+
+<SourceLabel source={{ ...WEBSITE_RUN, runId: 'w09-build' }} />
+
+> **من REPORT.md:** لم يُفحص (لا يتوفر متصفح في الجلسة)
+> - \[ \] الشكل عند عرض 390 بكسل: لا تمرير أفقي، واسم المعرض وموعده ومكانه والزر في أول شاشة.
+> - \[ \] الشكل عند عرض 1280 بكسل: النص يمينًا والصورة يسارًا دون قص مزعج.
+> - \[ \] النقر على الزر ينقل إلى «تفاصيل الزيارة».
+> - \[ \] لوحة المفاتيح: `Tab` يُظهر إطار التركيز على الزر، و`Enter` ينقل إلى التفاصيل.
+> - \[ \] قارئ الشاشة.
+
+تقرير الوكيل قال: لم يُفحص. فحصناه بعد ذلك ونجح، ما عدا قارئ الشاشة، فلم نجربه أبدًا. ولم يحدّث الوكيل تقريره بعد الإصلاحات.
+
+</div>
+<div slot="tool">
+
+### الأداة: مراجعة بلا تعديل
+
+تطلب من الوكيل نفسه مراجعة أخيرة، وتقول له صراحة ألا يعدّل أي ملف. بدون حساب؟ تراجع بنفسك بالقائمة نفسها.
+
+وكيلك من الدرس السابق: <a href={toolHref('claude-code')}><bdi>Claude Code</bdi></a> أو <a href={toolHref('openai-codex')}><bdi>Codex</bdi></a>.
+
+</div>
+<div slot="try">
+
+### اطلب مراجعة أخيرة بلا تعديل
+
+هذا الطلب يجمع معايير النجاح من موجزك. انسخه إلى وكيلك، أو راجع بنفسك بالقائمة.
+
+<SourceLabel source={{ kind: 'template', note: 'لم نجرّبه بعد. قالب من المدرسة على بنية البرومبت P18.' }} kindText="لم نجرّبه بعد" />
+
+<PromptBox client:load label="طلب المراجعة" rows={10} initial={reviewPrompt} />
+
+**أو راجع بنفسك:**
+
+- <label><input type="checkbox" /> الملفات المتغيرة: أعرف سبب كل تغيير</label>
+- <label><input type="checkbox" /> كل تاريخ ووقت ورقم يطابق copy.txt</label>
+- <label><input type="checkbox" /> الصفحة تعمل عند 390 و1280 وبلوحة المفاتيح</label>
+- <label><input type="checkbox" /> لكل صورة نص بديل</label>
+- <label><input type="checkbox" /> لا رقم جوال ولا بيانات شخصية في الملفات</label>
+
+### اكتب ملف التسليم في دقيقة
+
+املأ ما بين القوسين، ثم حمّل الملف وضعه في مجلدك باسم `delivery.md`. اكتب ما لم يُفحص بصراحة، فهذا يحميك ويحمي من يستلم. واذكر كل أداة ذكاء اصطناعي ساعدتك.
+
+<SourceLabel source={{ kind: 'template', note: 'قالب من المدرسة تملؤه بكلماتك، بدون ذكاء اصطناعي.' }} />
+
+<MarkdownLive client:load fileName="delivery.md" initial={deliveryNote} trainingData={false} headingOffset={3} />
+
+</div>
+<div slot="improve">
+
+### أي رسالة تسلّم بها؟
+
+<PromptCompare client:load {...deliveryCompare} />
+
+### احفظ نسخة، ثم افتحها كأنك غريب
+
+احفظ آخر نسخة، وضع المجلد في ملف مضغوط، ثم افتحه في متصفح آخر أو جهاز آخر.
+
+```text
+git add -A
+git commit -m "delivery"
+git status
+```
+
+- <label><input type="checkbox" /> انفتحت الصفحة من المجلد المضغوط بعد فكّه</label>
+- <label><input type="checkbox" /> ملف التسليم يشرح كل شيء بدون مساعدتي</label>
+- <label><input type="checkbox" /> لا بيانات شخصية ولا مفاتيح في أي ملف</label>
+
+</div>
+<div slot="apply">
+
+### سلّمها لشخص حقيقي
+
+أرسل المجلد لصديق، واطلب منه أن يفتحه بدونك. اكتب أول سؤال يسألك عنه، ثم أضف جوابه إلى ملف التسليم.
+
+- <label><input type="checkbox" /> فتح الصفحة بدون مساعدتي</label>
+- <label><input type="checkbox" /> فهم ما فُحص وما لم يُفحص</label>
+- <label><input type="checkbox" /> أضفت جواب سؤاله إلى الملف</label>
+
+سلّمت أول صفحة كاملة: بنيتها بلغتك، وراجعتها، وحسّنتها، وكتبت ما فُحص وما لم يُفحص. الخطوة الجاية: <a href={lessonHref('context-markdown')}>ملف يعرّف الوكيل بمشروعك</a>، تكتب قواعدك مرة ويقرؤها الوكيل في كل جلسة.
+
+</div>
+<div slot="deeper">
+
+<Deeper summary="قبل أن تنشرها على الإنترنت">
+
+النشر خطوة مستقلة عن التسليم. قبل أي نشر: تأكد أن كل صورة ونص مسموح لك باستخدامه، وأن البيانات حقيقية ومأذون بها، وأن الصفحة لا تكشف معلومة شخصية. أدوات النشر وشروطها في <a href={toolHref('netlify-drop')}>دليل الأدوات</a> بعد التحقق منها.
+
+</Deeper>
+
+<Deeper summary="ما الذي يبقى خارج فحصك؟">
+
+حتى بعد كل الفحوص بقيت أشياء لم نجربها في صفحة التدريب: قارئ شاشة حقيقي، ومتصفح Firefox، وجوال حقيقي بدل المحاكاة. اكتبها في ملف التسليم، فالصراحة جزء من الجودة.
+
+</Deeper>
+
+<Deeper summary="من يملك ما صنعته الأداة؟">
+
+شروط الأدوات تتحدث عن حقوقك في ما تكتبه وما تولّده الأداة، لكن بعبارات مثل «إن وُجدت». لا تقدّم ما صنعته الأداة على أنه من صنع إنسان، وراجع كل نتيجة قبل أن تنشرها. التفاصيل في بطاقة كل أداة.
+
+</Deeper>
+
+</div>
+</LessonStepper>
